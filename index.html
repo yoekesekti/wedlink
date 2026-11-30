@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>WedLink — Marketplace &amp; Wedding Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F8F9FB;
+            --sf: #FFFFFF;
+            --tx: #0F172A;
+            --mu: #5A6A80;
+            --bd: #E2E8F0;
+            --pri: #881337;
+            --onp: #FFFFFF;
+            --lk: #881337;
+            --pt: #EEF2F6;
+            --soft: #F1F4F9;
+            --gold: #D97706;
+            --ok: #0D9488;
+            --wa: #D97706;
+            --er: #BE123C;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--tx);
+            font: 14px/1.6 Inter, system-ui, sans-serif;
+            font-variant-numeric: tabular-nums
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--sf);
+            z-index: 60
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            line-height: 1.25
+        }
+
+        h1 {
+            font-size: 22px
+        }
+
+        h2 {
+            font-size: 17px;
+            margin-bottom: 12px
+        }
+
+        h3 {
+            font-size: 15px
+        }
+
+        .mu {
+            color: var(--mu)
+        }
+
+        .sm {
+            font-size: 12px
+        }
+
+        .ok {
+            color: var(--ok)
+        }
+
+        .er {
+            color: var(--er)
+        }
+
+        .lk {
+            color: var(--lk)
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .end {
+            justify-content: flex-end
+        }
+
+        .sp {
+            margin-left: auto
+        }
+
+        .lg {
+            font: 700 24px/1 Inter, system-ui, sans-serif;
+            letter-spacing: -.05em;
+            color: var(--pri)
+        }
+
+        .lg i {
+            color: var(--pri);
+            font-style: normal
+        }
+
+        .ic {
+            width: 18px;
+            height: 18px;
+            flex: none
+        }
+
+        svg {
+            display: block
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: auto;
+            padding: 0 20px
+        }
+
+        .tn {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 40;
+            background: var(--sf);
+            border-bottom: 1px solid var(--bd)
+        }
+
+        .nb {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            height: 64px
+        }
+
+        .nl {
+            display: flex;
+            gap: 4px
+        }
+
+        .nl a {
+            padding: 8px 12px;
+            border-radius: 7px;
+            color: var(--mu);
+            font-weight: 500
+        }
+
+        .nl a.on,
+        .nl a:hover {
+            color: var(--pri);
+            background: var(--soft)
+        }
+
+        .av {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--pri);
+            color: var(--onp);
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex: none
+        }
+
+        .btn {
+            border: 1px solid var(--bd);
+            background: var(--sf);
+            color: var(--tx);
+            padding: 8px 14px;
+            border-radius: 7px;
+            font: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            justify-content: center
+        }
+
+        .btn:hover {
+            background: var(--soft)
+        }
+
+        .btn.p {
+            background: var(--pri);
+            border-color: var(--pri);
+            color: var(--onp)
+        }
+
+        .btn.p:hover {
+            filter: brightness(.92)
+        }
+
+        .btn.d {
+            color: var(--er)
+        }
+
+        .btn.s {
+            padding: 5px 10px;
+            font-size: 13px
+        }
+
+        .w100 {
+            width: 100%
+        }
+
+        input,
+        select,
+        textarea {
+            border: 1px solid var(--bd);
+            background: var(--sf);
+            color: var(--tx);
+            padding: 9px 11px;
+            border-radius: 6px;
+            background: #FFFFFF;
+            color: #0F172A;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 14px;
+            min-width: 0;
+            width: 100% width: 100%;
+            cursor: text;
+            -webkit-user-select: text;
+            user-select: text;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94A3B8;
+            opacity: 1;
+        }
+
+        input[type=checkbox],
+        input[type=radio] {
+            width: auto;
+            accent-color: var(--pri) accent-color: var(--pri);
+            cursor: pointer;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus,
+        .btn:focus-visible {
+            outline: 2px solid var(--pri);
+            outline-offset: 1px outline: none;
+            border-color: var(--pri);
+            box-shadow: 0 0 0 3px rgba(136, 19, 55, 0.15);
+            background: #FFFFFF;
+        }
+
+        label {
+            display: grid;
+            gap: 5px;
+            font-weight: 500;
+            font-size: 13px;
+            margin-bottom: 12px
+        }
+
+        label.in {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-weight: 400;
+            margin: 0
+        }
+
+        main {
+            padding-top: 24px;
+            padding-bottom: 48px
+        }
+
+        .sec {
+            margin-top: 40px
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 24px 0
+        }
+
+        .hero h1 {
+            font: 600 clamp(34px, 4.2vw, 48px)/1.12 Inter, system-ui, sans-serif;
+            letter-spacing: -.045em;
+            margin: 10px 0 14px
+        }
+
+        .eye {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--pri)
+        }
+
+        .sb {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr auto;
+            gap: 8px;
+            background: var(--sf);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 8px;
+            margin: 22px 0 14px
+        }
+
+        .sb input,
+        .sb select {
+            border: 0;
+            background: var(--bg)
+        }
+
+        .him {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            max-height: 500px;
+            background: var(--soft)
+        }
+
+        .him svg,
+        .im svg,
+        .cov svg,
+        .gal svg {
+            width: 100%;
+            height: 100%;
+            display: block
+        }
+
+        .him img,
+        .im img,
+        .cov img,
+        .gal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .35s ease
+        }
+
+        .vc:hover .im img,
+        .cat:hover .im img {
+            transform: scale(1.06)
+        }
+
+        .cats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px
+        }
+
+        .cat {
+            background: var(--sf);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            text-align: left;
+            color: var(--tx);
+            font: inherit;
+            transition: border-color .15s, transform .15s
+        }
+
+        .cat:hover {
+            border-color: #7F9DC2;
+            transform: translateY(-2px)
+        }
+
+        .cat .im {
+            aspect-ratio: 16/9
+        }
+
+        .cat div:last-child {
+            padding: 10px 12px
+        }
+
+        .cat b {
+            display: block
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 18px
+        }
+
+        .vc {
+            background: var(--sf);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow .15s, transform .15s
+        }
+
+        .vc:hover {
+            box-shadow: 0 8px 24px rgba(77, 14, 18, .12);
+            transform: translateY(-2px)
+        }
+
+        .im {
+            position: relative;
+            aspect-ratio: 4/3;
+            background: var(--soft);
+            display: block;
+            overflow: hidden
+        }
+
+        .tag {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            background: #fff;
+            color: var(--pri);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 5px
+        }
+
+        .ht {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(74, 46, 39, .12);
+            background: #fff;
+            color: var(--pri);
+            cursor: pointer;
+            display: grid;
+            place-items: center
+        }
+
+        .vb {
+            padding: 14px;
+            display: grid;
+            gap: 4px;
+            flex: 1
+        }
+
+        .vb h3 {
+            font-size: 16px
+        }
+
+        .vf {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-top: 1px solid var(--bd)
+        }
+
+        .st {
+            color: var(--gold);
+            letter-spacing: 1px
+        }
+
+        .pr {
+            font-weight: 600
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px
+        }
+
+        .steps div {
+            border-top: 2px solid var(--pri);
+            padding-top: 12px
+        }
+
+        .steps b {
+            font: 600 24px Inter, system-ui, sans-serif;
+            color: var(--pri)
+        }
+
+        .cta {
+            background: var(--pt);
+            color: var(--tx);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .cta h2 {
+            color: var(--tx) !important
+        }
+
+        .cta p {
+            color: var(--mu)
+        }
+
+        footer {
+            border-top: 1px solid var(--bd);
+            padding: 24px 0;
+            color: var(--mu);
+            font-size: 13px;
+            background: #FFFFFF
+        }
+
+        .ex {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+            align-items: start
+        }
+
+        .pn,
+        .card {
+            background: var(--sf);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 16px
+        }
+
+        .pn {
+            position: sticky;
+            top: 76px
+        }
+
+        .card {
+            margin-bottom: 16px
+        }
+
+        .card>h2 {
+            margin-bottom: 10px
+        }
+
+        .dt {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 28px;
+            align-items: start
+        }
+
+        .cov {
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 16/6
+        }
+
+        .cov svg {
+            width: 100%;
+            height: 100%
+        }
+
+        .gal {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px
+        }
+
+        .gal div {
+            aspect-ratio: 1;
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .gal svg {
+            width: 100%;
+            height: 100%
+        }
+
+        .rv {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bd)
+        }
+
+        .bc {
+            font-size: 13px;
+            color: var(--mu);
+            margin-bottom: 12px
+        }
+
+        .pl {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--soft);
+            white-space: nowrap
+        }
+
+        .pl.ok {
+            color: var(--ok)
+        }
+
+        .pl.wa {
+            color: var(--wa)
+        }
+
+        .pl.er {
+            color: var(--er)
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2px;
+            border-bottom: 1px solid var(--bd);
+            margin: 16px 0;
+            overflow-x: auto
+        }
+
+        .tabs button {
+            border: 0;
+            background: none;
+            color: var(--mu);
+            font: inherit;
+            font-weight: 500;
+            padding: 10px 14px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap
+        }
+
+        .tabs .on {
+            color: var(--tx);
+            border-color: var(--pri)
+        }
+
+        .k {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px
+        }
+
+        .k .card {
+            margin: 0;
+            padding: 14px
+        }
+
+        .kv {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 2px 0
+        }
+
+        .dl {
+            font-size: 12px
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px
+        }
+
+        .two .card {
+            margin: 0
+        }
+
+        .ov {
+            overflow-x: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 520px
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--bd);
+            text-align: left;
+            vertical-align: middle
+        }
+
+        th {
+            font-size: 12px;
+            color: var(--mu);
+            font-weight: 600;
+            background: var(--bg);
+            white-space: nowrap
+        }
+
+        td input,
+        td select {
+            padding: 5px 8px;
+            width: auto;
+            max-width: 130px
+        }
+
+        .hr {
+            display: grid;
+            grid-template-columns: 90px 1fr 64px;
+            gap: 10px;
+            align-items: center;
+            margin: 9px 0;
+            font-size: 13px
+        }
+
+        .hr b {
+            text-align: right;
+            font-weight: 600
+        }
+
+        .tr {
+            height: 8px;
+            background: var(--soft);
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .tr i {
+            display: block;
+            height: 100%;
+            background: var(--pri)
+        }
+
+        .tr i.w {
+            background: var(--er)
+        }
+
+        .cc {
+            display: flex;
+            align-items: flex-end;
+            gap: 14px;
+            height: 180px;
+            border-bottom: 1px solid var(--bd)
+        }
+
+        .cc>div {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 6px
+        }
+
+        .cc .bs {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 100%;
+            width: 100%;
+            justify-content: center
+        }
+
+        .cc i {
+            width: 36%;
+            max-width: 22px;
+            background: var(--pri);
+            border-radius: 2px 2px 0 0
+        }
+
+        .cc i+i {
+            background: #C9A24A
+        }
+
+        .cc small {
+            color: var(--mu);
+            margin-top: 6px
+        }
+
+        .lgd {
+            display: flex;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--mu);
+            margin-top: 8px
+        }
+
+        .lgd i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: var(--pri);
+            margin-right: 5px
+        }
+
+        .lgd i+i {
+            background: #C9A24A
+        }
+
+        .al {
+            padding: 10px 12px;
+            border-radius: 6px;
+            background: var(--soft);
+            border-left: 3px solid var(--er);
+            color: var(--er);
+            font-weight: 500;
+            margin: 10px 0
+        }
+
+        .ck {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--bd)
+        }
+
+        .ck.d span {
+            text-decoration: line-through;
+            color: var(--mu)
+        }
+
+        .ck small {
+            margin-left: auto
+        }
+
+        .ck button {
+            border: 0;
+            background: none;
+            color: var(--mu);
+            cursor: pointer;
+            font-size: 18px
+        }
+
+        .fr {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 8px;
+            align-items: end;
+            margin-bottom: 16px
+        }
+
+        .fr label {
+            margin: 0
+        }
+
+        .sh {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: 100vh
+        }
+
+        .sd {
+            background: var(--sf);
+            color: var(--mu);
+            border-right: 1px solid var(--bd);
+            padding: 18px 12px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 2px
+        }
+
+        .sd .lg {
+            color: var(--pri);
+            padding: 0 10px 18px
+        }
+
+        .sd .lg small {
+            font: 600 11px Inter;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--mu);
+            margin-left: 8px
+        }
+
+        .sd a {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 9px 10px;
+            border-radius: 7px;
+            border-left: 2px solid transparent
+        }
+
+        .sd a:hover {
+            background: var(--soft)
+        }
+
+        .sd a.on {
+            background: var(--pt);
+            border-color: var(--pri);
+            color: var(--pri);
+            font-weight: 600
+        }
+
+        .us {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            border-top: 1px solid var(--bd)
+        }
+
+        .us b {
+            display: block;
+            color: var(--tx);
+            font-size: 13px
+        }
+
+        .us small {
+            color: var(--mu)
+        }
+
+        .mc {
+            min-width: 0
+        }
+
+        .tp {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            background: var(--sf);
+            border-bottom: 1px solid var(--bd);
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 30
+        }
+
+        .ct {
+            padding: 24px 28px 48px
+        }
+
+        .cal {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            max-width: 560px
+        }
+
+        .cal em {
+            font-style: normal;
+            font-size: 12px;
+            color: var(--mu);
+            text-align: center
+        }
+
+        .cal button {
+            aspect-ratio: 1.2;
+            border: 1px solid var(--bd);
+            border-radius: 6px;
+            background: var(--sf);
+            color: var(--tx);
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            display: grid;
+            place-items: center
+        }
+
+        .cal .b {
+            background: var(--pri);
+            color: var(--onp);
+            cursor: default
+        }
+
+        .cal .u {
+            background: var(--soft);
+            color: var(--mu)
+        }
+
+        .cal .t {
+            border: 2px dashed var(--gold)
+        }
+
+        .swt {
+            width: 38px;
+            height: 22px;
+            accent-color: var(--pri)
+        }
+
+        .lw {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            min-height: 100vh;
+            background: var(--sf)
+        }
+
+        .la {
+            position: relative;
+            min-height: 100%;
+            background: var(--soft)
+        }
+
+        .la svg,
+        .la img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .lq {
+            position: absolute;
+            left: 40px;
+            right: 40px;
+            bottom: 40px;
+            color: var(--tx)
+        }
+
+        .lq .lg {
+            color: var(--pri);
+            font-size: 30px
+        }
+
+        .lq p {
+            max-width: 380px;
+            color: var(--mu);
+            margin-top: 6px
+        }
+
+        .lf {
+            max-width: 400px;
+            width: 100%;
+            margin: auto;
+            padding: 32px 24px
+        }
+
+        .lf h1 {
+            font-size: 26px;
+            margin-bottom: 4px
+        }
+
+        .seg {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--soft);
+            border-radius: 6px;
+            padding: 3px;
+            margin: 18px 0
+        }
+
+        .seg button {
+            border: 0;
+            background: none;
+            padding: 8px;
+            border-radius: 4px;
+            font: inherit;
+            font-weight: 500;
+            color: var(--mu);
+            cursor: pointer
+        }
+
+        .seg .on {
+            background: var(--sf);
+            color: var(--tx);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .12)
+        }
+
+        #md {
+            position: fixed;
+            inset: 0;
+            background: rgba(35, 24, 21, .45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 70;
+            padding: 16px
+        }
+
+        #md.on {
+            display: flex
+        }
+
+        .sheet {
+            background: var(--sf);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 22px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 16px 48px rgba(35, 24, 21, .2)
+        }
+
+        .sheet h3 {
+            margin-bottom: 10px
+        }
+
+        #ts {
+            position: fixed;
+            left: 50%;
+            bottom: 90px;
+            transform: translateX(-50%);
+            background: var(--tx);
+            color: var(--bg);
+            padding: 10px 16px;
+            border-radius: 6px;
+            z-index: 80;
+            opacity: 0;
+            transition: opacity .2s;
+            pointer-events: none;
+            max-width: 90%
+        }
+
+        #ts.on {
+            opacity: 1
+        }
+
+        .bt {
+            display: none
+        }
+
+        @media(max-width:900px) {
+
+            .hero,
+            .dt,
+            .ex,
+            .lw {
+                grid-template-columns: 1fr
+            }
+
+            .him {
+                aspect-ratio: 16/9;
+                order: -1
+            }
+
+            .cats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .steps {
+                grid-template-columns: 1fr
+            }
+
+            .pn {
+                position: static
+            }
+
+            .sb {
+                grid-template-columns: 1fr
+            }
+
+            .fr {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .la {
+                height: 200px
+            }
+
+            .lq {
+                display: none
+            }
+
+            .nl,
+            .nb .dsk {
+                display: none
+            }
+
+            .nb {
+                gap: 12px
+            }
+
+            .nb .sp {
+                margin-left: auto
+            }
+
+            .sh {
+                grid-template-columns: 1fr
+            }
+
+            .sd {
+                display: none
+            }
+
+            .tp {
+                padding: 12px 16px
+            }
+
+            .ct {
+                padding: 16px 16px 100px
+            }
+
+            main {
+                padding-bottom: 100px
+            }
+
+            .wrap {
+                padding: 0 14px
+            }
+
+            .bt {
+                display: flex;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--sf);
+                border-top: 1px solid var(--bd);
+                padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+                z-index: 50
+            }
+
+            .bt a {
+                flex: 1;
+                display: grid;
+                justify-items: center;
+                gap: 2px;
+                font-size: 11px;
+                color: var(--mu);
+                padding: 4px 0
+            }
+
+            .bt a.on {
+                color: var(--lk);
+                font-weight: 600
+            }
+        }
+
+        /* ===== Tema Luxury Wedding: Royal Burgundy · Rose Quartz · Slate · Radiant Pearl ===== */
+        :root {
+            --ty: #FFFFFF;
+            --sr: #881337;
+            --sr2: #BE123C;
+            --cb: #CBD5E1;
+            --cb2: #64748B;
+            --ps: #1E293B;
+            --jb: #0F172A;
+            --bg: #F8F9FC;
+            --sf: #FFFFFF;
+            --tx: #0F172A;
+            --mu: #475569;
+            --bd: #E2E8F0;
+            --pri: #881337;
+            --onp: #FFFFFF;
+            --lk: #881337;
+            --pt: #F1F5F9;
+            --soft: #F8FAFC;
+            --gold: #D97706;
+            --ok: #0D9488;
+            --wa: #D97706;
+            --er: #BE123C;
+            --sh: 0 4px 18px -3px rgba(15, 23, 42, .08), 0 1px 3px rgba(15, 23, 42, .04);
+            --serif: 'Playfair Display', 'Iowan Old Style', Georgia, serif
+        }
+
+        body {
+            background-color: #F8F9FC;
+            background-image:
+                radial-gradient(circle at 10% 6%, rgba(244, 63, 94, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 90% 12%, rgba(217, 119, 6, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 50% 32%, rgba(136, 19, 55, 0.04) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        ::selection {
+            background: rgba(136, 19, 55, .15);
+            color: #881337
+        }
+
+        body::before {
+            background: rgba(255, 255, 255, .95)
+        }
+
+        h1,
+        h2,
+        .lg,
+        .kv,
+        .steps b {
+            font-family: var(--serif)
+        }
+
+        h1 {
+            font-weight: 600;
+            letter-spacing: -.01em
+        }
+
+        h2 {
+            font-weight: 600;
+            letter-spacing: -.005em;
+            font-size: 19px
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-weight: 500;
+            letter-spacing: -.025em;
+            line-height: 1.08
+        }
+
+        .lg {
+            font-weight: 700;
+            letter-spacing: -.02em
+        }
+
+        .lg i {
+            font-style: italic;
+            font-weight: 500;
+            color: var(--ps)
+        }
+
+        .kv,
+        .steps b {
+            font-weight: 600;
+            font-variant-numeric: lining-nums
+        }
+
+        .kv {
+            font-size: 28px
+        }
+
+        .eye {
+            color: var(--sr);
+            letter-spacing: .14em;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .eye::before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--cb2)
+        }
+
+        a.lk,
+        .lk {
+            color: var(--sr)
+        }
+
+        /* navigasi */
+        .tn {
+            background: rgba(255, 255, 255, .92);
+            -webkit-backdrop-filter: saturate(1.8) blur(16px);
+            backdrop-filter: saturate(1.8) blur(16px);
+            border-bottom: 1px solid var(--bd);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, .03)
+        }
+
+        .nl a {
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-weight: 500
+        }
+
+        .nl a:hover {
+            background: var(--soft);
+            color: var(--sr)
+        }
+
+        .nl a.on {
+            background: rgba(136, 19, 55, .08);
+            color: var(--sr);
+            font-weight: 600
+        }
+
+        .av {
+            background: linear-gradient(135deg, #BE123C, #881337);
+            color: #FFFFFF;
+            box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(136, 19, 55, .2)
+        }
+
+        /* tombol & form */
+        .btn {
+            border-radius: 9px;
+            font-weight: 500;
+            transition: background .15s, transform .1s, box-shadow .15s, border-color .15s
+        }
+
+        .btn:hover {
+            background: var(--pt);
+            border-color: var(--cb)
+        }
+
+        .btn:active {
+            transform: translateY(1px)
+        }
+
+        .btn.p {
+            background: linear-gradient(135deg, #9F1239 0%, #881337 55%, #700E2C 100%);
+            border-color: #700E2C;
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px -3px rgba(136, 19, 55, .45), inset 0 1px 0 rgba(255, 255, 255, .2)
+        }
+
+        .btn.p:hover {
+            filter: none;
+            background: linear-gradient(135deg, #BE123C 0%, #9F1239 55%, #881337 100%);
+            border-color: #700E2C;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px -3px rgba(136, 19, 55, .55)
+        }
+
+        .btn.d:hover {
+            background: #FFF1F2;
+            border-color: #FECDD3
+        }
+
+        input,
+        select,
+        textarea {
+            border-radius: 9px;
+            border-color: #E2E8F0;
+            background: #FFFFFF
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus,
+        .btn:focus-visible,
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #881337;
+            outline-offset: 2px;
+            border-color: #881337
+        }
+
+        /* beranda */
+        .hero {
+            position: relative;
+            padding: 38px 36px;
+            background: linear-gradient(135deg, rgba(255, 241, 242, 0.75) 0%, rgba(255, 255, 255, 0.95) 55%, rgba(254, 243, 199, 0.35) 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(254, 205, 211, 0.7);
+            box-shadow: 0 16px 36px -12px rgba(136, 19, 55, .1), 0 1px 3px rgba(0, 0, 0, .03);
+            margin-bottom: 36px
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #FFF1F2;
+            border: 1px solid #FECDD3;
+            color: var(--sr);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .02em;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(136, 19, 55, .08)
+        }
+
+        .hero-title {
+            font-size: 38px;
+            line-height: 1.15;
+            margin-bottom: 14px;
+            color: var(--tx)
+        }
+
+        .hero-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--mu);
+            max-width: 580px
+        }
+
+        .hero-perks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px
+        }
+
+        .hero-perks span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #334155;
+            background: #FFFFFF;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--bd);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .04)
+        }
+
+        .him-wrap {
+            position: relative;
+            max-width: 480px;
+            margin: 0 auto
+        }
+
+        .float-badge {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            padding: 10px 14px;
+            border-radius: 14px;
+            box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(136, 19, 55, 0.08);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            z-index: 2
+        }
+
+        .fb-top {
+            top: 24px;
+            right: -16px
+        }
+
+        .fb-bot {
+            bottom: 28px;
+            left: -16px
+        }
+
+        .fb-star {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 14px;
+            display: block
+        }
+
+        .fb-check {
+            color: #047857;
+            font-weight: 700;
+            font-size: 14px;
+            display: block
+        }
+
+        .float-badge small {
+            color: var(--mu);
+            font-size: 11px;
+            display: block
+        }
+
+        .sec-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--sr);
+            background: #FFF1F2;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 6px
+        }
+
+        .cat-chip {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px)
+        }
+
+        .badge-verif {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #047857;
+            background: #ECFDF5;
+            padding: 2px 7px;
+            border-radius: 6px
+        }
+
+        .brand-sparkle {
+            font-size: 20px;
+            margin-right: 2px;
+            vertical-align: middle
+        }
+
+        .why-sec {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 18px
+        }
+
+        .why-card {
+            background: #FFFFFF;
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 24px 20px;
+            box-shadow: var(--sh);
+            transition: transform .2s, border-color .2s, box-shadow .2s;
+            display: flex;
+            flex-direction: column
+        }
+
+        .why-card:hover {
+            transform: translateY(-3px);
+            border-color: #FECDD3;
+            box-shadow: 0 14px 28px -6px rgba(136, 19, 55, .15)
+        }
+
+        .why-num {
+            display: block;
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--sr);
+            line-height: 1;
+            margin-bottom: 8px;
+            opacity: .95
+        }
+
+        .why-bar {
+            width: 28px;
+            height: 2px;
+            background: #FECDD3;
+            margin-bottom: 12px;
+            border-radius: 2px
+        }
+
+        .why-card h3 {
+            font-family: var(--serif);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--tx)
+        }
+
+        .why-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--mu)
+        }
+
+        @media(max-width:900px) {
+            .hero {
+                padding: 24px 18px
+            }
+
+            .why-sec {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .fb-top,
+            .fb-bot {
+                position: static;
+                margin-top: 8px
+            }
+        }
+
+        @media(max-width:600px) {
+            .why-sec {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .him {
+            border-radius: 24px;
+            border: 6px solid #FFFFFF;
+            box-shadow: 0 24px 48px -14px rgba(136, 19, 55, .25), 0 0 0 1px rgba(226, 232, 240, .8)
+        }
+
+        .him img {
+            object-position: top center
+        }
+
+        .sb {
+            background: #FFFFFF;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, .08);
+            border: 1px solid var(--bd)
+        }
+
+        .sb input,
+        .sb select {
+            background: var(--soft);
+            border-radius: 9px;
+            color: var(--tx)
+        }
+
+        .cat,
+        .vc,
+        .card,
+        .pn,
+        .cov {
+            border-radius: 14px;
+            background: var(--sf);
+            border: 1px solid var(--bd)
+        }
+
+        .cov {
+            box-shadow: var(--sh)
+        }
+
+        .cat,
+        .vc,
+        .card,
+        .pn {
+            box-shadow: var(--sh)
+        }
+
+        .cat:hover {
+            border-color: var(--sr);
+            box-shadow: 0 14px 28px -6px rgba(136, 19, 55, .18)
+        }
+
+        .vc:hover {
+            border-color: #CBD5E1;
+            box-shadow: 0 16px 32px -8px rgba(15, 23, 42, .12), 0 0 0 1px rgba(136, 19, 55, .15)
+        }
+
+        .vb h3 {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 17px
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, .95);
+            color: var(--sr);
+            border: 1px solid rgba(136, 19, 55, .15);
+            letter-spacing: .02em;
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .08)
+        }
+
+        .ht {
+            background: rgba(255, 255, 255, .95);
+            color: var(--sr);
+            border: 1px solid rgba(0, 0, 0, .08);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .08)
+        }
+
+        .st {
+            color: var(--gold)
+        }
+
+        .steps div {
+            border-top: 1px solid var(--bd);
+            position: relative;
+            padding-top: 16px
+        }
+
+        .steps div::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: -1px;
+            width: 56px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sr), var(--gold))
+        }
+
+        .steps b {
+            font-size: 32px;
+            color: var(--sr)
+        }
+
+        .cta {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(125deg, #18121E 0%, #4C0519 45%, #881337 100%);
+            border: 0;
+            border-radius: 18px;
+            padding: 34px 36px;
+            color: #FFFFFF;
+            box-shadow: 0 20px 40px -15px rgba(136, 19, 55, .35)
+        }
+
+        .cta::after {
+            content: "";
+            position: absolute;
+            right: -70px;
+            top: -90px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(closest-side, rgba(217, 119, 6, .35), rgba(217, 119, 6, 0));
+            pointer-events: none
+        }
+
+        .cta>* {
+            position: relative;
+            z-index: 1
+        }
+
+        .cta h2 {
+            color: #FFFFFF !important
+        }
+
+        .cta p {
+            color: rgba(255, 255, 255, .84)
+        }
+
+        .cta .btn {
+            background: #FFFFFF;
+            color: #881337;
+            border-color: transparent;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .2)
+        }
+
+        .cta .btn:hover {
+            background: #FFF1F2;
+            color: #700E2C
+        }
+
+        footer {
+            border-top: 1px solid var(--bd)
+        }
+
+        /* dashboard vendor & admin */
+        .sd {
+            background: linear-gradient(180deg, #231815 0%, #2A1A16 60%, #3B1D1A 100%);
+            color: rgba(245, 239, 198, .72);
+            border-right: 1px solid rgba(245, 239, 198, .06)
+        }
+
+        .sd .lg {
+            color: var(--ty)
+        }
+
+        .sd .lg i {
+            color: var(--cb)
+        }
+
+        .sd .lg small {
+            color: var(--cb);
+            font-family: Inter, system-ui, sans-serif
+        }
+
+        .sd a {
+            border-radius: 9px
+        }
+
+        .sd a:hover {
+            background: rgba(245, 239, 198, .07);
+            color: var(--ty)
+        }
+
+        .sd a.on {
+            background: linear-gradient(90deg, rgba(165, 188, 214, .24), rgba(165, 188, 214, .05));
+            border-color: var(--cb);
+            color: var(--ty)
+        }
+
+        .us {
+            border-top: 1px solid rgba(245, 239, 198, .12)
+        }
+
+        .us b {
+            color: var(--ty)
+        }
+
+        .us small {
+            color: rgba(245, 239, 198, .6)
+        }
+
+        .sd .av {
+            background: var(--cb);
+            color: var(--jb);
+            box-shadow: none
+        }
+
+        .tp {
+            background: rgba(255, 254, 249, .85);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px)
+        }
+
+        .tp h1 {
+            font-size: 25px
+        }
+
+        .k .card {
+            position: relative;
+            overflow: hidden;
+            padding: 16px 16px 14px
+        }
+
+        .k .card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sr), var(--cb))
+        }
+
+        th {
+            background: var(--soft);
+            color: var(--ps);
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            font-size: 11px
+        }
+
+        tbody tr:hover td {
+            background: #F8FAFC
+        }
+
+        .cc i {
+            background: linear-gradient(180deg, #9F1239, #881337);
+            border-radius: 4px 4px 0 0
+        }
+
+        .cc i+i {
+            background: linear-gradient(180deg, #CBD5E1, #94A3B8)
+        }
+
+        .lgd i {
+            background: #881337
+        }
+
+        .lgd span+span i {
+            background: #94A3B8
+        }
+
+        .tr {
+            background: var(--soft)
+        }
+
+        .tr i {
+            background: linear-gradient(90deg, #881337, #BE123C)
+        }
+
+        .tr i.w {
+            background: var(--er)
+        }
+
+        .pl {
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-weight: 500
+        }
+
+        .pl.ok {
+            background: #ECFDF5;
+            color: #047857
+        }
+
+        .pl.wa {
+            background: #FFFBEB;
+            color: #B45309
+        }
+
+        .pl.er {
+            background: #FFF1F2;
+            color: #BE123C
+        }
+
+        .al {
+            background: #FFF1F2;
+            border-left-color: var(--er);
+            color: #9F1239
+        }
+
+        .tabs .on {
+            color: var(--sr);
+            border-color: var(--sr)
+        }
+
+        .seg {
+            background: var(--soft)
+        }
+
+        .seg .on {
+            background: var(--sf);
+            color: var(--sr);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .1)
+        }
+
+        .cal button:hover {
+            border-color: #881337;
+            background: var(--pt)
+        }
+
+        .cal .b {
+            background: linear-gradient(135deg, #9F1239, #881337);
+            color: #FFFFFF;
+            border-color: transparent
+        }
+
+        .cal .b:hover {
+            background: linear-gradient(135deg, #BE123C, #9F1239)
+        }
+
+        .cal .u {
+            background: var(--soft);
+            color: var(--mu)
+        }
+
+        .cal .t {
+            border: 2px dashed #D97706;
+            background: #FFFBEB;
+            color: #B45309 color: #B45309;
+        }
+
+        color: var(--mu)
+        }
+
+        .cal .t {
+            border: 2px dashed var(--cb2);
+            background: var(--pt);
+            color: var(--tx)
+        }
+
+        .dt>*,
+        .ex>*,
+        .mc {
+            min-width: 0
+        }
+
+        .cal {
+            grid-template-columns: repeat(7, minmax(0, 1fr))
+        }
+
+        .cal button {
+            min-width: 0;
+            padding: 0
+        }
+
+        @media(max-width:600px) {
+            .cal {
+                gap: 4px
+            }
+
+            .cal button {
+                font-size: 12px;
+                aspect-ratio: 1
+            }
+
+            .cal button small {
+                font-size: 9px;
+                line-height: 1
+            }
+        }
+
+        /* login */
+        .la {
+            background: #231815;
+            overflow: hidden
+        }
+
+        .la::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(35, 24, 21, 0) 38%, rgba(35, 24, 21, .88));
+            pointer-events: none
+        }
+
+        .lq {
+            z-index: 2;
+            color: var(--ty)
+        }
+
+        .lq .lg {
+            color: var(--ty);
+            font-size: 38px
+        }
+
+        .lq .lg i {
+            color: var(--cb)
+        }
+
+        .lq p {
+            color: rgba(245, 239, 198, .82);
+            font-size: 15px
+        }
+
+        .lf h1 {
+            font-size: 30px
+        }
+
+        /* modal, toast, mobile nav */
+        #md {
+            background: rgba(35, 24, 21, .55);
+            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px)
+        }
+
+        .sheet {
+            border-radius: 16px;
+            box-shadow: 0 30px 70px -20px rgba(35, 24, 21, .55)
+        }
+
+        #ts {
+            background: var(--jb);
+            color: var(--ty);
+            border-radius: 10px;
+            box-shadow: 0 14px 30px -12px rgba(35, 24, 21, .6)
+        }
+
+        @media(max-width:900px) {
+            .him {
+                border-radius: 18px;
+                border-width: 4px
+            }
+
+            .hero {
+                padding: 20px 0
+            }
+
+            .bt {
+                background: rgba(255, 255, 255, .92);
+                -webkit-backdrop-filter: blur(14px);
+                backdrop-filter: blur(14px);
+                border-top: 1px solid var(--bd)
+            }
+
+            .bt a {
+                position: relative
+            }
+
+            .bt a.on {
+                color: var(--sr)
+            }
+
+            .bt a.on::before {
+                content: "";
+                position: absolute;
+                top: -7px;
+                width: 28px;
+                height: 3px;
+                border-radius: 0 0 3px 3px;
+                background: var(--sr)
+            }
+
+            .cta {
+                padding: 26px 22px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <div id="md" onclick="if(event.target==this)cl()"></div>
+    <div id="ts" role="status"></div>
+    <script>
+        const $ = s => document.querySelector(s), sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
+        const rp = n => n >= 1e6 ? 'Rp' + (n / 1e6).toFixed(n % 1e6 ? 1 : 0).replace('.', ',') + ' jt' : 'Rp' + n.toLocaleString('id-ID');
+        const rf = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+        const IC = { home: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z', search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3', heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z', cal: 'M3 6h18v15H3zM3 10h18M8 3v4M16 3v4', inbox: 'M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v7H2v-7z', chart: 'M4 20V10M10 20V4M16 20v-8M22 20H2', shield: 'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z', check: 'M5 12l5 5 9-10', users: 'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8', scale: 'M12 3v18M5 7h14M5 7l-3 8a3 3 0 0 0 6 0zM19 7l-3 8a3 3 0 0 0 6 0z', plan: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4', out: 'M9 21H5V3h4M16 17l5-5-5-5M21 12H9', box: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', tag: 'M3 12V3h9l9 9-9 9z', bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0' };
+        const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+        const PICS = {
+            MUA: [
+                'photo-1650377509428-11e7fe8614a9',
+                'photo-1673073180049-9ef7846f28dd',
+                'photo-1673073220743-ee78b02eb029',
+                'photo-1724985974844-146a7076b3b1',
+                'photo-1709777863741-e6bd986dda74',
+                'photo-1650377509454-1bbd8392e122'
+            ],
+            Venue: [
+                'photo-1541700513212-79f419c0221d',
+                'photo-1614226931943-f31400839ef3',
+                'photo-1519167758481-83f550bb49b3',
+                'photo-1511285560929-80b456fea0bc',
+                'photo-1525272149490-82288cb110a0',
+                'photo-1464366400600-7168b8af9bc3'
+            ],
+            Catering: [
+                'photo-1555244162-803834f70033',
+                'photo-1504674900247-0877df9cc836',
+                'photo-1555396273-367ea4eb4db5',
+                'photo-1578474846511-04ba529f0b88',
+                'photo-1467003909585-2f8a72700288'
+            ],
+            Dekorasi: [
+                'photo-1519741497674-611481863552',
+                'photo-1478146896981-b80fe463b330',
+                'photo-1527529482837-4698179dc6ce',
+                'photo-1465495976277-4387d4b0b4c6',
+                'photo-1513151233558-d860c5398176'
+            ],
+            Fotografi: [
+                'photo-1678782086537-0cefd87257b6',
+                'photo-1630930014595-019a27a959b5',
+                'photo-1650377509454-1bbd8392e122',
+                'photo-1603651308320-8006d20255c3',
+                'photo-1623991614441-2b124385eb63',
+                'photo-1650377509488-724221735c19'
+            ],
+            WO: [
+                'photo-1623210412831-e29c8c5b81cf',
+                'photo-1603651308320-8006d20255c3',
+                'photo-1623991614441-2b124385eb63',
+                'photo-1650377509488-724221735c19',
+                'photo-1511795409834-ef04bbd61622',
+                'photo-1522673607200-164d1b6ce486'
+            ],
+            Busana: [
+                'photo-1636565024907-6f105fd5b52e',
+                'photo-1711546643604-36ca2fb5918e',
+                'photo-1587238578925-0f2527672317',
+                'photo-1724985975331-64eb105ff20b',
+                'photo-1614226931943-f31400839ef3',
+                'photo-1709777863741-e6bd986dda74'
+            ],
+            Florist: [
+                'photo-1623991614441-2b124385eb63',
+                'photo-1561181286-d3fee7d55364',
+                'photo-1526047932273-341f2a7631f9',
+                'photo-1563245372-f21724e3856d',
+                'photo-1508615070457-7baeba4003ab'
+            ]
+        };
+
+        function fallbackArt(id, c, w, h) {
+            const PAL = [
+                ['#FFFFFF', '#881337', '#D97706', '#F8FAFC', '#9F1239', .5],
+                ['#F8FAFC', '#700E2C', '#334155', '#E2E8F0', '#FFFFFF', .85],
+                ['#FFFFFF', '#881337', '#64748B', '#F1F5F9', '#FFFFFF', .8],
+                ['#F8FAFC', '#881337', '#BE123C', '#E2E8F0', '#FFFFFF', .7],
+                ['#0F172A', '#FFFFFF', '#64748B', '#881337', '#9F1239', .28]
+            ], k = c == 'Masuk' ? 4 : id % 4, P = PAL[k];
+            let o = `<defs><linearGradient id="ag${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[3]}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#ag${k})"/><circle cx="${w * .78 | 0}" cy="${h * .22 | 0}" r="${h * .18 | 0}" fill="${P[4]}" opacity="${P[5]}"/><circle cx="${w * .16 | 0}" cy="${h * .12 | 0}" r="${h * .07 | 0}" fill="${P[1]}" opacity=".06"/><path d="M${w * .25 | 0} ${h}V${h * .43 | 0}a${w * .25 | 0} ${w * .25 | 0} 0 0 1 ${w * .5 | 0} 0V${h}" fill="none" stroke="${P[1]}" stroke-width="${Math.max(2, w * .008) | 0}" opacity=".42"/>`;
+            for (let side = 0; side < 2; side++) { const x = w * (side ? .79 : .21), dir = side ? -1 : 1; o += `<path d="M${x | 0} ${h}Q${(x + dir * w * .06) | 0} ${h * .62 | 0} ${(x + dir * w * .03) | 0} ${h * .36 | 0}" stroke="${P[2]}" stroke-width="${Math.max(1.5, w * .004) | 0}" fill="none" opacity=".7"/>`; for (let i = 0; i < 4; i++) { const y = h * (.75 - i * .1), leafX = x + dir * w * (.025 + i * .006); o += `<ellipse cx="${leafX | 0}" cy="${y | 0}" rx="${w * .025 | 0}" ry="${h * .012 | 0}" transform="rotate(${dir * -35} ${leafX | 0} ${y | 0})" fill="${P[2]}" opacity=".65"/>` } }
+            return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi ${c}">${o}</svg>`;
+        }
+
+        function art(id, c, w, h) {
+            let pid = null;
+            const str = ('' + c).trim(), catClean = str.replace(/\d+$/, '');
+            if (catClean === 'Pengantin') pid = 'photo-1721747994983-96d23e197487';
+            else if (catClean === 'Masuk') pid = 'photo-1630930014595-019a27a959b5';
+            else if (PICS[catClean]) {
+                const list = PICS[catClean];
+                pid = list[(Math.abs(id) || 0) % list.length];
+            } else {
+                const found = Object.keys(PICS).find(k => catClean.startsWith(k));
+                if (found) {
+                    const list = PICS[found];
+                    pid = list[(Math.abs(id) || 0) % list.length];
+                }
+            }
+            if (pid) {
+                const targetW = Math.max((w || 400) * 2, 800);
+                const targetH = Math.max((h || 300) * 2, Math.round(targetW * ((h || 300) / (w || 400))));
+                const cropParam = catClean === 'Pengantin' ? '&crop=top' : '';
+                return `<img src="https://images.unsplash.com/${pid}?auto=format&fit=crop${cropParam}&w=${targetW}&h=${targetH}&q=85" alt="${c}" loading="lazy" decoding="async">`;
+            }
+            return fallbackArt(id, c, w, h);
+        }
+        const DS = { MUA: 'Layanan rias pengantin dan keluarga dengan produk berkualitas dan tim berpengalaman.', Venue: 'Tempat resepsi dengan fasilitas lengkap, area parkir luas, dan tim operasional.', Catering: 'Katering pernikahan dengan menu tradisional dan modern, lengkap dengan tim saji.', Dekorasi: 'Dekorasi pelaminan dan area resepsi sesuai tema, dari konsep hingga pemasangan.', Fotografi: 'Dokumentasi foto akad, resepsi, dan prewedding dengan tim profesional.', WO: 'Pendampingan perencanaan dan koordinasi hari-H agar acara berjalan sesuai rencana.', Busana: 'Penyewaan dan penyesuaian busana pengantin, kebaya, jas, dan busana adat.', Florist: 'Rangkaian bunga segar untuk buket, corsage, dan dekorasi bunga.' };
+        const LOCS = {
+            'Jawa Timur': ['Malang', 'Batu', 'Surabaya'],
+            'DKI Jakarta': ['Jakarta'],
+            'Jawa Barat': ['Bandung'],
+            'Jawa Tengah': ['Semarang', 'Solo'],
+            'DI Yogyakarta': ['Yogyakarta'],
+            'Bali': ['Denpasar']
+        };
+        const PROVS = ['Semua', ...Object.keys(LOCS)];
+        const getCities = pv => pv && pv != 'Semua' ? ['Semua', ...(LOCS[pv] || [])] : ['Semua', ...Object.values(LOCS).flat()];
+        const V = [
+            { id: 1, n: 'Aurelia Makeup', c: 'MUA', ct: 'Malang', pv: 'Jawa Timur', r: 4.9, rv: 128, p: [['Akad', 3500000], ['Akad + Resepsi', 6000000], ['Keluarga (4 orang)', 2800000]] },
+            { id: 2, n: 'Griya Santika Ballroom', c: 'Venue', ct: 'Malang', pv: 'Jawa Timur', r: 4.7, rv: 86, p: [['Sewa gedung 300 tamu', 45000000], ['Sewa gedung 500 tamu', 68000000], ['Venue + dekorasi dasar', 82000000]] },
+            { id: 3, n: 'Dapur Nusantara', c: 'Catering', ct: 'Surabaya', pv: 'Jawa Timur', r: 4.8, rv: 203, p: [['Prasmanan 300 pax', 25500000], ['Prasmanan 500 pax', 42500000], ['Buffet + dessert 500 pax', 55000000]] },
+            { id: 4, n: 'Velvet & Vine Decor', c: 'Dekorasi', ct: 'Malang', pv: 'Jawa Timur', r: 4.6, rv: 64, pr: 1, p: [['Pelaminan klasik', 12000000], ['Pelaminan + meja tamu', 18500000], ['Dekorasi gedung penuh', 30000000]] },
+            { id: 5, n: 'Lensa Janji', c: 'Fotografi', ct: 'Surabaya', pv: 'Jawa Timur', r: 4.9, rv: 151, p: [['Akad (4 jam)', 3500000], ['Full day', 6500000], ['Full day + prewedding', 9500000]] },
+            { id: 6, n: 'Sehati Wedding Organizer', c: 'WO', ct: 'Malang', pv: 'Jawa Timur', r: 4.5, rv: 47, p: [['Day-of coordinator', 5000000], ['Partial WO', 10000000], ['Full service WO', 15000000]] },
+            { id: 7, n: 'Kebaya Ratna', c: 'Busana', ct: 'Batu', pv: 'Jawa Timur', r: 4.7, rv: 59, p: [['Sewa kebaya akad', 2500000], ['Kebaya + jas', 4500000], ['Busana adat lengkap', 7500000]] },
+            { id: 8, n: 'Bunga Mawar Florist', c: 'Florist', ct: 'Batu', pv: 'Jawa Timur', r: 4.8, rv: 72, p: [['Hand bouquet', 850000], ['Bouquet + corsage', 2500000], ['Standing flower 6 pcs', 5500000]] },
+            { id: 9, n: 'Studio Senja', c: 'Fotografi', ct: 'Jakarta', pv: 'DKI Jakarta', r: 4.9, rv: 110, p: [['Akad & Resepsi', 7000000], ['Prewedding Cinematic', 5000000], ['All-in Package', 12000000]] },
+            { id: 10, n: 'Kencana Art Décor', c: 'Dekorasi', ct: 'Bandung', pv: 'Jawa Barat', r: 4.8, rv: 84, p: [['Modern Minimalis', 14000000], ['Rustic Garden', 20000000], ['Grand Luxury', 35000000]] },
+            { id: 11, n: 'Jogja Heritage WO', c: 'WO', ct: 'Yogyakarta', pv: 'DI Yogyakarta', r: 4.8, rv: 95, p: [['Akad Coordinator', 4500000], ['Full Wedding Planner', 12500000], ['Royal Javanese Wedding', 18000000]] },
+            { id: 12, n: 'Puri Sekar Florist', c: 'Florist', ct: 'Solo', pv: 'Jawa Tengah', r: 4.7, rv: 41, p: [['Hand Bouquet & Corsage', 950000], ['Pelaminan Floral Setup', 4500000], ['Full Venue Floral', 9000000]] },
+            { id: 13, n: 'Bali Sunset Pavilion', c: 'Venue', ct: 'Denpasar', pv: 'Bali', r: 4.9, rv: 118, pr: 1, p: [['Cliffside Chapel 100 pax', 38000000], ['Sunset Lawn 250 pax', 55000000], ['Private Villa Full Day', 75000000]] }
+        ];
+        const CATS = [...new Set(V.map(v => v.c))], mn = v => Math.min(...v.p.map(x => x[1]));
+        let TB = 150e6;
+        let USER_COUPLE = {
+            bride: 'Rina',
+            groom: 'Dimas',
+            get title() { return `${this.bride} & ${this.groom}`; },
+            get initials() { return `${(this.bride[0] || 'R')}${(this.groom[0] || 'D')}`.toUpperCase(); },
+            date: '2027-08-14',
+            dateLabel: '14 Agustus 2027',
+            city: 'Malang',
+            theme: 'Tradisional Jawa Solo Modern',
+            archives: []
+        };
+        const RV = [['Nadia P.', 'Layanan sesuai paket yang disepakati dan tim datang tepat waktu.', 5, 'Okt 2026'], ['Fitri A.', 'Komunikasi cepat dan rincian paket dijelaskan sejak awal.', 5, 'Sep 2026'], ['Rama S.', 'Hasil sesuai harapan, hanya jadwal sempat bergeser sedikit.', 4, 'Agu 2026']];
+        const CHATS = {
+            'Aurelia Makeup': [
+                { from: 'v', text: 'Halo kak Rina & Dimas! Terima kasih sudah menghubungi Aurelia Makeup. Ada yang bisa kami bantu terkait riasan pengantin adat Jawa atau modern?', time: '09:15' },
+                { from: 'c', text: 'Halo kak! Kami berencana melangsungkan akad dan resepsi di Malang tanggal 14 Agustus 2027. Apakah paket Akad + Resepsi masih tersedia?', time: '09:22' },
+                { from: 'v', text: 'Tanggal 14 Agustus 2027 masih tersedia kak! Paket sudah lengkap termasuk paes, melati segar, dan rias kedua orang tua pengantin.', time: '09:28' }
+            ],
+            'Griya Santika Ballroom': [
+                { from: 'v', text: 'Selamat datang di Griya Santika Ballroom. Ada yang bisa kami bantu terkait tanggal sewa gedung atau survei lokasi?', time: '10:00' },
+                { from: 'c', text: 'Halo, apakah untuk tanggal 14 Agustus 2027 ballroom kapasitas 500 pax masih kosong?', time: '10:14' },
+                { from: 'v', text: 'Halo kak Rina & Dimas, tanggal tersebut masih open slot. Kakak bisa jadwalkan survei lokasi minggu ini jika berkenan.', time: '10:30' }
+            ],
+            'Lensa Janji': [
+                { from: 'v', text: 'Halo kak! Lensa Janji siap mendokumentasikan momen sakral hari bahagia kakak. Butuh paket foto akad atau full day wedding?', time: '14:20' }
+            ]
+        };
+        const D = {
+            O: [{ v: 'Aurelia Makeup', p: 'Akad + Resepsi', d: '14 Agu 2027', s: 'Confirmed' }, { v: 'Lensa Janji', p: 'Full day', d: '14 Agu 2027', s: 'Pending' }, { v: 'Dapur Nusantara', p: 'Prasmanan 500 pax', d: '14 Agu 2027', s: 'Rejected' }],
+            B: [{ c: 'Venue', n: 'Griya Santika Ballroom', e: 45e6, a: 10e6, s: 'Partial' }, { c: 'Catering', n: 'Dapur Nusantara', e: 42.5e6, a: 0, s: 'Unpaid' }, { c: 'MUA', n: 'Aurelia Makeup', e: 6e6, a: 6e6, s: 'Paid' }, { c: 'Fotografi', n: 'Lensa Janji', e: 6.5e6, a: 0, s: 'Unpaid' }, { c: 'Dekorasi', n: 'Velvet & Vine Decor', e: 12e6, a: 0, s: 'Unpaid' }],
+            T: [{ t: 'Menentukan tanggal pernikahan', dl: 'Selesai', d: 1 }, { t: 'Menentukan anggaran', dl: 'Selesai', d: 1 }, { t: 'Memilih venue', dl: '30 Nov', d: 1 }, { t: 'Memilih MUA', dl: '15 Des', d: 1 }, { t: 'Memesan fotografer', dl: '20 Des', d: 0 }, { t: 'Memilih catering', dl: '10 Jan', d: 0 }, { t: 'Memilih dekorasi', dl: '28 Feb', d: 0 }, { t: 'Menyiapkan undangan', dl: '1 Mei', d: 0 }, { t: 'Memesan souvenir', dl: '1 Jun', d: 0 }, { t: 'Konfirmasi seluruh vendor', dl: '1 Jul', d: 0 }],
+            R: [{ c: 'Rina & Dimas', p: 'Akad + Resepsi', d: '14 Agu 2027', k: 'Booking', at: '18 Nov', s: 'Pending' }, { c: 'Sari & Bayu', p: 'Akad', d: '21 Nov 2026', k: 'Booking', at: '12 Nov', s: 'Confirmed' }, { c: 'Putri & Aji', p: 'Akad + Resepsi', d: '5 Des 2026', k: 'Inquiry', at: '11 Nov', s: 'Pending' }, { c: 'Dewi & Fajar', p: 'Keluarga (4 orang)', d: '12 Des 2026', k: 'Booking', at: '9 Nov', s: 'Pending' }, { c: 'Lia & Rendi', p: 'Akad', d: '28 Nov 2026', k: 'Booking', at: '2 Nov', s: 'Rejected' }],
+            PK: [{ n: 'Akad', p: 3500000, a: 1, v: 1920, i: 120, b: 41 }, { n: 'Akad + Resepsi', p: 6000000, a: 1, v: 2210, i: 142, b: 48 }, { n: 'Keluarga (4 orang)', p: 2800000, a: 1, v: 690, i: 50, b: 7 }, { n: 'Bridal premium', p: 9500000, a: 0, v: 0, i: 0, b: 0 }],
+            AV: [{ n: 'Pesona Bridal Gallery', c: 'Busana', ct: 'Surabaya', pv: 'Jawa Timur', dc: 'KTP, NIB, 12 foto', at: '17 Nov', s: 'Pending' }, { n: 'Harmoni Musik', c: 'Entertainment', ct: 'Malang', pv: 'Jawa Timur', dc: 'KTP, 8 foto', at: '16 Nov', s: 'Pending' }, { n: 'Cipta Rasa Catering', c: 'Catering', ct: 'Batu', pv: 'Jawa Timur', dc: 'KTP, NIB, PIRT, 10 foto', at: '14 Nov', s: 'Pending' }, { n: 'Mahardika Sound & Light', c: 'Entertainment', ct: 'Semarang', pv: 'Jawa Tengah', dc: 'KTP, NIB, 15 foto', at: '10 Nov', s: 'Pending' }, { n: 'Dewata Photo Story', c: 'Fotografi', ct: 'Denpasar', pv: 'Bali', dc: 'KTP, NIB, 20 foto', at: '3 Nov', s: 'Approved' }],
+            RP: [{ t: 'Ulasan pada Griya Santika Ballroom', w: 'Memuat informasi pribadi pihak lain', by: 'Pengguna', s: 'Pending' }, { t: 'Profil Velvet & Vine Decor', w: 'Foto portofolio diduga bukan milik vendor', by: 'Vendor lain', s: 'Pending' }, { t: 'Ulasan pada Lensa Janji', w: 'Dilaporkan sebagai spam', by: 'Vendor', s: 'Pending' }],
+            KT: CATS.concat(['Entertainment']).map(c => ({ n: c, a: 1, c: V.filter(v => v.c == c).length + (c == 'Entertainment' ? 1 : 0) }))
+        };
+        const ST = { Pending: ['Pending Confirmation', 'wa'], Confirmed: ['Confirmed', 'ok'], Rejected: ['Rejected', 'er'], Cancelled: ['Cancelled', 'er'], Approved: ['Approved', 'ok'], Kept: ['Dipertahankan', 'ok'], Removed: ['Dihapus', 'er'], Unpaid: ['Unpaid', 'er'], Partial: ['Partial', 'wa'], Paid: ['Paid', 'ok'] };
+        const pl = s => `<span class="pl ${ST[s][1]}">${ST[s][0]}</span>`;
+        const hb = (l, v, m, f, c) => `<div class="hr"><span>${l}</span><div class="tr"><i class="${c || ''}" style="width:${Math.min(100, v / m * 100)}%"></i></div><b>${f}</b></div>`;
+        const kp = (l, v, s) => `<div class="card"><div class="mu sm">${l}</div><div class="kv">${v}</div><div class="dl mu">${s || ''}</div></div>`;
+        const cc = (a, lg) => { const m = Math.max(...a.map(x => x[1])); return `<div class="cc">${a.map(x => `<div><div class="bs"><i style="height:${x[1] / m * 88}%" title="${x[1]}"></i>${x[2] != null ? `<i style="height:${x[2] / m * 88}%"></i>` : ''}</div><small>${x[0]}</small></div>`).join('')}</div>${lg ? `<div class="lgd"><span><i></i>${lg[0]}</span><span><i></i>${lg[1]}</span></div>` : ''}` };
+        const REGISTERED_USERS = {
+            'rina.dimas@email.com': { role: 'c', name: 'Rina & Dimas', couple: { bride: 'Rina', groom: 'Dimas', date: '2027-08-14', city: 'Malang', theme: 'Tradisional Jawa Solo Modern' } },
+            'studio@aureliamakeup.id': { role: 'v', name: 'Aurelia Makeup' },
+            'admin@wedlink.id': { role: 'a', name: 'Admin WedLink' }
+        };
+        const NAV = { c: [['c-beranda', 'Beranda', 'home'], ['c-jelajahi', 'Jelajahi vendor', 'search'], ['c-bandingkan', 'Bandingkan', 'scale'], ['c-pernikahanku', 'Pernikahanku', 'plan']], v: [['v-dashboard', 'Dashboard', 'chart'], ['v-permintaan', 'Inquiry & booking', 'inbox'], ['v-paket', 'Paket & portofolio', 'box'], ['v-jadwal', 'Ketersediaan', 'cal']], a: [['a-ringkasan', 'Ringkasan', 'chart'], ['a-verifikasi', 'Verifikasi vendor', 'check'], ['a-moderasi', 'Laporan & moderasi', 'shield'], ['a-kategori', 'Kategori', 'tag']] };
+        const HOME = { c: 'c-pernikahanku', v: 'v-dashboard', a: 'a-ringkasan' }, DEMO = { c: ['rina.dimas@email.com', 'Pengantin'], v: ['studio@aureliamakeup.id', 'Vendor'], a: ['admin@wedlink.id', 'Administrator'] };
+        const S = { view: 'c-beranda', user: 'c', role: 'c', authMode: 'login', next: null, vid: 1, q: '', cat: 'Semua', prov: 'Semua', city: 'Semua', max: 0, sort: 'rating', fs: 0, tab: 'checklist', rq: 'Semua', saved: new Set([1, 5]), cmp: new Set() };
+        const cal = {};[24, 25].forEach(d => cal[d] = 'u');[13, 20].forEach(d => cal[d] = 't');[5, 12, 19, 26].forEach(d => cal[d] = 'b');
+
+        function card(v) { return `<article class="vc"><a class="im" href="#c-vendor-${v.id}">${art(v.id, v.c, 400, 300)}<span class="cat-chip">${v.c}</span>${v.pr ? '<b class="tag">Disponsori</b>' : ''}<button class="ht" aria-label="Simpan vendor" onclick="event.preventDefault();sv(${v.id})">${ic('heart').replace('fill="none"', S.saved.has(v.id) ? 'fill="currentColor"' : 'fill="none"')}</button></a><div class="vb"><span class="mu sm">${v.ct}, ${v.pv}</span><h3><a href="#c-vendor-${v.id}">${v.n}</a></h3><div class="row" style="margin:4px 0"><span class="st">★</span> <b>${v.r.toFixed(1)}</b> <span class="mu sm">(${v.rv} ulasan)</span></div><div class="pr"><small style="display:block;font-size:11px;color:var(--mu);font-weight:400;text-transform:uppercase;letter-spacing:0.04em">Mulai dari</small>${rp(mn(v))}</div></div><div class="vf"><a class="btn s" href="#c-vendor-${v.id}">Lihat paket</a><label class="in sm mu"><input type="checkbox" ${S.cmp.has(v.id) ? 'checked' : ''} onchange="cp(${v.id},this)">Bandingkan</label></div></article>` }
+
+        const VW = {
+            login: () => {
+                const isReg = S.authMode == 'register';
+                return `<div class="lw"><div class="la">${art(isReg ? 4 : 2, isReg ? 'Daftar' : 'Masuk', 700, 900)}<div class="lq"><div class="lg">Wed<i>Link</i></div><p>${isReg ? 'Bergabunglah untuk merencanakan pernikahan impian atau menawarkan jasa profesional pernikahan.' : 'Satu platform untuk menemukan vendor pernikahan dan merencanakan hari istimewa.'}</p></div></div>
+<div class="lf" style="max-width:460px"><a href="#c-beranda" class="sm lk">← Kembali ke beranda</a>
+<h1 style="margin-top:14px">${isReg ? 'Daftar Akun Baru' : 'Masuk ke WedLink'}</h1>
+<p class="mu">${isReg ? 'Pilih peran akun yang ingin Anda daftarkan di WedLink.' : 'Pilih jenis akun untuk melihat simulasi masing-masing peran.'}</p>
+<p class="mu">${isReg ? 'Semua kolom di bawah ini dapat Anda ketik langsung menggunakan keyboard.' : 'Ketik email & password Anda, atau pilih simulasi akun instan di bawah.'}</p>
+
+<div class="seg" style="grid-template-columns:1fr 1fr;margin:14px 0 16px">
+    <button type="button" class="${!isReg ? 'on' : ''}" onclick="S.authMode='login';render()">Masuk Akun</button>
+    <button type="button" class="${isReg ? 'on' : ''}" onclick="S.authMode='register';render()">Daftar Baru</button>
+</div>
+
+${!isReg ? `
+<form onsubmit="event.preventDefault();sign()">
+<div class="seg">${[['c', 'Pengantin'], ['v', 'Vendor'], ['a', 'Admin']].map(x => `<button type="button" class="${S.role == x[0] ? 'on' : ''}" onclick="S.role='${x[0]}';render()">${x[1]}</button>`).join('')}</div>
+<label>Email<input type="email" value="${DEMO[S.role][0]}" required></label>
+<label>Kata sandi<input type="password" value="demo12345" required></label>
+<label>Email Akun<input type="email" id="log-em" value="${DEMO[S.role][0]}" placeholder="Ketik email akun Anda" required autocomplete="email"></label>
+<label>Kata Sandi<input type="password" id="log-pw" value="demo12345" placeholder="Ketik kata sandi" required autocomplete="current-password"></label>
+<button class="btn p w100">Masuk sebagai ${DEMO[S.role][1]}</button>
+<p class="mu sm" style="margin-top:14px">Belum punya akun? <a class="lk" href="javascript:void(0)" onclick="S.authMode='register';render()">Daftar akun pengantin atau vendor sekarang</a></p>
+</form>
+` : `
+<div class="seg" style="grid-template-columns:1fr 1fr;margin-bottom:14px">
+    <button type="button" class="${S.role == 'c' ? 'on' : ''}" onclick="S.role='c';render()">Calon Pengantin</button>
+    <button type="button" class="${S.role == 'v' ? 'on' : ''}" onclick="S.role='v';render()">Vendor Pernikahan</button>
+</div>
+
+${S.role == 'c' ? `
+<form onsubmit="event.preventDefault();registerPengantin()">
+<div class="two" style="gap:10px">
+    <label>Nama Mempelai 1 (Wanita)<input id="reg-b" placeholder="Contoh: Rina" required></label>
+    <label>Nama Mempelai 2 (Pria)<input id="reg-g" placeholder="Contoh: Dimas" required></label>
+    <label>Nama Mempelai 1 (Wanita)<input id="reg-b" placeholder="Ketik nama Anda (contoh: Siti)" required autocomplete="off"></label>
+    <label>Nama Mempelai 2 (Pria)<input id="reg-g" placeholder="Ketik nama pasangan (contoh: Bayu)" required autocomplete="off"></label>
+</div>
+<label>Email Akun<input type="email" id="reg-em" placeholder="nama@email.com" required></label>
+<label>Nomor WhatsApp<input type="tel" id="reg-wa" placeholder="081234567890" required></label>
+<label>Email Akun Baru<input type="email" id="reg-em" placeholder="Ketik email Anda (contoh: siti@email.com)" required autocomplete="email"></label>
+<label>Nomor WhatsApp Aktif<input type="tel" id="reg-wa" placeholder="Ketik no. WhatsApp (contoh: 081234567890)" required autocomplete="tel"></label>
+<div class="two" style="gap:10px">
+    <label>Rencana Tanggal Acara<input type="date" id="reg-dt" value="2027-08-14" required></label>
+    <label>Rencana Tanggal Acara<input type="date" id="reg-dt" value="2027-10-24" required></label>
+    <label>Kota Acara<select id="reg-ct">${getCities('Jawa Timur').concat(['Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang']).map(c => `<option ${c == 'Malang' ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+</div>
+<label>Tema / Konsep Pernikahan<input id="reg-th" placeholder="Contoh: Tradisional Jawa Solo Modern / Sunda" value="Tradisional Jawa Solo Modern"></label>
+<label>Kata Sandi<input type="password" id="reg-pw" value="pengantin123" required></label>
+<label>Tema / Konsep Pernikahan<input id="reg-th" placeholder="Ketik konsep acara (contoh: Jawa Solo Modern / Sunda)" value="Tradisional Jawa Solo Modern"></label>
+<label>Kata Sandi Baru<input type="password" id="reg-pw" placeholder="Ketik kata sandi akun" value="pengantin123" required autocomplete="new-password"></label>
+<button class="btn p w100" style="margin-top:10px">Daftar Akun Pengantin & Mulai Perencanaan</button>
+<p class="mu sm" style="margin-top:14px">Sudah punya akun? <a class="lk" href="javascript:void(0)" onclick="S.authMode='login';render()">Masuk ke akun Anda</a></p>
+</form>
+` : `
+<form onsubmit="event.preventDefault();registerVendor()">
+<label>Nama Bisnis / Brand Vendor<input id="reg-vn" placeholder="Contoh: Mahligai Adat Nusantara" required></label>
+<label>Nama Bisnis / Brand Vendor<input id="reg-vn" placeholder="Ketik nama bisnis (contoh: Mahligai Adat Nusantara)" required autocomplete="off"></label>
+<div class="two" style="gap:10px">
+    <label>Kategori Vendor<select id="reg-vc">${CATS.map(c => `<option>${c}</option>`).join('')}</select></label>
+    <label>Kota Operasional<select id="reg-vct">${getCities('Jawa Timur').concat(['Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang']).map(c => `<option ${c == 'Malang' ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+</div>
+<label>Email Bisnis<input type="email" id="reg-vem" placeholder="official@mahligai.id" required></label>
+<label>Nomor WhatsApp Admin<input type="tel" id="reg-vwa" placeholder="081234567890" required></label>
+<label>Nomor Induk Berusaha (NIB) / KTP Penanggung Jawab<input id="reg-nib" placeholder="Contoh: 1289038102931 (OSS)" required></label>
+<label>Kata Sandi Akun<input type="password" id="reg-vpw" value="vendor123" required></label>
+<label>Email Bisnis Resmi<input type="email" id="reg-vem" placeholder="official@mahligai.id" required autocomplete="email"></label>
+<label>Nomor WhatsApp Admin<input type="tel" id="reg-vwa" placeholder="081234567890" required autocomplete="tel"></label>
+<label>Nomor Induk Berusaha (NIB) / KTP Penanggung Jawab<input id="reg-nib" placeholder="Contoh: 1289038102931 (OSS)" required autocomplete="off"></label>
+<label>Kata Sandi Akun<input type="password" id="reg-vpw" value="vendor123" required autocomplete="new-password"></label>
+<button class="btn p w100" style="margin-top:10px">Daftar sebagai Vendor (Ajukan Kemitraan)</button>
+<p class="mu sm" style="margin-top:14px">Pendaftaran vendor akan ditinjau tim verifikasi WedLink dalam 1x24 jam. Sudah punya akun? <a class="lk" href="javascript:void(0)" onclick="S.authMode='login';render()">Masuk di sini</a></p>
+</form>
+`}
+`}
+</div></div>`;
+            },
+            'c-beranda': () => `<section class="hero"><div><span class="brand-pill">Inspirasi & Direktori Pernikahan Nusantara</span><h1 class="hero-title">Rencanakan pernikahan impianmu dengan anggun & bermakna.</h1><p class="hero-desc">Temukan vendor rias pengantin adat, busana kebaya, dekorasi pelaminan gebyok, katering nusantara, hingga dokumentasi momen sakral terbaik di kotamu.</p>
+<div class="row" style="gap:10px;margin-bottom:20px;flex-wrap:wrap">
+<button class="btn p" style="padding:10px 22px;font-weight:600" onclick="S.role='c';S.authMode='register';go('login')">Daftar Akun Pengantin Baru</button>
+<button class="btn" style="padding:10px 18px" onclick="S.role='c';S.authMode='login';sign()">Masuk Cepat Demo (Rina & Dimas)</button>
+</div>
+<div class="sb"><input id="hq" placeholder="Cari MUA, kebaya, dekorasi, fotografer..." aria-label="Cari vendor"><select id="hc" aria-label="Kategori"><option value="Semua">Semua Kategori</option>${CATS.map(c => `<option ${c == S.cat ? 'selected' : ''}>${c}</option>`).join('')}</select><select id="hl" aria-label="Wilayah"><option value="Semua|Semua">Semua Wilayah</option>${Object.entries(LOCS).map(([p, cts]) => `<optgroup label="${p}"><option value="${p}|Semua">Semua di ${p}</option>${cts.map(c => `<option value="${p}|${c}">${c}, ${p}</option>`).join('')}</optgroup>`).join('')}</select><button class="btn p" onclick="heroSearch()">Cari Vendor</button></div>
+<p class="mu sm" style="margin-top:14px">Koleksi pilihan vendor pernikahan adat & modern di berbagai kota di Indonesia</p></div><div class="him-wrap"><div class="him">${art(1, 'Pengantin', 600, 750)}</div></div></section>
+<section class="sec"><span class="sec-badge">KATEGORI PERNIKAHAN</span><h2>Telusuri Kebutuhan Acara</h2><div class="cats">${CATS.map((c, i) => `<button class="cat" onclick="S.cat='${c}';S.q='';go('c-jelajahi')"><div class="im">${art(i + 3, c, 400, 240)}</div><div><b>${c}</b><span class="mu sm">${V.filter(v => v.c == c).length} vendor aktif</span></div></button>`).join('')}</div></section>
+<section class="sec"><span class="sec-badge">PILIHAN FAVORIT</span><h2>Vendor Pilihan Pengantin</h2><div class="grid">${[...V].sort((a, b) => b.r - a.r).slice(0, 4).map(card).join('')}</div></section>
+<section class="sec"><span class="sec-badge">KEUNGGULAN KAMI</span><h2>Mengapa Mempersiapkan Pernikahan Bersama WedLink?</h2><div class="why-sec"><div class="why-card"><span class="why-num">01</span><div class="why-bar"></div><h3>Sentuhan Tradisi & Adat</h3><p>Kurasi vendor yang memahami tata laksana prosesi pernikahan adat Nusantara—mulai dari adat Jawa (Solo, Jogja), Sunda, hingga sentuhan modern yang sakral.</p></div><div class="why-card"><span class="why-num">02</span><div class="why-bar"></div><h3>Transparansi Paket & Harga</h3><p>Rincian paket dan perkiraan biaya ditampilkan secara terbuka untuk memudahkan perencanaan anggaran keluarga tanpa biaya tak terduga.</p></div><div class="why-card"><span class="why-num">03</span><div class="why-bar"></div><h3>Inspirasi & Portofolio Nyata</h3><p>Eksplorasi karya riasan pengantin, keanggunan busana kebaya, kemegahan dekorasi pelaminan gebyok, dan ulasan asli dari pasangan pengantin.</p></div><div class="why-card"><span class="why-num">04</span><div class="why-bar"></div><h3>Perencanaan Rapi & Terpadu</h3><p>Kelola checklist persiapan nikah, pantau alokasi pengeluaran, dan koordinasikan seluruh kebutuhan acaramu dalam satu tempat.</p></div></div></section>
+<section class="sec"><span class="sec-badge">LANGKAH MUDAH</span><h2>Cara Praktis Memulai</h2><div class="steps"><div><b>1</b><h3>Jelajahi & Bandingkan</h3><p class="mu">Filter berdasarkan kategori, kota, dan konsep acara. Bandingkan detail paket vendor dengan mudah.</p></div><div><b>2</b><h3>Tanya & Konsultasi</h3><p class="mu">Kirimkan pertanyaan atau ajukan tanggal untuk mendiskusikan konsep pernikahan impianmu bersama vendor.</p></div><div><b>3</b><h3>Rencanakan dengan Tenang</h3><p class="mu">Pantau checklist persiapan dan alokasi anggaran pernikahan dengan rapi sampai hari bahagia tiba.</p></div></div></section>
+<section class="sec cta"><div><h2 style="color:#fff;margin:0 0 6px">Punya bisnis jasa pernikahan?</h2><p>Bergabunglah bersama komunitas vendor pernikahan di WedLink. Tampilkan portofolio terbaikmu dan jangkau calon pengantin di kotamu.</p></div><button class="btn sp" onclick="S.role='v';S.authMode='register';go('login')">Daftar sebagai Vendor</button></section>`,
+            'c-jelajahi': () => `<div class="bc">Beranda / Jelajahi vendor</div><h1 style="margin-bottom:16px">Jelajahi vendor</h1><div class="ex"><div class="pn"><label>Pencarian<input id="q" oninput="S.q=this.value;lst()" placeholder="Nama vendor atau lokasi"></label>
+<label>Kategori<select onchange="S.cat=this.value;lst()">${['Semua', ...CATS].map(c => `<option ${c == S.cat ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+<label>Provinsi<select onchange="setProv(this.value)">${PROVS.map(p => `<option ${p == S.prov ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
+<label>Kota<select onchange="S.city=this.value;lst()">${getCities(S.prov).map(c => `<option ${c == S.city ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+<label>Harga mulai maksimum<select onchange="S.max=+this.value;lst()">${[[0, 'Semua harga'], [5e6, '≤ Rp5 jt'], [20e6, '≤ Rp20 jt'], [50e6, '≤ Rp50 jt']].map(x => `<option value="${x[0]}" ${x[0] == S.max ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>
+<label>Urutkan<select onchange="S.sort=this.value;lst()"><option value="rating" ${S.sort == 'rating' ? 'selected' : ''}>Rating tertinggi</option><option value="low" ${S.sort == 'low' ? 'selected' : ''}>Harga terendah</option><option value="high" ${S.sort == 'high' ? 'selected' : ''}>Harga tertinggi</option></select></label>
+<label class="in"><input type="checkbox" ${S.fs ? 'checked' : ''} onchange="S.fs=this.checked;lst()">Hanya yang tersimpan</label></div><div><p class="mu" id="cnt" style="margin-bottom:12px"></p><div id="res" class="grid"></div></div></div>`,
+            'c-vendor': () => {
+                const v = V.find(x => x.id == S.vid) || V[0];
+                let calH = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map(d => `<em>${d}</em>`).join('') + '<span></span>';
+                for (let d = 1; d <= 31; d++) {
+                    const s = cal[d] || 'a';
+                    const icon = { a: '✓', u: '✕', t: '?', b: 'Booked' }[s];
+                    calH += `<button type="button" class="${s}" onclick="pickVendorDate(${d},'${s}')" aria-label="Tanggal ${d} Des 2026, status ${{ a: 'tersedia', u: 'tidak tersedia', t: 'tentative', b: 'sudah dipesan' }[s]}">${d}<small>${icon}</small></button>`;
+                }
+                return `<div class="bc"><a href="#c-beranda">Beranda</a> / <a href="#c-jelajahi">Jelajahi vendor</a> / ${v.n}</div><div class="cov">${art(v.id, v.c, 1100, 400)}</div>
+<div class="dt" style="margin-top:20px"><div><div class="row"><span class="pl ok">Terverifikasi</span>${v.pr ? '<span class="pl">Disponsori</span>' : ''}</div><h1 style="font-size:28px;margin:8px 0 4px">${v.n}</h1><p class="mu"><span class="st">★</span> ${v.r.toFixed(1)} (${v.rv} ulasan) · ${v.c} · ${v.ct}, ${v.pv}</p>
+<div class="card" style="margin-top:20px"><h2>Tentang</h2><p>${DS[v.c]}</p></div>
+<div class="card"><h2>Paket dan harga</h2><div class="ov"><table><thead><tr><th>Paket</th><th>Harga</th></tr></thead><tbody>${v.p.map(p => `<tr><td>${p[0]}</td><td class="pr">${rf(p[1])}</td></tr>`).join('')}</tbody></table></div><p class="mu sm" style="margin-top:8px">Harga bersifat informatif dan dapat berubah sesuai kesepakatan dengan vendor.</p></div>
+
+<div class="card">
+<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+<div><h2 style="margin:0">Jadwal & Ketersediaan Tanggal</h2><div class="mu sm">Bulan Desember 2026 · Ketuk tanggal tersedia untuk mengisi formulir booking</div></div>
+<button class="btn s" style="font-size:12px;padding:3px 10px" onclick="openChat('${v.n}','c')">Tanya Ketersediaan Lain</button>
+</div>
+<div class="cal" style="max-width:440px">${calH}</div>
+<div class="row sm mu" style="gap:12px;margin-top:12px;font-size:12px">
+<span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#fff;border:1px solid #CBD5E1;border-radius:3px"></span>Tersedia (✓)</span>
+<span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:linear-gradient(135deg,#9F1239,#881337);border-radius:3px"></span>Sudah Dipesan (Booked)</span>
+<span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#FFFBEB;border:1px dashed #D97706;border-radius:3px"></span>Tentative (?)</span>
+</div>
+</div>
+
+<div class="card"><h2>Portofolio</h2><div class="gal">${[0, 1, 2, 3, 4, 5].map(i => `<div>${art(v.id + i, v.c + i, 300, 300)}</div>`).join('')}</div></div>
+
+<div class="card">
+<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+<h2 style="margin:0">Ulasan Pengantin (${v.rv})</h2>
+<button class="btn p s" onclick="openReviewModal(${v.id})">+ Tulis Ulasan</button>
+</div>
+${RV.map(r => `<div class="rv"><div class="row"><b>${r[0]}</b><span class="st">${'★'.repeat(r[2])}</span><span class="mu sm sp">${r[3]}</span></div><p>${r[1]}</p></div>`).join('')}
+</div>
+</div>
+
+<aside class="pn"><div class="mu sm">Harga mulai dari</div><div style="font-size:22px;font-weight:600;margin-bottom:14px">${rf(mn(v))}</div>
+<label>Paket<select id="bp">${v.p.map((p, i) => `<option value="${i}">${p[0]} · ${rp(p[1])}</option>`).join('')}</select></label><label>Tanggal acara<input id="bd" type="date" min="2026-11-19"></label><label>Catatan untuk vendor<textarea id="bn" rows="3" placeholder="Jumlah tamu, lokasi, kebutuhan khusus"></textarea></label>
+<button class="btn p w100" onclick="act(${v.id},'b')">Ajukan booking</button>
+<button class="btn w100" style="margin-top:8px" onclick="openChat('${v.n}','c')">Kirim Pesan & Konsultasi</button>
+<div class="row" style="margin-top:8px"><button class="btn s sp" onclick="act(${v.id},'a')">Tambah ke anggaran</button><button class="btn s" onclick="sv(${v.id})">${S.saved.has(v.id) ? 'Tersimpan' : 'Simpan'}</button></div>
+<p class="mu sm" style="margin-top:12px">Konsultasi pesan gratis. Booking terkonfirmasi setelah vendor menyetujui ketersediaan tanggal.</p></aside></div>`},
+            'c-bandingkan': () => {
+                const L = V.filter(v => S.cmp.has(v.id)); if (!L.length) return `<h1>Bandingkan vendor</h1><div class="card" style="margin-top:16px;text-align:center;padding:40px"><p class="mu" style="margin-bottom:12px">Belum ada vendor yang dipilih. Centang “Bandingkan” pada kartu vendor, maksimal tiga.</p><a class="btn p" href="#c-jelajahi">Jelajahi vendor</a></div>`;
+                const R = [['Kategori', v => v.c], ['Lokasi', v => `${v.ct}, ${v.pv}`], ['Harga mulai', v => rf(mn(v))], ['Rating', v => '★ ' + v.r.toFixed(1)], ['Jumlah ulasan', v => v.rv], ['Jumlah paket', v => v.p.length], ['Verifikasi', v => 'Terverifikasi']];
+                return `<h1 style="margin-bottom:16px">Bandingkan vendor</h1><div class="card ov"><table><thead><tr><th></th>${L.map(v => `<th><a href="#c-vendor-${v.id}" class="lk">${v.n}</a></th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr><th>${r[0]}</th>${L.map(v => `<td>${r[1](v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mu sm">Bandingkan vendor pada kategori yang sama agar atribut lebih relevan.</p>`
+            },
+            'c-pernikahanku': () => {
+                const days = Math.max(0, Math.ceil((new Date(USER_COUPLE.date) - new Date()) / 864e5)), te = sum(D.B, 'e'), ta = sum(D.B, 'a'), dn = D.T.filter(t => t.d).length, pg = D.T.length ? Math.round(dn / D.T.length * 100) : 0, cs = {}; D.B.forEach(b => cs[b.c] = (cs[b.c] || 0) + b.e);
+                const tabs = [['ringkasan', 'Ringkasan'], ['checklist', 'Checklist'], ['anggaran', 'Anggaran'], ['pesanan', 'Inquiry & booking'], ['pengaturan', 'Pengaturan Acara']]; let b = '';
+                if (S.tab == 'ringkasan') b = `<div class="k">${kp('Hitung Mundur', days + ' hari', 'Target: ' + USER_COUPLE.dateLabel + ' (' + USER_COUPLE.city + ')')}${kp('Progres Checklist', pg + '%', dn + ' dari ' + D.T.length + ' tugas selesai')}${kp('Sisa Anggaran', rp(TB - ta), 'Total ' + rp(TB) + ' − Keluar ' + rp(ta))}${kp('Vendor Terkonfirmasi', D.O.filter(o => o.s == 'Confirmed').length + ' Vendor', D.O.filter(o => o.s == 'Pending').length + ' menunggu konfirmasi')}</div><div class="two"><div class="card"><h2>Anggaran per kategori</h2>${Object.entries(cs).map(c => hb(c[0], c[1], te, rp(c[1]))).join('')}</div><div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">Tugas berikutnya</h2><button class="btn s" style="font-size:12px;padding:3px 10px" onclick="S.tab='checklist';render()">Buka Checklist Lengkap (${D.T.length}) →</button></div><form onsubmit="event.preventDefault();addT('#nt-r','#ndl-r')" style="display:flex;gap:6px;margin-bottom:12px"><input type="text" id="nt-r" placeholder="Tambah checklist cepat..." style="flex:1;background:#fff;border:1px solid #CBD5E1;padding:7px 10px;border-radius:6px;font-size:13px"><input type="text" id="ndl-r" placeholder="Tenggat" style="width:100px;background:#fff;border:1px solid #CBD5E1;padding:7px 10px;border-radius:6px;font-size:13px"><button type="submit" class="btn p s">+ Tambah</button></form>${D.T.filter(t => !t.d).slice(0, 4).map(t => `<div class="ck"><span>${t.t}</span><small class="mu">${t.dl}</small></div>`).join('')}</div></div>`;
+                if (S.tab == 'checklist') b = `<div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,#FFF9F6,#FFFFFF);border:1px solid rgba(136,19,55,0.12)">
+<div class="row" style="justify-content:space-between;margin-bottom:8px"><div><b>Progres Checklist Pernikahan</b><div class="mu sm">${dn} dari ${D.T.length} tugas selesai (${pg}%)</div></div><span class="pl ${pg >= 80 ? 'ok' : 'wa'}">${pg}% Siap</span></div>
+<div class="tr" style="height:8px"><i style="width:${pg}%"></i></div></div>
+<div class="card" style="margin-bottom:16px;box-shadow:0 6px 20px -4px rgba(136,19,55,0.12);border:1.5px solid #F1D3D8">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:17px;margin:0;color:var(--sr)">Tambah Checklist Baru</h2><span class="mu sm">Ketik manual atau klik contoh cepat di bawah</span></div>
+<form id="f-task" onsubmit="event.preventDefault();addT('#nt','#ndl')" style="display:flex;gap:8px;flex-wrap:wrap">
+<input type="text" id="nt" placeholder="Ketik nama tugas baru (contoh: Fitting kebaya ibu pengantin)..." style="flex:3;min-width:240px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:10px 14px;border-radius:8px;font-size:14px;color:#0F172A" required autocomplete="off">
+<input type="text" id="ndl" placeholder="Tenggat (contoh: 15 Mar 2027)" style="flex:1;min-width:140px;background:#FFFFFF;border:1.5px solid #CBD5E1;padding:10px 14px;border-radius:8px;font-size:14px;color:#0F172A" autocomplete="off">
+<button type="submit" class="btn p" style="padding:10px 20px;font-weight:600;white-space:nowrap">+ Tambah Tugas</button>
+</form>
+<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--bd)" class="row sm">
+<span class="mu" style="font-weight:600">Contoh Cepat:</span>
+<button type="button" class="btn s" style="padding:4px 10px;font-size:12px;border-radius:6px" onclick="simType('Fitting akhir busana pengantin','1 Agu 2027')">+ Fitting Busana</button>
+<button type="button" class="btn s" style="padding:4px 10px;font-size:12px;border-radius:6px" onclick="simType('Beli souvenir tambahan 150 pcs','15 Mei 2027')">+ Beli Souvenir</button>
+<button type="button" class="btn s" style="padding:4px 10px;font-size:12px;border-radius:6px" onclick="simType('Tes food prasmanan menu katering','15 Feb 2027')">+ Tes Menu Katering</button>
+<button type="button" class="btn s" style="padding:4px 10px;font-size:12px;border-radius:6px" onclick="simType('Pesan cincin kawin custom','28 Feb 2027')">+ Cincin Kawin</button>
+</div></div>
+<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px;border-bottom:1px solid var(--bd);padding-bottom:8px"><b>Daftar Tugas Persiapan</b><span class="mu sm">${D.T.filter(t => !t.d).length} tugas tersisa</span></div>
+${D.T.map((t, i) => `<div class="ck ${t.d ? 'd' : ''}"><input type="checkbox" ${t.d ? 'checked' : ''} onchange="tg(${i})" aria-label="Selesai"><span style="font-weight:${t.d ? '400' : '500'}">${t.t}</span><small class="mu" style="background:var(--soft);padding:3px 8px;border-radius:6px">${t.dl}</small><button onclick="dt(${i})" title="Hapus tugas" aria-label="Hapus">×</button></div>`).join('')}</div>`;
+                if (S.tab == 'anggaran') b = `<div class="k">${kp('Total Anggaran', rp(TB), '<button class="lk sm" onclick="editTotalBudget()" style="border:0;background:none;padding:0;cursor:pointer;font-weight:600">Ubah Plafon Anggaran</button>')}${kp('Estimasi Rencana', rp(te), Math.round(te / TB * 100) + '% dari total pagu')}${kp('Aktual Terbayar', rp(ta), 'Riil uang yang sudah keluar')}${kp('Sisa Dana Tersedia', rp(TB - ta), 'Saldo anggaran belum terpakai')}</div>${te > TB ? `<div class="al">Estimasi melebihi total anggaran sebesar ${rf(te - TB)}.</div>` : ''}
+<div class="card" style="margin-bottom:14px;background:#F8FAFC;border-left:4px solid var(--sr)"><b style="color:var(--sr)">Panduan Kolom Anggaran & Pembayaran:</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px;font-size:13px"><div><b>Estimasi (Rencana):</b> Anggaran yang dialokasikan sebelum membayar vendor.</div><div><b>Aktual (Uang Nyata):</b> Biaya yang <u>sudah ditransfer</u> (DP atau pelunasan). Anda bisa mengedit kotak angka ini langsung untuk simulasi pengeluaran!</div><div><b>Status Pembayaran:</b> <i>Unpaid</i> (belum bayar), <i>Partial</i> (baru bayar DP), <i>Paid</i> (lunas 100%).</div></div></div>
+<div class="card"><div class="fr"><label>Kebutuhan<input id="bn1" placeholder="Contoh: Souvenir tamu" onkeydown="if(event.key==='Enter')addB()"></label><label>Kategori<select id="bc1">${[...CATS, 'Undangan', 'Entertainment', 'Lainnya'].map(c => `<option>${c}</option>`).join('')}</select></label><label>Estimasi (Rp)<input id="be" type="number" min="0" placeholder="5000000" onkeydown="if(event.key==='Enter')addB()"></label><button class="btn p" style="margin-bottom:12px" onclick="addB()">+ Tambah Item</button></div>
+<div class="ov"><table><thead><tr><th>Kebutuhan & Kategori</th><th>Estimasi (Pagu)</th><th>Aktual Terbayar (Edit di sini)</th><th>Status Pembayaran</th></tr></thead><tbody>${D.B.map((x, i) => `<tr><td><b>${x.n}</b><div class="mu sm">${x.c}</div></td><td>${rf(x.e)}</td><td><div class="row" style="align-items:center;gap:4px"><span class="mu sm">Rp</span><input type="number" min="0" step="500000" value="${x.a}" onchange="D.B[${i}].a=+this.value;render();toast('Biaya aktual ' + '${x.n}' + ' diperbarui: ' + rf(+this.value))" aria-label="Biaya aktual" style="width:115px;font-weight:600;padding:4px 6px"></div><div class="mu sm" style="font-size:11px;margin-top:2px">${x.a >= x.e && x.e > 0 ? '<span style="color:#047857">✓ Lunas / Sesuai</span>' : x.a > 0 ? '<span style="color:#B45309">Sisa tagihan: ' + rf(x.e - x.a) + '</span>' : '<span style="color:#94A3B8">Belum ada pembayaran</span>'}</div></td><td><select onchange="D.B[${i}].s=this.value;render();toast('Status ' + '${x.n}' + ' diubah jadi ' + this.value)" aria-label="Status pembayaran">${['Unpaid', 'Partial', 'Paid'].map(s => `<option ${s == x.s ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`;
+                if (S.tab == 'pesanan') b = `<div class="card ov"><table><thead><tr><th>Vendor</th><th>Paket</th><th>Tanggal acara</th><th>Status</th><th>Aksi & Interaksi</th></tr></thead><tbody>${D.O.map((o, i) => `<tr><td><b>${o.v}</b></td><td>${o.p}</td><td>${o.d}</td><td>${pl(o.s)}${o.w ? `<div class="mu sm" style="font-size:11px;color:var(--er)">Alasan batal: ${o.w}</div>` : ''}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="openChat('${o.v}','c')">Kirim Pesan</button>${o.s == 'Pending' ? `<button class="btn s d" onclick="openCancelBookingModal(${i})">Batalkan</button>` : o.s == 'Confirmed' ? `<button class="btn p s" onclick="openReviewModalByVendorName('${o.v}')">Beri Ulasan</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div>`;
+                if (S.tab == 'pengaturan') b = `<div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,#FFF9F6,#FFFFFF);border:1px solid rgba(136,19,55,0.12)">
+<div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<div><span class="pl ok" style="margin-bottom:6px;display:inline-block">Status: Proyek Pernikahan Aktif</span>
+<h2 style="margin:4px 0 2px;font-size:22px;color:var(--tx)">Pernikahan ${USER_COUPLE.title}</h2>
+<p class="mu sm" style="margin:0">${USER_COUPLE.dateLabel} (${days} hari lagi) · ${USER_COUPLE.city} · ${USER_COUPLE.theme}</p></div>
+<div class="row" style="gap:8px"><button class="btn s" onclick="editTotalBudget()">Ubah Plafon Anggaran</button></div></div></div>
+<div class="two"><div class="card"><h2 style="font-size:18px;margin-bottom:6px">Konfigurasi Data Pernikahan Saat Ini</h2><p class="mu sm" style="margin-bottom:14px">Perbarui nama pasangan, tanggal resepsi, atau kota apabila terjadi pergeseran jadwal.</p>
+<form onsubmit="event.preventDefault();saveWeddingConfig()">
+<div class="two" style="gap:10px"><label>Nama Mempelai 1 (Wanita)<input id="cfg-b" value="${USER_COUPLE.bride}" required></label><label>Nama Mempelai 2 (Pria)<input id="cfg-g" value="${USER_COUPLE.groom}" required></label></div>
+<div class="two" style="gap:10px"><label>Tanggal Resepsi<input type="date" id="cfg-dt" value="${USER_COUPLE.date}" required></label><label>Kota Lokasi<select id="cfg-ct">${getCities('Jawa Timur').concat(['Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang']).map(c => `<option ${c == USER_COUPLE.city ? 'selected' : ''}>${c}</option>`).join('')}</select></label></div>
+<label>Tema / Konsep Adat<input id="cfg-th" value="${USER_COUPLE.theme}" placeholder="Contoh: Tradisional Jawa Solo Modern"></label>
+<button type="submit" class="btn p" style="margin-top:8px">Simpan Perubahan Informasi</button></form></div>
+<div class="card" style="border-left:4px solid var(--sr);background:#FDFBFB"><h2 style="font-size:18px;color:var(--sr);margin-bottom:6px">Siklus Hidup & Perencanaan Ulang</h2>
+<p style="font-size:13px;line-height:1.6;color:#475569;margin-bottom:10px">Setiap babak kehidupan memiliki kisahnya sendiri. Apabila Anda pernah merencanakan pernikahan sebelumnya lalu mengalami <b>pembatalan, perpisahan/perceraian</b>, dan kini bersiap melangkah ke <b>pernikahan yang baru</b> bersama pasangan baru, Anda <b>tidak perlu menghapus akun atau membuat email baru</b>.</p>
+<p style="font-size:12.5px;color:#64748B;margin-bottom:14px">Anda dapat memilih untuk <b>mengarsipkan</b> rencana masa lalu agar tersimpan privat, atau melakukan <b>reset bersih</b> agar seluruh nama mantan pasangan dan catatan lama terhapus total tanpa jejak.</p>
+<div style="display:flex;flex-direction:column;gap:8px"><button class="btn p" onclick="openNewWeddingModal(true)">Arsipkan & Mulai Pernikahan Baru</button><button class="btn" style="border-color:#DC2626;color:#DC2626" onclick="openNewWeddingModal(false)">Reset Bersih (Hapus Data Acara Lalu)</button></div></div></div>
+${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><h2 style="font-size:18px;margin-bottom:6px">Riwayat / Arsip Pernikahan Terdahulu</h2><p class="mu sm" style="margin-bottom:12px">Dokumentasi arsip privat dari rencana pernikahan Anda sebelumnya. Hanya Anda yang dapat melihat bagian ini.</p><div class="ov"><table><thead><tr><th>Nama Acara Lalu</th><th>Tanggal Acara</th><th>Kota</th><th>Pagu Anggaran</th><th>Tanggal Diarsipkan</th><th>Aksi</th></tr></thead><tbody>${USER_COUPLE.archives.map((ar, i) => `<tr><td><b>${ar.title}</b></td><td>${ar.date}</td><td>${ar.city}</td><td>${rp(ar.budget)}</td><td>${ar.archivedAt}</td><td><button class="btn s d" onclick="deleteWeddingArchive(${i})">Hapus Permanen</button></td></tr>`).join('')}</tbody></table></div></div>` : ''}`;
+                return `<h1>Pernikahan ${USER_COUPLE.title}</h1><p class="mu">${USER_COUPLE.dateLabel} · ${USER_COUPLE.city}${USER_COUPLE.theme ? ' · ' + USER_COUPLE.theme : ''}</p><div class="tabs">${tabs.map(t => `<button class="${S.tab == t[0] ? 'on' : ''}" onclick="S.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>${b}`
+            },
+            'v-dashboard': () => `<div class="k">${kp('Profil dilihat', '4.820', '+12% dari bulan lalu')}${kp('Total inquiry', 312, '+9%')}${kp('Booking confirmed', 96, '71 selesai')}${kp('Rating rata-rata', '4,9', '128 ulasan')}${kp('Konversi inquiry', '30,8%', 'confirmed ÷ inquiry')}</div>
+<div class="two"><div class="card"><h2>Inquiry dan booking per bulan</h2>${cc([['Jun', 38, 12], ['Jul', 45, 14], ['Agu', 52, 16], ['Sep', 49, 15], ['Okt', 61, 19], ['Nov', 67, 20]], ['Inquiry', 'Booking confirmed'])}</div><div class="card"><h2>Asal calon pelanggan</h2><p class="mu sm">Tingkat wilayah, tanpa data pribadi.</p>${[['Malang (Jatim)', 52], ['Surabaya (Jatim)', 22], ['Batu (Jatim)', 11], ['Luar Jatim', 15]].map(l => hb(l[0], l[1], 100, l[1] + '%')).join('')}</div></div>
+<div class="two"><div class="card ov"><h2>Performa paket</h2><table><thead><tr><th>Paket</th><th>Dilihat</th><th>Inquiry</th><th>Booking</th></tr></thead><tbody>${D.PK.filter(p => p.a).map(p => `<tr><td>${p.n}</td><td>${p.v.toLocaleString('id-ID')}</td><td>${p.i}</td><td>${p.b}</td></tr>`).join('')}</tbody></table></div>
+<div class="card"><h2>Perlu direspons</h2>${D.R.filter(r => r.s == 'Pending').slice(0, 3).map(r => `<div class="ck"><span><b>${r.c}</b><br><span class="mu sm">${r.k} · ${r.p} · ${r.d}</span></span><div class="row" style="gap:4px"><button class="btn s" style="font-size:11px;padding:3px 8px" onclick="openChat('${r.c}','v')">Kirim Pesan</button><small><a class="lk" href="#v-permintaan">Tinjau</a></small></div></div>`).join('')}</div></div>`,
+            'v-permintaan': () => { const L = D.R.map((r, i) => [r, i]).filter(x => S.rq == 'Semua' || x[0].s == S.rq); return `<div class="tabs">${['Semua', 'Pending', 'Confirmed', 'Rejected'].map(t => `<button class="${S.rq == t ? 'on' : ''}" onclick="S.rq='${t}';render()">${t}</button>`).join('')}</div><div class="card ov"><table><thead><tr><th>Pelanggan</th><th>Jenis</th><th>Paket</th><th>Tanggal acara</th><th>Diajukan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${L.map(([r, i]) => `<tr><td><b>${r.c}</b></td><td>${r.k}</td><td>${r.p}</td><td>${r.d}</td><td>${r.at}</td><td>${pl(r.s)}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="openChat('${r.c}','v')">Kirim Pesan</button>${r.s == 'Pending' ? `<button class="btn p s" onclick="st('R',${i},'Confirmed')">Terima</button><button class="btn s d" onclick="st('R',${i},'Rejected')">Tolak</button>` : ''}</div></td></tr>`).join('') || '<tr><td colspan="7" class="mu">Tidak ada data.</td></tr>'}</tbody></table></div><p class="mu sm">Periksa kembali ketersediaan tanggal sebelum menerima booking. Jika tidak tersedia, tolak atau usulkan tanggal alternatif.</p>` },
+            'v-paket': () => `<div class="card ov"><div class="row" style="margin-bottom:8px"><h2 style="margin:0">Paket layanan</h2><button class="btn p s sp" onclick="toast('Form paket baru tersedia pada versi produksi')">Tambah paket</button></div><table><thead><tr><th>Paket</th><th>Harga</th><th>Status</th><th>Aktif</th></tr></thead><tbody>${D.PK.map((p, i) => `<tr><td>${p.n}</td><td>${rf(p.p)}</td><td>${p.a ? '<span class="pl ok">Ditampilkan</span>' : '<span class="pl">Nonaktif</span>'}</td><td><input type="checkbox" class="swt" ${p.a ? 'checked' : ''} onchange="D.PK[${i}].a^=1;render()" aria-label="Aktifkan paket"></td></tr>`).join('')}</tbody></table></div>
+<div class="card"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Portofolio</h2><button class="btn s sp" onclick="toast('Unggah foto (JPG/PNG, maks. 5 MB) tersedia pada versi produksi')">Unggah foto</button></div><div class="gal" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<div>${art(1 + i, 'MUA' + i, 300, 300)}</div>`).join('')}</div></div>`,
+            'v-jadwal': () => {
+                let c = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map(d => `<em>${d}</em>`).join('') + '<span></span>'; for (let d = 1; d <= 31; d++) { const s = cal[d] || 'a'; c += `<button class="${s}" onclick="cy(${d})" aria-label="Tanggal ${d}, ${{ a: 'tersedia', u: 'tidak tersedia', t: 'tentative', b: 'booked' }[s]}">${d}<small>${{ a: '', u: '✕', t: '?', b: 'Booked' }[s]}</small></button>` }
+                return `<div class="card"><h2>Desember 2026</h2><div class="cal">${c}</div><p class="mu sm" style="margin-top:12px">Ketuk tanggal untuk mengubah: tersedia, tidak tersedia, tentative. Tanggal Booked terisi otomatis dari booking confirmed.</p></div>`
+            },
+            'a-ringkasan': () => `<div class="k">${kp('Pengguna', '2.480', '+8% bulan ini')}${kp('Vendor aktif', 312, '3 menunggu verifikasi')}${kp('Total booking', '1.206', '61% confirmed')}${kp('Laporan terbuka', D.RP.filter(r => r.s == 'Pending').length, 'perlu moderasi')}</div>
+<div class="two"><div class="card"><h2>Booking per kategori</h2>${[['Fotografi', 286], ['MUA', 241], ['Catering', 198], ['Venue', 164], ['Dekorasi', 152], ['Lainnya', 165]].map(c => hb(c[0], c[1], 286, c[1])).join('')}</div><div class="card"><h2>Booking per bulan</h2>${cc([['Jun', 120], ['Jul', 148], ['Agu', 171], ['Sep', 163], ['Okt', 204], ['Nov', 231]])}</div></div>
+<div class="card"><h2>Perlu tindakan</h2><div class="ck"><span>${D.AV.filter(v => v.s == 'Pending').length} pengajuan vendor menunggu verifikasi</span><small><a class="lk" href="#a-verifikasi">Tinjau</a></small></div><div class="ck"><span>${D.RP.filter(r => r.s == 'Pending').length} laporan menunggu moderasi</span><small><a class="lk" href="#a-moderasi">Tinjau</a></small></div></div>`,
+            'a-verifikasi': () => `<div class="card ov"><table><thead><tr><th>Nama bisnis</th><th>Kategori</th><th>Lokasi</th><th>Dokumen</th><th>Diajukan</th><th>Status</th><th>Aksi Verifikasi</th></tr></thead><tbody>${D.AV.map((v, i) => `<tr><td><b>${v.n}</b>${v.w ? `<div class="er sm">Alasan: ${v.w}</div>` : ''}</td><td>${v.c}</td><td>${v.ct}, ${v.pv}</td><td>${v.dc}</td><td>${v.at}</td><td>${pl(v.s)}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="inspectVendorModal(${i})">Tinjau Dokumen</button>${v.s == 'Pending' ? `<button class="btn p s" onclick="st('AV',${i},'Approved')">Setujui</button><button class="btn s d" onclick="rej(${i})">Tolak</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div><p class="mu sm">Gunakan tombol "Tinjau Dokumen" untuk memeriksa kelengkapan KTP, NIB, dan sampel portofolio sebelum menyetujui vendor.</p>`,
+            'a-moderasi': () => `<div class="card ov"><table><thead><tr><th>Konten</th><th>Alasan laporan</th><th>Pelapor</th><th>Status</th><th></th></tr></thead><tbody>${D.RP.map((r, i) => `<tr><td><b>${r.t}</b></td><td>${r.w}</td><td>${r.by}</td><td>${pl(r.s)}</td><td>${r.s == 'Pending' ? `<div class="row"><button class="btn s" onclick="st('RP',${i},'Kept')">Pertahankan</button><button class="btn s d" onclick="st('RP',${i},'Removed')">Hapus</button></div>` : ''}</td></tr>`).join('')}</tbody></table></div>`,
+            'a-kategori': () => `<div class="card ov"><table><thead><tr><th>Kategori</th><th>Jumlah vendor</th><th>Aktif</th></tr></thead><tbody>${D.KT.map((k, i) => `<tr><td>${k.n}</td><td>${k.c}</td><td><input type="checkbox" class="swt" ${k.a ? 'checked' : ''} onchange="D.KT[${i}].a^=1;toast('Kategori '+(D.KT[${i}].a?'diaktifkan':'dinonaktifkan'))" aria-label="Aktifkan kategori"></td></tr>`).join('')}</tbody></table></div><p class="mu sm">Kategori nonaktif tidak dapat dipakai vendor baru. Data historis tetap dipertahankan.</p>`
+        };
+
+        function cShell(b) {
+            const bt = NAV.c.map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${ic(n[2])}${n[1].split(' ')[0]}</a>`).join('');
+            return `<header class="tn"><div class="wrap nb"><a class="lg" href="#c-beranda">Wed<i>Link</i></a><nav class="nl">${NAV.c.map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${n[1]}${n[0] == 'c-bandingkan' && S.cmp.size ? ' (' + S.cmp.size + ')' : ''}</a>`).join('')}</nav><div class="row sp">${S.user == 'c' ? `<span class="av" title="${USER_COUPLE.title}">${USER_COUPLE.initials}</span><button class="btn s" onclick="out()">Keluar</button>` : `<button class="btn s" onclick="S.role='c';S.authMode='login';go('login')">Masuk</button><button class="btn p s" style="margin-left:6px" onclick="S.role='c';S.authMode='register';go('login')">Daftar</button>`}</div></div></header><main class="wrap">${b}</main><footer><div class="wrap row"><span>© 2026 WedLink</span><span class="sp">Kebijakan privasi · Syarat layanan · Bantuan</span></div></footer><nav class="bt">${bt}</nav>`
+        }
+        function pShell(r, b) {
+            const t = (NAV[r].find(n => n[0] == S.view) || NAV[r][0])[1], nv = NAV[r].map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${ic(n[2])}${n[1]}</a>`).join('');
+            return `<div class="sh"><aside class="sd"><div class="lg">Wed<i>Link</i><small>${r == 'v' ? 'Vendor' : 'Admin'}</small></div>${nv}<div class="us"><span class="av">${r == 'v' ? 'AM' : 'AD'}</span><div><b>${r == 'v' ? 'Aurelia Makeup' : 'Admin WedLink'}</b><small>${r == 'v' ? 'Paket Basic' : 'Administrator'}</small></div></div></aside><div class="mc"><div class="tp"><h1>${t}</h1><span class="sp mu" title="Notifikasi">${ic('bell')}</span><button class="btn s" onclick="out()">${ic('out')}Keluar</button></div><div class="ct">${b}</div></div></div><nav class="bt">${NAV[r].map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${ic(n[2])}${n[1].split(' ')[0]}</a>`).join('')}</nav>`
+        }
+        function render() { const v = S.view, b = VW[v](); $('#app').innerHTML = v == 'login' ? b : v[0] == 'c' ? cShell(b) : pShell(v[0], b); if (v == 'c-jelajahi') { $('#q').value = S.q; lst() } }
+        function setProv(p) { S.prov = p; S.city = 'Semua'; render() }
+        function heroSearch() { S.q = ($('#hq') ? $('#hq').value.trim() : ''); S.cat = ($('#hc') ? $('#hc').value : 'Semua'); const [p, c] = (($('#hl') && $('#hl').value) || 'Semua|Semua').split('|'); S.prov = p; S.city = c; go('c-jelajahi') }
+        function lst() {
+            const L = V.filter(v => (S.cat == 'Semua' || v.c == S.cat) && (S.prov == 'Semua' || v.pv == S.prov) && (S.city == 'Semua' || v.ct == S.city) && (!S.max || mn(v) <= S.max) && (!S.fs || S.saved.has(v.id)) && (v.n + ' ' + v.c + ' ' + v.ct + ' ' + v.pv).toLowerCase().includes(S.q.toLowerCase()));
+            L.sort((a, b) => S.sort == 'rating' ? b.r - a.r : S.sort == 'low' ? mn(a) - mn(b) : mn(b) - mn(a)); $('#res').innerHTML = L.length ? L.map(card).join('') : '<div class="card mu" style="grid-column:1/-1;text-align:center;padding:32px">Tidak ada vendor yang cocok dengan filter wilayah dan kriteria ini.</div>'; $('#cnt').textContent = L.length + ' vendor ditemukan'
+        }
+        function go(v) { location.hash == '#' + v ? route() : location.hash = v }
+        function sign() { S.user = S.role; const n = S.next; S.next = null; go(n && n[0] == S.role && n != 'login' ? n : HOME[S.role]) }
+        function sign() {
+            const emInput = $('#log-em');
+            const enteredEmail = emInput ? emInput.value.trim().toLowerCase() : DEMO[S.role][0];
+            if (REGISTERED_USERS[enteredEmail]) {
+                const u = REGISTERED_USERS[enteredEmail];
+                S.user = u.role;
+                S.role = u.role;
+                if (u.role == 'c' && u.couple) {
+                    USER_COUPLE.bride = u.couple.bride;
+                    USER_COUPLE.groom = u.couple.groom;
+                    USER_COUPLE.date = u.couple.date;
+                    USER_COUPLE.dateLabel = formatDateLabel(u.couple.date);
+                    USER_COUPLE.city = u.couple.city;
+                    USER_COUPLE.theme = u.couple.theme || 'Tradisional Jawa Solo Modern';
+                }
+            } else {
+                S.user = S.role;
+            }
+            const n = S.next;
+            S.next = null;
+            go(n && n[0] == S.role && n != 'login' ? n : HOME[S.role]);
+            toast('Berhasil masuk sebagai ' + (S.user == 'c' ? USER_COUPLE.title : S.user == 'v' ? (DEMO.v[1] || 'Vendor') : 'Admin WedLink'));
+        }
+        function out() { S.user = null; S.role = 'c'; S.authMode = 'login'; go('c-beranda') }
+        function sv(id) { S.saved.has(id) ? S.saved.delete(id) : S.saved.add(id); S.view == 'c-jelajahi' ? lst() : render(); toast(S.saved.has(id) ? 'Disimpan ke wishlist' : 'Dihapus dari wishlist') }
+        function cp(id, el) { if (!S.cmp.has(id) && S.cmp.size >= 3) { el.checked = false; return toast('Maksimal 3 vendor') } S.cmp.has(id) ? S.cmp.delete(id) : S.cmp.add(id); toast(S.cmp.size + ' vendor dipilih untuk dibandingkan'); const a = document.querySelector('.nl a:nth-child(3)'); if (a) a.textContent = 'Bandingkan' + (S.cmp.size ? ' (' + S.cmp.size + ')' : '') }
+        function tg(i) { D.T[i].d ^= 1; render(); toast(D.T[i].d ? 'Tugas "' + D.T[i].t + '" ditandai selesai' : 'Tugas "' + D.T[i].t + '" diaktifkan kembali') }
+        function dt(i) { const name = D.T[i].t; D.T.splice(i, 1); render(); toast('Tugas "' + name + '" dihapus') }
+        function addT(nameSel, dlSel) {
+            const tInput = $(nameSel || '#nt');
+            const dlInput = $(dlSel || '#ndl');
+            const t = tInput ? tInput.value.trim() : '';
+            const dl = (dlInput && dlInput.value.trim()) || 'Belum diatur';
+            if (!t) return toast('Nama tugas wajib diisi');
+            D.T.unshift({ t, dl, d: 0 });
+            render();
+            toast('Tugas baru "' + t + '" berhasil ditambahkan ke daftar teratas!');
+            const nextEl = $('#nt');
+            if (nextEl) nextEl.focus();
+        }
+        function simType(t, dl) {
+            const el = $('#nt'), elDl = $('#ndl');
+            if (!el) return;
+            el.value = '';
+            if (elDl) elDl.value = '';
+            el.focus();
+            let idx = 0;
+            const timer = setInterval(() => {
+                if (idx < t.length) {
+                    el.value += t[idx++];
+                } else {
+                    clearInterval(timer);
+                    if (elDl) elDl.value = dl || '';
+                    toast('Teks simulasi selesai diketik! Silakan tekan tombol Tambah atau Enter');
+                }
+            }, 30);
+        }
+        function quickTask(t, dl) { D.T.unshift({ t, dl: dl || 'Belum diatur', d: 0 }); render(); toast('Tugas simulasi "' + t + '" ditambahkan!') }
+        function addB() { const n = $('#bn1').value.trim(), e = +$('#be').value; if (!n || !e) return toast('Lengkapi nama kebutuhan dan estimasi'); D.B.push({ c: $('#bc1').value, n, e, a: 0, s: 'Unpaid' }); render(); toast('Item anggaran "' + n + '" ditambahkan') }
+        function st(k, i, s) { D[k][i].s = s; render(); toast('Status diperbarui: ' + ST[s][0]) }
+        function cy(d) { if (cal[d] == 'b') return; const n = { undefined: 'u', u: 't', t: undefined }[cal[d]]; n ? cal[d] = n : delete cal[d]; render() }
+        function act(id, t) {
+            if (S.user != 'c') { S.next = location.hash.slice(1); S.role = 'c'; toast('Masuk terlebih dahulu untuk melanjutkan'); return go('login') }
+            const v = V.find(x => x.id == id), p = v.p[+$('#bp').value], d = $('#bd').value;
+            if (t == 'i') return openChat(v.n, 'c');
+            if (t == 'b') { if (!d) return toast('Pilih tanggal acara terlebih dahulu'); D.O.unshift({ v: v.n, p: p[0], d: new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }), s: 'Pending' }); return toast('Booking diajukan. Menunggu konfirmasi vendor') }
+            D.B.push({ c: v.c, n: v.n, e: p[1], a: 0, s: 'Unpaid' }); toast(sum(D.B, 'e') > TB ? 'Ditambahkan. Estimasi melebihi anggaran' : 'Ditambahkan ke anggaran')
+        }
+        function editTotalBudget() {
+            $('#md').innerHTML = `<div class="sheet"><h3 style="margin-bottom:6px">Ubah Plafon Total Anggaran</h3><p class="mu sm" style="margin-bottom:14px">Tentukan batas pagu total dana pernikahan yang dialokasikan oleh calon pengantin & keluarga.</p><label>Total Anggaran Baru (Rp)<input type="number" id="new-tb" value="${TB}" step="5000000" min="10000000" style="font-size:16px;font-weight:600;padding:10px"></label><div class="row end" style="margin-top:16px;gap:8px"><button class="btn" onclick="cl()">Batal</button><button class="btn p" onclick="setTotalBudget()">Simpan Plafon</button></div></div>`;
+            $('#md').classList.add('on');
+        }
+        function setTotalBudget() {
+            const val = +$('#new-tb').value;
+            if (!val || val <= 0) return toast('Masukkan nominal anggaran yang valid');
+            TB = val;
+            cl();
+            render();
+            toast('Plafon total anggaran diperbarui jadi ' + rp(TB));
+        }
+        function pickVendorDate(d, s) {
+            if (s == 'b') return toast('Tanggal ' + d + ' Des sudah dibooking oleh pengantin lain. Silakan pilih tanggal yang bertanda centang ✓.');
+            if (s == 'u') return toast('Vendor libur / tidak tersedia pada tanggal ' + d + ' Des.');
+            const input = $('#bd');
+            if (input) {
+                const dayStr = String(d).padStart(2, '0');
+                input.value = `2026-12-${dayStr}`;
+                toast(`Tanggal ${d} Des 2026 dipilih dan dimasukkan ke formulir booking!`);
+                input.focus();
+            }
+        }
+        function openChat(targetName, asRole = 'c') {
+            if (!CHATS[targetName]) {
+                CHATS[targetName] = [
+                    { from: asRole == 'c' ? 'v' : 'c', text: asRole == 'c' ? `Halo kak Rina & Dimas! Ada yang bisa kami bantu terkait layanan ${targetName}?` : `Halo, kami dari pengantin ingin konsultasi terkait paket pernikahan.`, time: '10:00' }
+                ];
+            }
+            const chatList = CHATS[targetName];
+            const isClient = asRole == 'c';
+            const title = isClient ? targetName : `Calon Pengantin: ${targetName}`;
+            const sub = isClient ? 'Vendor Resmi · Online' : 'Inquiry Acara · Online';
+
+            const msgHtml = chatList.map(m => {
+                const isMe = (isClient && m.from == 'c') || (!isClient && m.from == 'v');
+                return `<div style="display:flex;justify-content:${isMe ? 'flex-end' : 'flex-start'};margin-bottom:10px">
+                    <div style="max-width:75%;padding:10px 14px;border-radius:12px;${isMe ? 'background:linear-gradient(135deg,#9F1239,#881337);color:#fff;border-bottom-right-radius:2px' : 'background:#F1F5F9;color:#0F172A;border-bottom-left-radius:2px'}">
+                        <div style="font-size:13.5px;line-height:1.4">${m.text}</div>
+                        <div style="font-size:10.5px;margin-top:4px;opacity:0.75;text-align:right">${m.time}</div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            $('#md').innerHTML = `<div class="sheet" style="max-width:520px;padding:0;overflow:hidden;display:flex;flex-direction:column;height:540px;border-radius:16px">
+                <div style="background:#FFFFFF;border-bottom:1px solid var(--bd);padding:14px 18px;display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <b style="font-size:16px;display:block">${title}</b>
+                        <span style="font-size:12px;color:#047857">● ${sub}</span>
+                    </div>
+                    <button class="btn s" onclick="cl()" style="border:0;font-size:20px;padding:2px 8px;cursor:pointer">×</button>
+                </div>
+                <div id="chat-msgs" style="flex:1;overflow-y:auto;padding:16px;background:#F8FAFC">
+                    ${msgHtml}
+                </div>
+                <div style="background:#FFFFFF;border-top:1px solid var(--bd);padding:8px 14px" class="row sm">
+                    <span class="mu" style="font-size:11px">Pesan cepat:</span>
+                    <button class="btn s" style="font-size:11px;padding:2px 8px" onclick="sendQuickChat('${targetName}','Apakah tanggal 14 Agustus 2027 masih tersedia?','${asRole}')">Cek Tanggal</button>
+                    <button class="btn s" style="font-size:11px;padding:2px 8px" onclick="sendQuickChat('${targetName}','Bisa kirimkan rincian paket dan fasilitas?','${asRole}')">Rincian Paket</button>
+                </div>
+                <form onsubmit="event.preventDefault();submitChatMsg('${targetName}','${asRole}')" style="display:flex;gap:8px;padding:12px 14px;background:#FFFFFF">
+                    <input id="chat-in" type="text" placeholder="Tulis pesan untuk ${targetName}..." style="flex:1;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;font-size:13px" required autocomplete="off">
+                    <button type="submit" class="btn p" style="padding:8px 16px">Kirim</button>
+                </form>
+            </div>`;
+            $('#md').classList.add('on');
+            setTimeout(() => { const b = $('#chat-msgs'); if (b) b.scrollTop = b.scrollHeight; const inp = $('#chat-in'); if (inp) inp.focus(); }, 50);
+        }
+        function submitChatMsg(targetName, asRole) {
+            const inp = $('#chat-in');
+            if (!inp || !inp.value.trim()) return;
+            const text = inp.value.trim();
+            const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            CHATS[targetName].push({ from: asRole == 'c' ? 'c' : 'v', text, time: now });
+            openChat(targetName, asRole);
+            toast('Pesan terkirim ke ' + targetName);
+        }
+        function sendQuickChat(targetName, text, asRole) {
+            const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            CHATS[targetName].push({ from: asRole == 'c' ? 'c' : 'v', text, time: now });
+            openChat(targetName, asRole);
+        }
+        function openCancelBookingModal(i) {
+            const o = D.O[i];
+            $('#md').innerHTML = `<div class="sheet">
+                <h3 style="color:var(--er);margin-bottom:6px">Konfirmasi Pembatalan Booking</h3>
+                <p class="mu sm" style="margin-bottom:12px">Anda akan membatalkan booking pada <b>${o.v}</b> (${o.p} · ${o.d}).</p>
+                <div class="card" style="background:#FFF1F2;border:1px solid #FECDD3;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#9F1239">
+                    <b>Perhatian:</b> Pembatalan akan melepaskan tanggal acara dan vendor akan menerima notifikasi alasan pembatalan ini.
+                </div>
+                <label>Alasan Pembatalan (Wajib)
+                    <select id="can-reason" style="margin-bottom:8px">
+                        <option value="Perubahan tanggal acara pernikahan">Perubahan tanggal acara pernikahan</option>
+                        <option value="Penyesuaian konsep atau tema resepsi">Penyesuaian konsep atau tema resepsi</option>
+                        <option value="Penyesuaian alokasi anggaran dana">Penyesuaian alokasi anggaran dana</option>
+                        <option value="Memilih alternatif vendor lain">Memilih alternatif vendor lain</option>
+                        <option value="Lainnya">Alasan lainnya</option>
+                    </select>
+                </label>
+                <label>Catatan Tambahan untuk Vendor (Opsional)
+                    <textarea id="can-note" rows="2" placeholder="Tuliskan keterangan singkat alasan pembatalan..."></textarea>
+                </label>
+                <div class="row end" style="margin-top:14px;gap:8px">
+                    <button class="btn" onclick="cl()">Batal, Kembali</button>
+                    <button class="btn p" style="background:var(--er);border-color:var(--er)" onclick="confirmCancelBooking(${i})">Ya, Batalkan Booking</button>
+                </div>
+            </div>`;
+            $('#md').classList.add('on');
+        }
+        function confirmCancelBooking(i) {
+            const reason = $('#can-reason').value;
+            const note = $('#can-note').value.trim();
+            D.O[i].s = 'Cancelled';
+            D.O[i].w = reason + (note ? ': ' + note : '');
+            cl();
+            render();
+            toast('Booking ' + D.O[i].v + ' dibatalkan (' + reason + ')');
+        }
+        function openReviewModal(vendorId) {
+            const v = V.find(x => x.id == vendorId) || V[0];
+            $('#md').innerHTML = `<div class="sheet">
+                <h3 style="margin-bottom:6px">Tulis Ulasan untuk ${v.n}</h3>
+                <p class="mu sm" style="margin-bottom:14px">Bagikan pengalaman nyata Anda bersama ${v.n} untuk membantu pasangan pengantin lain.</p>
+                <label>Beri Bintang Rating
+                    <div id="star-picker" style="display:flex;gap:6px;font-size:28px;color:#D97706;cursor:pointer;margin:4px 0 10px">
+                        <span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span><span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span><span onclick="setRating(5)">★</span>
+                    </div>
+                    <input type="hidden" id="rv-rating" value="5">
+                </label>
+                <label>Nama Pengantin
+                    <input id="rv-author" value="${USER_COUPLE.title}" required>
+                </label>
+                <label>Ulasan Anda
+                    <textarea id="rv-text" rows="4" placeholder="Ceritakan ketepatan waktu, kualitas riasan/dekorasi, profesionalitas tim, keramahan..." required></textarea>
+                </label>
+                <div class="row end" style="margin-top:14px;gap:8px">
+                    <button class="btn" onclick="cl()">Batal</button>
+                    <button class="btn p" onclick="submitReview(${v.id})">Kirim Ulasan</button>
+                </div>
+            </div>`;
+            $('#md').classList.add('on');
+            setRating(5);
+        }
+        function openReviewModalByVendorName(vName) {
+            const v = V.find(x => x.n == vName);
+            openReviewModal(v ? v.id : 1);
+        }
+        function setRating(n) {
+            const picker = $('#star-picker');
+            if (!picker) return;
+            $('#rv-rating').value = n;
+            Array.from(picker.children).forEach((star, idx) => {
+                star.style.opacity = idx < n ? '1' : '0.22';
+            });
+        }
+        function submitReview(vendorId) {
+            const v = V.find(x => x.id == vendorId);
+            const author = $('#rv-author').value.trim() || USER_COUPLE.title;
+            const text = $('#rv-text').value.trim();
+            const rating = +$('#rv-rating').value || 5;
+            if (!text) return toast('Harap tuliskan ulasan Anda');
+            RV.unshift([author, text, rating, 'Nov 2026']);
+            v.rv += 1;
+            v.r = Math.round(((v.r * (v.rv - 1) + rating) / v.rv) * 10) / 10;
+            cl();
+            render();
+            toast('Ulasan berhasil ditambahkan! Terima kasih atas feedback-nya.');
+        }
+        function inspectVendorModal(i) {
+            const v = D.AV[i];
+            $('#md').innerHTML = `<div class="sheet" style="max-width:580px;max-height:85vh;overflow-y:auto">
+                <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px">
+                    <h3 style="margin:0">${v.n}</h3>
+                    <span class="pl ${v.s == 'Approved' ? 'ok' : v.s == 'Rejected' ? 'er' : 'wa'}">${v.s}</span>
+                </div>
+                <p class="mu sm" style="margin-bottom:14px">${v.c} · ${v.ct}, ${v.pv} · Diajukan pada: ${v.at}</p>
+                
+                <div class="card" style="margin-bottom:12px;background:#F8FAFC">
+                    <b style="font-size:13px;text-transform:uppercase;color:var(--sr);display:block;margin-bottom:8px">1. Dokumen Verifikasi Legalitas:</b>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px">
+                        <div style="background:#fff;border:1px solid var(--bd);padding:8px 10px;border-radius:6px"><b>KTP Pemilik Usaha:</b><br><span style="color:#047857">✓ Terverifikasi NIK Valid</span></div>
+                        <div style="background:#fff;border:1px solid var(--bd);padding:8px 10px;border-radius:6px"><b>Nomor Induk Berusaha (NIB):</b><br><span style="color:#047857">✓ NIB: 0220194820192</span></div>
+                        <div style="background:#fff;border:1px solid var(--bd);padding:8px 10px;border-radius:6px"><b>Sertifikasi / Izin:</b><br><span>${v.dc.includes('PIRT') ? '<span style="color:#047857">✓ Sertifikat PIRT Higienis</span>' : '✓ Surat Keterangan Usaha'}</span></div>
+                        <div style="background:#fff;border:1px solid var(--bd);padding:8px 10px;border-radius:6px"><b>Rekening Bank Bisnis:</b><br><span style="color:#047857">✓ Sesuai Nama Pemilik</span></div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom:14px">
+                    <b style="font-size:13px;text-transform:uppercase;color:var(--sr);display:block;margin-bottom:8px">2. Sampel Portofolio yang Diajukan (${v.dc.match(/\d+ foto/) ? v.dc.match(/\d+ foto/)[0] : 'Foto Usaha'}):</b>
+                    <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px">
+                        <div>${art(i + 1, v.c, 200, 150)}</div>
+                        <div>${art(i + 2, v.c, 200, 150)}</div>
+                        <div>${art(i + 3, v.c, 200, 150)}</div>
+                    </div>
+                </div>
+
+                ${v.w ? `<div class="al sm" style="margin-bottom:12px"><b>Catatan Penolakan:</b> ${v.w}</div>` : ''}
+
+                <div class="row end" style="gap:8px;margin-top:14px">
+                    <button class="btn" onclick="cl()">Tutup</button>
+                    ${v.s == 'Pending' ? `
+                        <button class="btn s d" onclick="cl();rej(${i})">Tolak Pengajuan</button>
+                        <button class="btn p" onclick="cl();st('AV',${i},'Approved')">✓ Setujui Vendor Ini</button>
+                    ` : ''}
+                </div>
+            </div>`;
+            $('#md').classList.add('on');
+        }
+        function rej(i) { $('#md').innerHTML = `<div class="sheet"><h3>Tolak pengajuan</h3><p class="mu" style="margin-bottom:12px">${D.AV[i].n}</p><label>Alasan penolakan (wajib)<textarea id="rs" rows="3"></textarea></label><div class="row end"><button class="btn" onclick="cl()">Batal</button><button class="btn p" onclick="rj(${i})">Tolak pengajuan</button></div></div>`; $('#md').classList.add('on') }
+        function rj(i) { const w = $('#rs').value.trim(); if (!w) return toast('Alasan penolakan wajib diisi'); D.AV[i].w = w; cl(); st('AV', i, 'Rejected') }
+        const cl = () => $('#md').classList.remove('on');
+        let tm; function toast(m) { const t = $('#ts'); t.textContent = m; t.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => t.classList.remove('on'), 2600) }
+
+        function formatDateLabel(isoStr) {
+            if (!isoStr) return 'Belum diatur';
+            const parts = String(isoStr).split('-');
+            if (parts.length !== 3) return isoStr;
+            const y = parts[0], m = +parts[1] - 1, d = +parts[2];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            return `${d} ${months[m]} ${y}`;
+        }
+
+        function registerPengantin() {
+            const bride = $('#reg-b') ? $('#reg-b').value.trim() : '';
+            const groom = $('#reg-g') ? $('#reg-g').value.trim() : '';
+            const email = $('#reg-em') ? $('#reg-em').value.trim() : '';
+            const date = $('#reg-dt') ? $('#reg-dt').value : '';
+            const city = $('#reg-ct') ? $('#reg-ct').value : 'Malang';
+            const theme = $('#reg-th') ? $('#reg-th').value.trim() : 'Tradisional Jawa Modern';
+            if (!bride || !groom) return toast('Nama kedua mempelai wajib diisi');
+            if (!email) return toast('Email akun wajib diisi');
+            if (!date) return toast('Rencana tanggal pernikahan wajib diisi');
+
+            USER_COUPLE.bride = bride;
+            USER_COUPLE.groom = groom;
+            USER_COUPLE.date = date;
+            USER_COUPLE.dateLabel = formatDateLabel(date);
+            USER_COUPLE.city = city;
+            USER_COUPLE.theme = theme;
+
+            D.T = [
+                { t: 'Menentukan tanggal pernikahan', dl: 'Selesai', d: 1 },
+                { t: 'Menentukan anggaran pagu pernikahan', dl: 'Selesai', d: 1 },
+                { t: 'Memilih venue resepsi', dl: 'Prioritas 1', d: 0 },
+                { t: 'Memilih perias (MUA) & kebaya pengantin', dl: 'Bulan 1', d: 0 },
+                { t: 'Memilih katering prasmanan & gubukan', dl: 'Bulan 2', d: 0 },
+                { t: 'Memilih fotografer dokumentasi', dl: 'Bulan 2', d: 0 },
+                { t: 'Memilih dekorasi pelaminan adat', dl: 'Bulan 3', d: 0 },
+                { t: 'Menyiapkan undangan & cetak souvenir', dl: 'Bulan 4', d: 0 },
+                { t: 'Konfirmasi final dengan seluruh vendor', dl: 'H-14 Hari', d: 0 }
+            ];
+            D.B = [
+                { c: 'Venue', n: 'Sewa Gedung / Venue Utama', e: 45e6, a: 0, s: 'Unpaid' },
+                { c: 'Catering', n: 'Katering Makanan Prasmanan', e: 45e6, a: 0, s: 'Unpaid' },
+                { c: 'MUA', n: 'Rias & Busana Pengantin', e: 15e6, a: 0, s: 'Unpaid' },
+                { c: 'Dekorasi', n: 'Dekorasi Pelaminan & Ruangan', e: 18e6, a: 0, s: 'Unpaid' },
+                { c: 'Fotografi', n: 'Dokumentasi Foto & Video', e: 12e6, a: 0, s: 'Unpaid' },
+                { c: 'Lainnya', n: 'Souvenir, Undangan & Lainnya', e: 15e6, a: 0, s: 'Unpaid' }
+            ];
+            D.O = [];
+            TB = 150e6;
+
+            REGISTERED_USERS[email.toLowerCase()] = {
+                role: 'c',
+                name: USER_COUPLE.title,
+                couple: { bride, groom, date, city, theme }
+            };
+
+            S.user = 'c';
+            S.role = 'c';
+            S.authMode = 'login';
+            DEMO.c[0] = email;
+            DEMO.c[1] = USER_COUPLE.title;
+            go('c-pernikahanku');
+            toast('Selamat datang, ' + USER_COUPLE.title + '! Akun pengantin Anda berhasil dibuat.');
+        }
+
+        function registerVendor() {
+            const name = $('#reg-vn') ? $('#reg-vn').value.trim() : '';
+            const cat = $('#reg-vc') ? $('#reg-vc').value : 'MUA';
+            const city = $('#reg-vct') ? $('#reg-vct').value : 'Malang';
+            const email = $('#reg-vem') ? $('#reg-vem').value.trim() : '';
+            const nib = $('#reg-nib') ? $('#reg-nib').value.trim() : '022091823901';
+            if (!name) return toast('Nama bisnis vendor wajib diisi');
+            if (!email) return toast('Email resmi vendor wajib diisi');
+
+            const newId = V.length + 1;
+            const newVendor = {
+                id: newId,
+                n: name,
+                c: cat,
+                ct: city,
+                pv: 'Jawa Timur',
+                r: 5.0,
+                rv: 0,
+                p: [['Paket Perdana', 4500000], ['Paket Lengkap', 9000000]],
+                pr: 0
+            };
+            V.push(newVendor);
+            D.AV.unshift({
+                n: name,
+                c: cat,
+                ct: city,
+                pv: 'Jawa Timur',
+                dc: 'KTP, NIB (' + nib + '), Portofolio Usaha',
+                at: 'Hari ini',
+                s: 'Pending'
+            });
+
+            REGISTERED_USERS[email.toLowerCase()] = {
+                role: 'v',
+                name: name
+            };
+
+            S.user = 'v';
+            S.role = 'v';
+            S.authMode = 'login';
+            DEMO.v[0] = email;
+            DEMO.v[1] = name;
+            go('v-dashboard');
+            toast('Pendaftaran bisnis "' + name + '" berhasil diajukan! Profil sedang ditinjau admin.');
+        }
+
+        function saveWeddingConfig() {
+            const bride = $('#cfg-b').value.trim();
+            const groom = $('#cfg-g').value.trim();
+            const date = $('#cfg-dt').value;
+            const city = $('#cfg-ct').value;
+            const theme = $('#cfg-th').value.trim() || 'Tradisional Jawa Solo Modern';
+
+            if (!bride || !groom) return toast('Nama kedua mempelai wajib diisi');
+            if (!date) return toast('Tanggal resepsi pernikahan wajib diisi');
+
+            USER_COUPLE.bride = bride;
+            USER_COUPLE.groom = groom;
+            USER_COUPLE.date = date;
+            USER_COUPLE.dateLabel = formatDateLabel(date);
+            USER_COUPLE.city = city;
+            USER_COUPLE.theme = theme;
+
+            render();
+            toast('Konfigurasi pernikahan ' + USER_COUPLE.title + ' berhasil diperbarui');
+        }
+
+        function openNewWeddingModal(archiveMode) {
+            $('#md').innerHTML = `<div class="sheet" style="max-width:520px">
+                <h3 style="margin-bottom:6px;color:${archiveMode ? 'var(--sr)' : 'var(--er)'}">${archiveMode ? 'Mulai Lembar Rencana Pernikahan Baru' : 'Reset Bersih Data Pernikahan Sebelumnya'}</h3>
+                <p class="mu sm" style="margin-bottom:12px">
+                    ${archiveMode
+                    ? `Data pernikahan Anda saat ini (<b>${USER_COUPLE.title}</b>) akan dipindahkan dengan aman ke <b>Arsip Privat</b>. Akun Anda tetap aktif dan Anda dapat memulai perencanaan baru bersama pasangan baru.`
+                    : `Data pernikahan Anda sebelumnya (<b>${USER_COUPLE.title}</b>) akan <b>dihapus secara bersih dan permanen</b> dari akun Anda, sehingga lembar kerja benar-benar segar tanpa jejak masa lalu.`}
+                </p>
+                <div class="card" style="background:#FFF1F2;border:1px solid #FECDD3;padding:10px 12px;margin-bottom:14px;font-size:12.5px;color:#9F1239">
+                    <b>Pemberitahuan:</b> Tindakan ini akan mengosongkan checklist dan anggaran aktif, lalu menyiapkan formulir baru yang siap disesuaikan.
+                </div>
+                <form onsubmit="event.preventDefault();confirmNewWeddingCycle(${archiveMode})">
+                    <div class="two" style="gap:10px">
+                        <label>Nama Anda<input id="nw-b" value="${USER_COUPLE.bride}" required placeholder="Nama Anda"></label>
+                        <label>Nama Pasangan Baru<input id="nw-g" required placeholder="Contoh: Rian / Anisa"></label>
+                    </div>
+                    <div class="two" style="gap:10px">
+                        <label>Target Tanggal Acara Baru<input type="date" id="nw-dt" value="2028-02-14" required></label>
+                        <label>Kota Acara Baru<select id="nw-ct">${getCities('Jawa Timur').concat(['Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang']).map(c => `<option ${c == USER_COUPLE.city ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+                    </div>
+                    <div class="two" style="gap:10px">
+                        <label>Target Plafon Anggaran (Rp)<input type="number" id="nw-tb" value="150000000" min="10000000" step="5000000" required></label>
+                        <label>Konsep / Adat Baru<input id="nw-th" value="Modern Elegant" placeholder="Contoh: Sunda Modern / Minimalist"></label>
+                    </div>
+                    <div class="row end" style="margin-top:16px;gap:8px">
+                        <button type="button" class="btn" onclick="cl()">Batal</button>
+                        <button type="submit" class="btn p" style="${archiveMode ? '' : 'background:var(--er);border-color:var(--er)'}">${archiveMode ? 'Arsipkan & Buat Lembar Baru' : 'Reset Bersih & Mulai Baru'}</button>
+                    </div>
+                </form>
+            </div>`;
+            $('#md').classList.add('on');
+        }
+
+        function confirmNewWeddingCycle(archiveMode) {
+            const bride = $('#nw-b').value.trim();
+            const groom = $('#nw-g').value.trim();
+            const date = $('#nw-dt').value;
+            const city = $('#nw-ct').value;
+            const newBudget = +$('#nw-tb').value || 150e6;
+            const theme = $('#nw-th').value.trim() || 'Modern Elegant';
+
+            if (!bride || !groom) return toast('Nama kedua mempelai wajib diisi');
+            if (!date) return toast('Tanggal pernikahan baru wajib diisi');
+
+            if (archiveMode) {
+                USER_COUPLE.archives.unshift({
+                    title: USER_COUPLE.title,
+                    date: USER_COUPLE.dateLabel,
+                    city: USER_COUPLE.city,
+                    budget: TB,
+                    spent: sum(D.B, 'a'),
+                    archivedAt: new Date().toLocaleDateString('id-ID')
+                });
+            }
+
+            USER_COUPLE.bride = bride;
+            USER_COUPLE.groom = groom;
+            USER_COUPLE.date = date;
+            USER_COUPLE.dateLabel = formatDateLabel(date);
+            USER_COUPLE.city = city;
+            USER_COUPLE.theme = theme;
+            TB = newBudget;
+
+            D.T = [
+                { t: 'Menentukan tanggal pernikahan baru', dl: 'Selesai', d: 1 },
+                { t: 'Menentukan pagu anggaran pernikahan', dl: 'Selesai', d: 1 },
+                { t: 'Memilih venue / lokasi resepsi', dl: 'Prioritas', d: 0 },
+                { t: 'Memilih MUA dan fitting busana pengantin', dl: 'Bulan 1', d: 0 },
+                { t: 'Memilih katering prasmanan', dl: 'Bulan 2', d: 0 },
+                { t: 'Memilih dokumentasi foto dan video', dl: 'Bulan 2', d: 0 },
+                { t: 'Menyiapkan dekorasi pelaminan', dl: 'Bulan 3', d: 0 },
+                { t: 'Penyusunan daftar tamu & souvenir', dl: 'Bulan 4', d: 0 },
+                { t: 'Konfirmasi final seluruh vendor', dl: 'H-14 Hari', d: 0 }
+            ];
+
+            D.B = [
+                { c: 'Venue', n: 'Sewa Gedung / Venue Baru', e: Math.round(newBudget * 0.3), a: 0, s: 'Unpaid' },
+                { c: 'Catering', n: 'Paket Katering & Prasmanan', e: Math.round(newBudget * 0.35), a: 0, s: 'Unpaid' },
+                { c: 'MUA', n: 'Rias & Busana Pengantin', e: Math.round(newBudget * 0.1), a: 0, s: 'Unpaid' },
+                { c: 'Dekorasi', n: 'Dekorasi Pelaminan & Panggung', e: Math.round(newBudget * 0.12), a: 0, s: 'Unpaid' },
+                { c: 'Fotografi', n: 'Dokumentasi Foto & Video', e: Math.round(newBudget * 0.08), a: 0, s: 'Unpaid' },
+                { c: 'Lainnya', n: 'Souvenir & Undangan', e: Math.round(newBudget * 0.05), a: 0, s: 'Unpaid' }
+            ];
+
+            D.O = [];
+
+            cl();
+            S.tab = 'ringkasan';
+            render();
+            toast(archiveMode
+                ? 'Rencana pernikahan baru berhasil dimulai! Data lama telah tersimpan di Arsip.'
+                : 'Dashboard berhasil direset bersih untuk pernikahan baru.');
+        }
+
+        function deleteWeddingArchive(i) {
+            if (confirm('Apakah Anda yakin ingin menghapus arsip data pernikahan ini secara permanen?')) {
+                const item = USER_COUPLE.archives.splice(i, 1)[0];
+                render();
+                toast('Arsip "' + item.title + '" telah dihapus permanen');
+            }
+        }
+
+        function route() {
+            const h = location.hash.slice(1); let v = h; if (h.startsWith('c-vendor-')) { S.vid = +h.slice(9); v = 'c-vendor' } if (!VW[v]) v = 'c-beranda';
+            const need = { v: 'v', a: 'a' }[v[0]] || (v == 'c-pernikahanku' ? 'c' : 0); if (need && S.user != need) { S.next = h; S.role = need; v = 'login' }
+            S.view = v; cl(); render(); scrollTo(0, 0)
+        }
+        onhashchange = route; onkeydown = e => e.key == 'Escape' && cl(); route();
+        window.addEventListener('hashchange', route);
+        window.addEventListener('keydown', e => {
+            if (e.key === 'Escape') cl();
+        });
+        route();
+    </script>
+</body>
+
+</html>
