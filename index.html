@@ -2284,6 +2284,8 @@
             'Bali': ['Denpasar']
         };
         const PROVS = ['Semua', ...Object.keys(LOCS)];
+        const CITIES = ['Malang', 'Batu', 'Surabaya', 'Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang', 'Solo', 'Yogyakarta', 'Denpasar'];
+        const cityOptions = selected => CITIES.map(c => `<option ${c == selected ? 'selected' : ''}>${c}</option>`).join('');
         const getCities = pv => pv && pv != 'Semua' ? ['Semua', ...(LOCS[pv] || [])] : ['Semua', ...Object.values(LOCS).flat()];
         const V = [
             { id: 1, n: 'Aurelia Makeup', c: 'MUA', ct: 'Malang', pv: 'Jawa Timur', r: 4.9, rv: 128, p: [['Akad', 3500000], ['Akad + Resepsi', 6000000], ['Keluarga (4 orang)', 2800000]] },
@@ -2305,8 +2307,15 @@
         let USER_COUPLE = {
             bride: 'Rina',
             groom: 'Dimas',
-            get title() { return `${this.bride} & ${this.groom}`; },
-            get initials() { return `${(this.bride[0] || 'R')}${(this.groom[0] || 'D')}`.toUpperCase(); },
+            get title() { return this.bride && this.groom ? `${this.bride} & ${this.groom}` : (this.bride || this.groom || 'Pengantin'); },
+            get initials() {
+                if (this.bride || this.groom) return `${(this.bride[0] || '')}${(this.groom[0] || '')}`.toUpperCase() || 'P';
+                const acc = S.email && REGISTERED_USERS[S.email] ? REGISTERED_USERS[S.email].name : 'Pengantin';
+                const parts = String(acc || 'Pengantin').replace(/&/g, ' ').trim().split(/\s+/);
+                const a = parts[0] || 'P', b = parts[1] || a.slice(1, 2) || a[0];
+                return (a[0] + b[0]).toUpperCase();
+            },
+            get complete() { return !!(this.bride && this.groom && this.date); },
             date: '2027-08-14',
             dateLabel: '14 Agustus 2027',
             city: 'Malang',
@@ -2345,13 +2354,13 @@
         const kp = (l, v, s) => `<div class="card"><div class="mu sm">${l}</div><div class="kv">${v}</div><div class="dl mu">${s || ''}</div></div>`;
         const cc = (a, lg) => { const m = Math.max(...a.map(x => x[1])); return `<div class="cc">${a.map(x => `<div><div class="bs"><i style="height:${x[1] / m * 88}%" title="${x[1]}"></i>${x[2] != null ? `<i style="height:${x[2] / m * 88}%"></i>` : ''}</div><small>${x[0]}</small></div>`).join('')}</div>${lg ? `<div class="lgd"><span><i></i>${lg[0]}</span><span><i></i>${lg[1]}</span></div>` : ''}` };
         const REGISTERED_USERS = {
-            'rina.dimas@email.com': { role: 'c', name: 'Rina & Dimas', couple: { bride: 'Rina', groom: 'Dimas', date: '2027-08-14', city: 'Malang', theme: 'Tradisional Jawa Solo Modern' } },
-            'studio@aureliamakeup.id': { role: 'v', name: 'Aurelia Makeup' },
-            'admin@wedlink.id': { role: 'a', name: 'Admin WedLink' }
+            'rina.dimas@email.com': { role: 'c', name: 'Rina & Dimas', password: 'demo12345', couple: { bride: 'Rina', groom: 'Dimas', date: '2027-08-14', city: 'Malang', theme: 'Tradisional Jawa Solo Modern' } },
+            'studio@aureliamakeup.id': { role: 'v', name: 'Aurelia Makeup', password: 'demo12345' },
+            'admin@wedlink.id': { role: 'a', name: 'Admin WedLink', password: 'demo12345' }
         };
         const NAV = { c: [['c-beranda', 'Beranda', 'home'], ['c-jelajahi', 'Jelajahi vendor', 'search'], ['c-bandingkan', 'Bandingkan', 'scale'], ['c-pernikahanku', 'Pernikahanku', 'plan']], v: [['v-dashboard', 'Dashboard', 'chart'], ['v-permintaan', 'Inquiry & booking', 'inbox'], ['v-paket', 'Paket & portofolio', 'box'], ['v-jadwal', 'Ketersediaan', 'cal']], a: [['a-ringkasan', 'Ringkasan', 'chart'], ['a-verifikasi', 'Verifikasi vendor', 'check'], ['a-moderasi', 'Laporan & moderasi', 'shield'], ['a-kategori', 'Kategori', 'tag']] };
-        const HOME = { c: 'c-pernikahanku', v: 'v-dashboard', a: 'a-ringkasan' }, DEMO = { c: ['rina.dimas@email.com', 'Pengantin'], v: ['studio@aureliamakeup.id', 'Vendor'], a: ['admin@wedlink.id', 'Administrator'] };
-        const S = { view: 'c-beranda', user: 'c', role: 'c', authMode: 'login', next: null, vid: 1, q: '', cat: 'Semua', prov: 'Semua', city: 'Semua', max: 0, sort: 'rating', fs: 0, tab: 'checklist', rq: 'Semua', saved: new Set([1, 5]), cmp: new Set() };
+        const HOME = { c: 'c-pernikahanku', v: 'v-dashboard', a: 'a-ringkasan' };
+        const S = { view: 'c-beranda', user: 'c', email: null, role: 'c', authMode: 'login', next: null, vid: 1, q: '', cat: 'Semua', prov: 'Semua', city: 'Semua', max: 0, sort: 'rating', fs: 0, tab: 'checklist', rq: 'Semua', saved: new Set([1, 5]), cmp: new Set() };
         const cal = {};[24, 25].forEach(d => cal[d] = 'u');[13, 20].forEach(d => cal[d] = 't');[5, 12, 19, 26].forEach(d => cal[d] = 'b');
 
         function card(v) { return `<article class="vc"><a class="im" href="#c-vendor-${v.id}">${art(v.id, v.c, 400, 300)}<span class="cat-chip">${v.c}</span>${v.pr ? '<b class="tag">Disponsori</b>' : ''}<button class="ht" aria-label="Simpan vendor" onclick="event.preventDefault();sv(${v.id})">${ic('heart').replace('fill="none"', S.saved.has(v.id) ? 'fill="currentColor"' : 'fill="none"')}</button></a><div class="vb"><span class="mu sm">${v.ct}, ${v.pv}</span><h3><a href="#c-vendor-${v.id}">${v.n}</a></h3><div class="row" style="margin:4px 0"><span class="st">★</span> <b>${v.r.toFixed(1)}</b> <span class="mu sm">(${v.rv} ulasan)</span></div><div class="pr"><small style="display:block;font-size:11px;color:var(--mu);font-weight:400;text-transform:uppercase;letter-spacing:0.04em">Mulai dari</small>${rp(mn(v))}</div></div><div class="vf"><a class="btn s" href="#c-vendor-${v.id}">Lihat paket</a><label class="in sm mu"><input type="checkbox" ${S.cmp.has(v.id) ? 'checked' : ''} onchange="cp(${v.id},this)">Bandingkan</label></div></article>` }
@@ -2362,23 +2371,14 @@
                 return `<div class="lw"><div class="la">${art(isReg ? 4 : 2, isReg ? 'Daftar' : 'Masuk', 700, 900)}<div class="lq"><div class="lg">Wed<i>Link</i></div><p>${isReg ? 'Bergabunglah untuk merencanakan pernikahan impian atau menawarkan jasa profesional pernikahan.' : 'Satu platform untuk menemukan vendor pernikahan dan merencanakan hari istimewa.'}</p></div></div>
 <div class="lf" style="max-width:460px"><a href="#c-beranda" class="sm lk">← Kembali ke beranda</a>
 <h1 style="margin-top:14px">${isReg ? 'Daftar Akun Baru' : 'Masuk ke WedLink'}</h1>
-<p class="mu">${isReg ? 'Pilih peran akun yang ingin Anda daftarkan di WedLink.' : 'Pilih jenis akun untuk melihat simulasi masing-masing peran.'}</p>
-<p class="mu">${isReg ? 'Semua kolom di bawah ini dapat Anda ketik langsung menggunakan keyboard.' : 'Ketik email & password Anda, atau pilih simulasi akun instan di bawah.'}</p>
-
-<div class="seg" style="grid-template-columns:1fr 1fr;margin:14px 0 16px">
-    <button type="button" class="${!isReg ? 'on' : ''}" onclick="S.authMode='login';render()">Masuk Akun</button>
-    <button type="button" class="${isReg ? 'on' : ''}" onclick="S.authMode='register';render()">Daftar Baru</button>
-</div>
+<p class="mu" style="margin-bottom:16px">${isReg ? 'Pilih peran akun yang ingin Anda daftarkan di WedLink. Semua kolom dapat diketik langsung.' : 'Masuk menggunakan email dan kata sandi akun Anda. Jenis akun akan dikenali otomatis.'}</p>
 
 ${!isReg ? `
 <form onsubmit="event.preventDefault();sign()">
-<div class="seg">${[['c', 'Pengantin'], ['v', 'Vendor'], ['a', 'Admin']].map(x => `<button type="button" class="${S.role == x[0] ? 'on' : ''}" onclick="S.role='${x[0]}';render()">${x[1]}</button>`).join('')}</div>
-<label>Email<input type="email" value="${DEMO[S.role][0]}" required></label>
-<label>Kata sandi<input type="password" value="demo12345" required></label>
-<label>Email Akun<input type="email" id="log-em" value="${DEMO[S.role][0]}" placeholder="Ketik email akun Anda" required autocomplete="email"></label>
-<label>Kata Sandi<input type="password" id="log-pw" value="demo12345" placeholder="Ketik kata sandi" required autocomplete="current-password"></label>
-<button class="btn p w100">Masuk sebagai ${DEMO[S.role][1]}</button>
-<p class="mu sm" style="margin-top:14px">Belum punya akun? <a class="lk" href="javascript:void(0)" onclick="S.authMode='register';render()">Daftar akun pengantin atau vendor sekarang</a></p>
+<label>Email<input type="email" id="log-em" placeholder="nama@email.com" required autocomplete="email"></label>
+<label>Kata Sandi<input type="password" id="log-pw" placeholder="Masukkan kata sandi" required autocomplete="current-password"></label>
+<button class="btn p w100">Masuk</button>
+<p class="mu sm" style="margin-top:14px">Belum punya akun? <a class="lk" href="javascript:void(0)" onclick="if(S.role!='v')S.role='c';S.authMode='register';render()">Daftar akun di sini</a></p>
 </form>
 ` : `
 <div class="seg" style="grid-template-columns:1fr 1fr;margin-bottom:14px">
@@ -2388,44 +2388,24 @@ ${!isReg ? `
 
 ${S.role == 'c' ? `
 <form onsubmit="event.preventDefault();registerPengantin()">
-<div class="two" style="gap:10px">
-    <label>Nama Mempelai 1 (Wanita)<input id="reg-b" placeholder="Contoh: Rina" required></label>
-    <label>Nama Mempelai 2 (Pria)<input id="reg-g" placeholder="Contoh: Dimas" required></label>
-    <label>Nama Mempelai 1 (Wanita)<input id="reg-b" placeholder="Ketik nama Anda (contoh: Siti)" required autocomplete="off"></label>
-    <label>Nama Mempelai 2 (Pria)<input id="reg-g" placeholder="Ketik nama pasangan (contoh: Bayu)" required autocomplete="off"></label>
-</div>
-<label>Email Akun<input type="email" id="reg-em" placeholder="nama@email.com" required></label>
-<label>Nomor WhatsApp<input type="tel" id="reg-wa" placeholder="081234567890" required></label>
-<label>Email Akun Baru<input type="email" id="reg-em" placeholder="Ketik email Anda (contoh: siti@email.com)" required autocomplete="email"></label>
+<p class="mu sm" style="margin-bottom:12px">Data mempelai, tanggal acara, kota, dan tema dilengkapi setelah masuk, saat mulai merencanakan atau mengajukan booking.</p>
+<label>Email Akun<input type="email" id="reg-em" placeholder="Ketik email Anda (contoh: siti@email.com)" required autocomplete="email"></label>
 <label>Nomor WhatsApp Aktif<input type="tel" id="reg-wa" placeholder="Ketik no. WhatsApp (contoh: 081234567890)" required autocomplete="tel"></label>
-<div class="two" style="gap:10px">
-    <label>Rencana Tanggal Acara<input type="date" id="reg-dt" value="2027-08-14" required></label>
-    <label>Rencana Tanggal Acara<input type="date" id="reg-dt" value="2027-10-24" required></label>
-    <label>Kota Acara<select id="reg-ct">${getCities('Jawa Timur').concat(['Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang']).map(c => `<option ${c == 'Malang' ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
-</div>
-<label>Tema / Konsep Pernikahan<input id="reg-th" placeholder="Contoh: Tradisional Jawa Solo Modern / Sunda" value="Tradisional Jawa Solo Modern"></label>
-<label>Kata Sandi<input type="password" id="reg-pw" value="pengantin123" required></label>
-<label>Tema / Konsep Pernikahan<input id="reg-th" placeholder="Ketik konsep acara (contoh: Jawa Solo Modern / Sunda)" value="Tradisional Jawa Solo Modern"></label>
-<label>Kata Sandi Baru<input type="password" id="reg-pw" placeholder="Ketik kata sandi akun" value="pengantin123" required autocomplete="new-password"></label>
-<button class="btn p w100" style="margin-top:10px">Daftar Akun Pengantin & Mulai Perencanaan</button>
+<label>Kata Sandi<input type="password" id="reg-pw" placeholder="Ketik kata sandi akun" value="pengantin123" minlength="6" required autocomplete="new-password"></label>
+<button class="btn p w100" style="margin-top:10px">Daftar Akun Pengantin</button>
 <p class="mu sm" style="margin-top:14px">Sudah punya akun? <a class="lk" href="javascript:void(0)" onclick="S.authMode='login';render()">Masuk ke akun Anda</a></p>
 </form>
 ` : `
 <form onsubmit="event.preventDefault();registerVendor()">
-<label>Nama Bisnis / Brand Vendor<input id="reg-vn" placeholder="Contoh: Mahligai Adat Nusantara" required></label>
-<label>Nama Bisnis / Brand Vendor<input id="reg-vn" placeholder="Ketik nama bisnis (contoh: Mahligai Adat Nusantara)" required autocomplete="off"></label>
+<label>Nama Bisnis / Brand Vendor<input id="reg-vn" placeholder="Ketik nama bisnis (contoh: Mahligai Adat Nusantara)" required autocomplete="organization"></label>
 <div class="two" style="gap:10px">
     <label>Kategori Vendor<select id="reg-vc">${CATS.map(c => `<option>${c}</option>`).join('')}</select></label>
     <label>Kota Operasional<select id="reg-vct">${getCities('Jawa Timur').concat(['Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang']).map(c => `<option ${c == 'Malang' ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
 </div>
-<label>Email Bisnis<input type="email" id="reg-vem" placeholder="official@mahligai.id" required></label>
-<label>Nomor WhatsApp Admin<input type="tel" id="reg-vwa" placeholder="081234567890" required></label>
-<label>Nomor Induk Berusaha (NIB) / KTP Penanggung Jawab<input id="reg-nib" placeholder="Contoh: 1289038102931 (OSS)" required></label>
-<label>Kata Sandi Akun<input type="password" id="reg-vpw" value="vendor123" required></label>
 <label>Email Bisnis Resmi<input type="email" id="reg-vem" placeholder="official@mahligai.id" required autocomplete="email"></label>
 <label>Nomor WhatsApp Admin<input type="tel" id="reg-vwa" placeholder="081234567890" required autocomplete="tel"></label>
 <label>Nomor Induk Berusaha (NIB) / KTP Penanggung Jawab<input id="reg-nib" placeholder="Contoh: 1289038102931 (OSS)" required autocomplete="off"></label>
-<label>Kata Sandi Akun<input type="password" id="reg-vpw" value="vendor123" required autocomplete="new-password"></label>
+<label>Kata Sandi Akun<input type="password" id="reg-vpw" value="vendor123" minlength="6" required autocomplete="new-password"></label>
 <button class="btn p w100" style="margin-top:10px">Daftar sebagai Vendor (Ajukan Kemitraan)</button>
 <p class="mu sm" style="margin-top:14px">Pendaftaran vendor akan ditinjau tim verifikasi WedLink dalam 1x24 jam. Sudah punya akun? <a class="lk" href="javascript:void(0)" onclick="S.authMode='login';render()">Masuk di sini</a></p>
 </form>
@@ -2436,7 +2416,7 @@ ${S.role == 'c' ? `
             'c-beranda': () => `<section class="hero"><div><span class="brand-pill">Inspirasi & Direktori Pernikahan Nusantara</span><h1 class="hero-title">Rencanakan pernikahan impianmu dengan anggun & bermakna.</h1><p class="hero-desc">Temukan vendor rias pengantin adat, busana kebaya, dekorasi pelaminan gebyok, katering nusantara, hingga dokumentasi momen sakral terbaik di kotamu.</p>
 <div class="row" style="gap:10px;margin-bottom:20px;flex-wrap:wrap">
 <button class="btn p" style="padding:10px 22px;font-weight:600" onclick="S.role='c';S.authMode='register';go('login')">Daftar Akun Pengantin Baru</button>
-<button class="btn" style="padding:10px 18px" onclick="S.role='c';S.authMode='login';sign()">Masuk Cepat Demo (Rina & Dimas)</button>
+<button class="btn" style="padding:10px 18px" onclick="demoLogin()">Masuk Cepat Demo (Rina & Dimas)</button>
 </div>
 <div class="sb"><input id="hq" placeholder="Cari MUA, kebaya, dekorasi, fotografer..." aria-label="Cari vendor"><select id="hc" aria-label="Kategori"><option value="Semua">Semua Kategori</option>${CATS.map(c => `<option ${c == S.cat ? 'selected' : ''}>${c}</option>`).join('')}</select><select id="hl" aria-label="Wilayah"><option value="Semua|Semua">Semua Wilayah</option>${Object.entries(LOCS).map(([p, cts]) => `<optgroup label="${p}"><option value="${p}|Semua">Semua di ${p}</option>${cts.map(c => `<option value="${p}|${c}">${c}, ${p}</option>`).join('')}</optgroup>`).join('')}</select><button class="btn p" onclick="heroSearch()">Cari Vendor</button></div>
 <p class="mu sm" style="margin-top:14px">Koleksi pilihan vendor pernikahan adat & modern di berbagai kota di Indonesia</p></div><div class="him-wrap"><div class="him">${art(1, 'Pengantin', 600, 750)}</div></div></section>
@@ -2490,8 +2470,9 @@ ${RV.map(r => `<div class="rv"><div class="row"><b>${r[0]}</b><span class="st">$
 </div>
 
 <aside class="pn"><div class="mu sm">Harga mulai dari</div><div style="font-size:22px;font-weight:600;margin-bottom:14px">${rf(mn(v))}</div>
-<label>Paket<select id="bp">${v.p.map((p, i) => `<option value="${i}">${p[0]} · ${rp(p[1])}</option>`).join('')}</select></label><label>Tanggal acara<input id="bd" type="date" min="2026-11-19"></label><label>Catatan untuk vendor<textarea id="bn" rows="3" placeholder="Jumlah tamu, lokasi, kebutuhan khusus"></textarea></label>
-<button class="btn p w100" onclick="act(${v.id},'b')">Ajukan booking</button>
+<label>Paket<select id="bp">${v.p.map((p, i) => `<option value="${i}">${p[0]} · ${rp(p[1])}</option>`).join('')}</select></label>
+<button class="btn p w100" onclick="openBookingModal(${v.id})">Ajukan booking</button>
+<p class="mu sm" style="margin:8px 0 0">Nama mempelai, tanggal, kota, dan tema acara diisi di formulir booking.</p>
 <button class="btn w100" style="margin-top:8px" onclick="openChat('${v.n}','c')">Kirim Pesan & Konsultasi</button>
 <div class="row" style="margin-top:8px"><button class="btn s sp" onclick="act(${v.id},'a')">Tambah ke anggaran</button><button class="btn s" onclick="sv(${v.id})">${S.saved.has(v.id) ? 'Tersimpan' : 'Simpan'}</button></div>
 <p class="mu sm" style="margin-top:12px">Konsultasi pesan gratis. Booking terkonfirmasi setelah vendor menyetujui ketersediaan tanggal.</p></aside></div>`},
@@ -2501,6 +2482,15 @@ ${RV.map(r => `<div class="rv"><div class="row"><b>${r[0]}</b><span class="st">$
                 return `<h1 style="margin-bottom:16px">Bandingkan vendor</h1><div class="card ov"><table><thead><tr><th></th>${L.map(v => `<th><a href="#c-vendor-${v.id}" class="lk">${v.n}</a></th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr><th>${r[0]}</th>${L.map(v => `<td>${r[1](v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mu sm">Bandingkan vendor pada kategori yang sama agar atribut lebih relevan.</p>`
             },
             'c-pernikahanku': () => {
+                if (!USER_COUPLE.complete) return `<h1>Pernikahanku</h1><p class="mu">Rencanakan hari istimewa Anda langkah demi langkah.</p>
+<div class="card" style="margin-top:16px;text-align:center;padding:40px 24px;background:linear-gradient(135deg,#FFF9F6,#FFFFFF);border:1px solid rgba(136,19,55,0.12)">
+<h2 style="margin-bottom:6px">Data Pernikahan Belum Dilengkapi</h2>
+<p class="mu" style="max-width:540px;margin:0 auto 18px">Lengkapi nama mempelai, rencana tanggal acara, kota acara, dan tema pernikahan untuk menyiapkan hitung mundur, checklist, dan anggaran. Data ini juga akan terisi otomatis saat Anda mengajukan booking vendor.</p>
+<div class="row" style="justify-content:center;gap:10px">
+<button class="btn p" onclick="openWeddingSetupModal()">Lengkapi Data Pernikahan</button>
+<a class="btn" href="#c-jelajahi">Jelajahi Vendor</a>
+</div>
+</div>`;
                 const days = Math.max(0, Math.ceil((new Date(USER_COUPLE.date) - new Date()) / 864e5)), te = sum(D.B, 'e'), ta = sum(D.B, 'a'), dn = D.T.filter(t => t.d).length, pg = D.T.length ? Math.round(dn / D.T.length * 100) : 0, cs = {}; D.B.forEach(b => cs[b.c] = (cs[b.c] || 0) + b.e);
                 const tabs = [['ringkasan', 'Ringkasan'], ['checklist', 'Checklist'], ['anggaran', 'Anggaran'], ['pesanan', 'Inquiry & booking'], ['pengaturan', 'Pengaturan Acara']]; let b = '';
                 if (S.tab == 'ringkasan') b = `<div class="k">${kp('Hitung Mundur', days + ' hari', 'Target: ' + USER_COUPLE.dateLabel + ' (' + USER_COUPLE.city + ')')}${kp('Progres Checklist', pg + '%', dn + ' dari ' + D.T.length + ' tugas selesai')}${kp('Sisa Anggaran', rp(TB - ta), 'Total ' + rp(TB) + ' − Keluar ' + rp(ta))}${kp('Vendor Terkonfirmasi', D.O.filter(o => o.s == 'Confirmed').length + ' Vendor', D.O.filter(o => o.s == 'Pending').length + ' menunggu konfirmasi')}</div><div class="two"><div class="card"><h2>Anggaran per kategori</h2>${Object.entries(cs).map(c => hb(c[0], c[1], te, rp(c[1]))).join('')}</div><div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">Tugas berikutnya</h2><button class="btn s" style="font-size:12px;padding:3px 10px" onclick="S.tab='checklist';render()">Buka Checklist Lengkap (${D.T.length}) →</button></div><form onsubmit="event.preventDefault();addT('#nt-r','#ndl-r')" style="display:flex;gap:6px;margin-bottom:12px"><input type="text" id="nt-r" placeholder="Tambah checklist cepat..." style="flex:1;background:#fff;border:1px solid #CBD5E1;padding:7px 10px;border-radius:6px;font-size:13px"><input type="text" id="ndl-r" placeholder="Tenggat" style="width:100px;background:#fff;border:1px solid #CBD5E1;padding:7px 10px;border-radius:6px;font-size:13px"><button type="submit" class="btn p s">+ Tambah</button></form>${D.T.filter(t => !t.d).slice(0, 4).map(t => `<div class="ck"><span>${t.t}</span><small class="mu">${t.dl}</small></div>`).join('')}</div></div>`;
@@ -2527,7 +2517,7 @@ ${D.T.map((t, i) => `<div class="ck ${t.d ? 'd' : ''}"><input type="checkbox" ${
 <div class="card" style="margin-bottom:14px;background:#F8FAFC;border-left:4px solid var(--sr)"><b style="color:var(--sr)">Panduan Kolom Anggaran & Pembayaran:</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px;font-size:13px"><div><b>Estimasi (Rencana):</b> Anggaran yang dialokasikan sebelum membayar vendor.</div><div><b>Aktual (Uang Nyata):</b> Biaya yang <u>sudah ditransfer</u> (DP atau pelunasan). Anda bisa mengedit kotak angka ini langsung untuk simulasi pengeluaran!</div><div><b>Status Pembayaran:</b> <i>Unpaid</i> (belum bayar), <i>Partial</i> (baru bayar DP), <i>Paid</i> (lunas 100%).</div></div></div>
 <div class="card"><div class="fr"><label>Kebutuhan<input id="bn1" placeholder="Contoh: Souvenir tamu" onkeydown="if(event.key==='Enter')addB()"></label><label>Kategori<select id="bc1">${[...CATS, 'Undangan', 'Entertainment', 'Lainnya'].map(c => `<option>${c}</option>`).join('')}</select></label><label>Estimasi (Rp)<input id="be" type="number" min="0" placeholder="5000000" onkeydown="if(event.key==='Enter')addB()"></label><button class="btn p" style="margin-bottom:12px" onclick="addB()">+ Tambah Item</button></div>
 <div class="ov"><table><thead><tr><th>Kebutuhan & Kategori</th><th>Estimasi (Pagu)</th><th>Aktual Terbayar (Edit di sini)</th><th>Status Pembayaran</th></tr></thead><tbody>${D.B.map((x, i) => `<tr><td><b>${x.n}</b><div class="mu sm">${x.c}</div></td><td>${rf(x.e)}</td><td><div class="row" style="align-items:center;gap:4px"><span class="mu sm">Rp</span><input type="number" min="0" step="500000" value="${x.a}" onchange="D.B[${i}].a=+this.value;render();toast('Biaya aktual ' + '${x.n}' + ' diperbarui: ' + rf(+this.value))" aria-label="Biaya aktual" style="width:115px;font-weight:600;padding:4px 6px"></div><div class="mu sm" style="font-size:11px;margin-top:2px">${x.a >= x.e && x.e > 0 ? '<span style="color:#047857">✓ Lunas / Sesuai</span>' : x.a > 0 ? '<span style="color:#B45309">Sisa tagihan: ' + rf(x.e - x.a) + '</span>' : '<span style="color:#94A3B8">Belum ada pembayaran</span>'}</div></td><td><select onchange="D.B[${i}].s=this.value;render();toast('Status ' + '${x.n}' + ' diubah jadi ' + this.value)" aria-label="Status pembayaran">${['Unpaid', 'Partial', 'Paid'].map(s => `<option ${s == x.s ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`;
-                if (S.tab == 'pesanan') b = `<div class="card ov"><table><thead><tr><th>Vendor</th><th>Paket</th><th>Tanggal acara</th><th>Status</th><th>Aksi & Interaksi</th></tr></thead><tbody>${D.O.map((o, i) => `<tr><td><b>${o.v}</b></td><td>${o.p}</td><td>${o.d}</td><td>${pl(o.s)}${o.w ? `<div class="mu sm" style="font-size:11px;color:var(--er)">Alasan batal: ${o.w}</div>` : ''}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="openChat('${o.v}','c')">Kirim Pesan</button>${o.s == 'Pending' ? `<button class="btn s d" onclick="openCancelBookingModal(${i})">Batalkan</button>` : o.s == 'Confirmed' ? `<button class="btn p s" onclick="openReviewModalByVendorName('${o.v}')">Beri Ulasan</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div>`;
+                if (S.tab == 'pesanan') b = `<div class="card ov"><table><thead><tr><th>Vendor</th><th>Paket</th><th>Tanggal acara</th><th>Status</th><th>Aksi & Interaksi</th></tr></thead><tbody>${D.O.map((o, i) => `<tr><td><b>${o.v}</b>${o.n ? `<div class="mu sm">${o.n}</div>` : ''}</td><td>${o.p}</td><td>${o.d}</td><td>${pl(o.s)}${o.w ? `<div class="mu sm" style="font-size:11px;color:var(--er)">Alasan batal: ${o.w}</div>` : ''}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="openChat('${o.v}','c')">Kirim Pesan</button>${o.s == 'Pending' ? `<button class="btn s d" onclick="openCancelBookingModal(${i})">Batalkan</button>` : o.s == 'Confirmed' ? `<button class="btn p s" onclick="openReviewModalByVendorName('${o.v}')">Beri Ulasan</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div>`;
                 if (S.tab == 'pengaturan') b = `<div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,#FFF9F6,#FFFFFF);border:1px solid rgba(136,19,55,0.12)">
 <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
 <div><span class="pl ok" style="margin-bottom:6px;display:inline-block">Status: Proyek Pernikahan Aktif</span>
@@ -2537,7 +2527,7 @@ ${D.T.map((t, i) => `<div class="ck ${t.d ? 'd' : ''}"><input type="checkbox" ${
 <div class="two"><div class="card"><h2 style="font-size:18px;margin-bottom:6px">Konfigurasi Data Pernikahan Saat Ini</h2><p class="mu sm" style="margin-bottom:14px">Perbarui nama pasangan, tanggal resepsi, atau kota apabila terjadi pergeseran jadwal.</p>
 <form onsubmit="event.preventDefault();saveWeddingConfig()">
 <div class="two" style="gap:10px"><label>Nama Mempelai 1 (Wanita)<input id="cfg-b" value="${USER_COUPLE.bride}" required></label><label>Nama Mempelai 2 (Pria)<input id="cfg-g" value="${USER_COUPLE.groom}" required></label></div>
-<div class="two" style="gap:10px"><label>Tanggal Resepsi<input type="date" id="cfg-dt" value="${USER_COUPLE.date}" required></label><label>Kota Lokasi<select id="cfg-ct">${getCities('Jawa Timur').concat(['Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang']).map(c => `<option ${c == USER_COUPLE.city ? 'selected' : ''}>${c}</option>`).join('')}</select></label></div>
+<div class="two" style="gap:10px"><label>Tanggal Resepsi<input type="date" id="cfg-dt" value="${USER_COUPLE.date}" required></label><label>Kota Lokasi<select id="cfg-ct">${cityOptions(USER_COUPLE.city || 'Malang')}</select></label></div>
 <label>Tema / Konsep Adat<input id="cfg-th" value="${USER_COUPLE.theme}" placeholder="Contoh: Tradisional Jawa Solo Modern"></label>
 <button type="submit" class="btn p" style="margin-top:8px">Simpan Perubahan Informasi</button></form></div>
 <div class="card" style="border-left:4px solid var(--sr);background:#FDFBFB"><h2 style="font-size:18px;color:var(--sr);margin-bottom:6px">Siklus Hidup & Perencanaan Ulang</h2>
@@ -2582,31 +2572,104 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             L.sort((a, b) => S.sort == 'rating' ? b.r - a.r : S.sort == 'low' ? mn(a) - mn(b) : mn(b) - mn(a)); $('#res').innerHTML = L.length ? L.map(card).join('') : '<div class="card mu" style="grid-column:1/-1;text-align:center;padding:32px">Tidak ada vendor yang cocok dengan filter wilayah dan kriteria ini.</div>'; $('#cnt').textContent = L.length + ' vendor ditemukan'
         }
         function go(v) { location.hash == '#' + v ? route() : location.hash = v }
-        function sign() { S.user = S.role; const n = S.next; S.next = null; go(n && n[0] == S.role && n != 'login' ? n : HOME[S.role]) }
-        function sign() {
-            const emInput = $('#log-em');
-            const enteredEmail = emInput ? emInput.value.trim().toLowerCase() : DEMO[S.role][0];
-            if (REGISTERED_USERS[enteredEmail]) {
-                const u = REGISTERED_USERS[enteredEmail];
-                S.user = u.role;
-                S.role = u.role;
-                if (u.role == 'c' && u.couple) {
+        function resetUserCouple() {
+            USER_COUPLE.bride = '';
+            USER_COUPLE.groom = '';
+            USER_COUPLE.date = '';
+            USER_COUPLE.dateLabel = '';
+            USER_COUPLE.city = '';
+            USER_COUPLE.theme = '';
+            USER_COUPLE.archives = [];
+        }
+        function resetPlanData() { D.T = []; D.B = []; D.O = []; TB = 150e6; }
+        function initWeddingPlanDefaults() {
+            if (!D.T.length) D.T = [
+                { t: 'Menentukan tanggal pernikahan', dl: 'Selesai', d: 1 },
+                { t: 'Menentukan anggaran pagu pernikahan', dl: 'Selesai', d: 1 },
+                { t: 'Memilih venue resepsi', dl: 'Prioritas 1', d: 0 },
+                { t: 'Memilih perias (MUA) & kebaya pengantin', dl: 'Bulan 1', d: 0 },
+                { t: 'Memilih katering prasmanan & gubukan', dl: 'Bulan 2', d: 0 },
+                { t: 'Memilih fotografer dokumentasi', dl: 'Bulan 2', d: 0 },
+                { t: 'Memilih dekorasi pelaminan adat', dl: 'Bulan 3', d: 0 },
+                { t: 'Menyiapkan undangan & cetak souvenir', dl: 'Bulan 4', d: 0 },
+                { t: 'Konfirmasi final dengan seluruh vendor', dl: 'H-14 Hari', d: 0 }
+            ];
+            if (!D.B.length) D.B = [
+                { c: 'Venue', n: 'Sewa Gedung / Venue Utama', e: 45e6, a: 0, s: 'Unpaid' },
+                { c: 'Catering', n: 'Katering Makanan Prasmanan', e: 45e6, a: 0, s: 'Unpaid' },
+                { c: 'MUA', n: 'Rias & Busana Pengantin', e: 15e6, a: 0, s: 'Unpaid' },
+                { c: 'Dekorasi', n: 'Dekorasi Pelaminan & Ruangan', e: 18e6, a: 0, s: 'Unpaid' },
+                { c: 'Fotografi', n: 'Dokumentasi Foto & Video', e: 12e6, a: 0, s: 'Unpaid' },
+                { c: 'Lainnya', n: 'Souvenir, Undangan & Lainnya', e: 15e6, a: 0, s: 'Unpaid' }
+            ];
+        }
+        function applyWeddingInfo(bride, groom, date, city, theme, initIfFirst) {
+            const first = !USER_COUPLE.complete;
+            USER_COUPLE.bride = bride;
+            USER_COUPLE.groom = groom;
+            USER_COUPLE.date = date;
+            USER_COUPLE.dateLabel = formatDateLabel(date);
+            USER_COUPLE.city = city;
+            USER_COUPLE.theme = theme;
+            if (initIfFirst && first) initWeddingPlanDefaults();
+            syncRegisteredCouple();
+            return first;
+        }
+        function startSession(email) {
+            const key = String(email || '').trim().toLowerCase();
+            const u = REGISTERED_USERS[key];
+            if (!u) return null;
+            S.user = u.role;
+            S.role = u.role;
+            S.email = key;
+            if (u.role == 'c') {
+                if (u.couple) {
                     USER_COUPLE.bride = u.couple.bride;
                     USER_COUPLE.groom = u.couple.groom;
                     USER_COUPLE.date = u.couple.date;
                     USER_COUPLE.dateLabel = formatDateLabel(u.couple.date);
                     USER_COUPLE.city = u.couple.city;
                     USER_COUPLE.theme = u.couple.theme || 'Tradisional Jawa Solo Modern';
+                    if (!D.T.length && !D.B.length) initWeddingPlanDefaults();
+                } else {
+                    resetUserCouple();
+                    resetPlanData();
+                    S.tab = 'ringkasan';
                 }
-            } else {
-                S.user = S.role;
             }
+            return u;
+        }
+        function syncRegisteredCouple() {
+            const u = S.email ? REGISTERED_USERS[S.email] : null;
+            if (!u || u.role != 'c' || !USER_COUPLE.complete) return;
+            u.name = USER_COUPLE.title;
+            u.couple = { bride: USER_COUPLE.bride, groom: USER_COUPLE.groom, date: USER_COUPLE.date, city: USER_COUPLE.city, theme: USER_COUPLE.theme };
+        }
+        function sign() {
+            const emInput = $('#log-em');
+            const pwInput = $('#log-pw');
+            const enteredEmail = emInput ? emInput.value.trim().toLowerCase() : '';
+            const enteredPassword = pwInput ? pwInput.value : '';
+            if (!enteredEmail) return toast('Email akun wajib diisi');
+            const u = REGISTERED_USERS[enteredEmail];
+            if (!u) return toast('Email belum terdaftar. Silakan daftar terlebih dahulu.');
+            if (u.password !== enteredPassword) return toast('Kata sandi yang Anda masukkan salah');
             const n = S.next;
             S.next = null;
-            go(n && n[0] == S.role && n != 'login' ? n : HOME[S.role]);
-            toast('Berhasil masuk sebagai ' + (S.user == 'c' ? USER_COUPLE.title : S.user == 'v' ? (DEMO.v[1] || 'Vendor') : 'Admin WedLink'));
+            startSession(enteredEmail);
+            go(n && n[0] == u.role && n != 'login' ? n : HOME[u.role]);
+            toast('Berhasil masuk sebagai ' + (u.role == 'c' ? USER_COUPLE.title : u.name));
         }
-        function out() { S.user = null; S.role = 'c'; S.authMode = 'login'; go('c-beranda') }
+        function demoLogin() {
+            const email = 'rina.dimas@email.com';
+            S.next = null;
+            S.authMode = 'login';
+            const u = startSession(email);
+            if (!u) return toast('Akun demo tidak tersedia');
+            go(HOME.c);
+            toast('Berhasil masuk sebagai ' + USER_COUPLE.title);
+        }
+        function out() { S.user = null; S.email = null; S.role = 'c'; S.authMode = 'login'; S.next = null; go('c-beranda') }
         function sv(id) { S.saved.has(id) ? S.saved.delete(id) : S.saved.add(id); S.view == 'c-jelajahi' ? lst() : render(); toast(S.saved.has(id) ? 'Disimpan ke wishlist' : 'Dihapus dari wishlist') }
         function cp(id, el) { if (!S.cmp.has(id) && S.cmp.size >= 3) { el.checked = false; return toast('Maksimal 3 vendor') } S.cmp.has(id) ? S.cmp.delete(id) : S.cmp.add(id); toast(S.cmp.size + ' vendor dipilih untuk dibandingkan'); const a = document.querySelector('.nl a:nth-child(3)'); if (a) a.textContent = 'Bandingkan' + (S.cmp.size ? ' (' + S.cmp.size + ')' : '') }
         function tg(i) { D.T[i].d ^= 1; render(); toast(D.T[i].d ? 'Tugas "' + D.T[i].t + '" ditandai selesai' : 'Tugas "' + D.T[i].t + '" diaktifkan kembali') }
@@ -2645,10 +2708,10 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
         function st(k, i, s) { D[k][i].s = s; render(); toast('Status diperbarui: ' + ST[s][0]) }
         function cy(d) { if (cal[d] == 'b') return; const n = { undefined: 'u', u: 't', t: undefined }[cal[d]]; n ? cal[d] = n : delete cal[d]; render() }
         function act(id, t) {
-            if (S.user != 'c') { S.next = location.hash.slice(1); S.role = 'c'; toast('Masuk terlebih dahulu untuk melanjutkan'); return go('login') }
-            const v = V.find(x => x.id == id), p = v.p[+$('#bp').value], d = $('#bd').value;
+            if (S.user != 'c') { S.next = location.hash.slice(1); S.authMode = 'login'; toast('Masuk terlebih dahulu untuk melanjutkan'); return go('login') }
+            const v = V.find(x => x.id == id), p = v.p[+($('#bp') ? $('#bp').value : 0)] || v.p[0];
             if (t == 'i') return openChat(v.n, 'c');
-            if (t == 'b') { if (!d) return toast('Pilih tanggal acara terlebih dahulu'); D.O.unshift({ v: v.n, p: p[0], d: new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }), s: 'Pending' }); return toast('Booking diajukan. Menunggu konfirmasi vendor') }
+            if (t == 'b') return openBookingModal(id);
             D.B.push({ c: v.c, n: v.n, e: p[1], a: 0, s: 'Unpaid' }); toast(sum(D.B, 'e') > TB ? 'Ditambahkan. Estimasi melebihi anggaran' : 'Ditambahkan ke anggaran')
         }
         function editTotalBudget() {
@@ -2666,13 +2729,86 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
         function pickVendorDate(d, s) {
             if (s == 'b') return toast('Tanggal ' + d + ' Des sudah dibooking oleh pengantin lain. Silakan pilih tanggal yang bertanda centang ✓.');
             if (s == 'u') return toast('Vendor libur / tidak tersedia pada tanggal ' + d + ' Des.');
-            const input = $('#bd');
-            if (input) {
-                const dayStr = String(d).padStart(2, '0');
-                input.value = `2026-12-${dayStr}`;
-                toast(`Tanggal ${d} Des 2026 dipilih dan dimasukkan ke formulir booking!`);
-                input.focus();
-            }
+            const iso = `2026-12-${String(d).padStart(2, '0')}`;
+            openBookingModal(S.vid, iso);
+        }
+        function openWeddingSetupModal() {
+            const citySel = USER_COUPLE.city || 'Malang';
+            $('#md').innerHTML = `<div class="sheet" style="max-width:560px;max-height:90vh;overflow-y:auto">
+                <h3 style="margin-bottom:6px">Lengkapi Data Pernikahan</h3>
+                <p class="mu sm" style="margin-bottom:14px">Data ini dipakai untuk hitung mundur, checklist, anggaran, dan pengajuan booking ke vendor. Anda bisa mengubahnya kapan saja di menu Pengaturan Acara.</p>
+                <form onsubmit="event.preventDefault();saveWeddingSetup()">
+                    <div class="two" style="gap:10px">
+                        <label>Nama Mempelai 1 (Wanita)<input id="ws-b" value="${USER_COUPLE.bride}" placeholder="Contoh: Siti" required autocomplete="off"></label>
+                        <label>Nama Mempelai 2 (Pria)<input id="ws-g" value="${USER_COUPLE.groom}" placeholder="Contoh: Bayu" required autocomplete="off"></label>
+                    </div>
+                    <div class="two" style="gap:10px">
+                        <label>Rencana Tanggal Acara<input type="date" id="ws-dt" value="${USER_COUPLE.date}" required></label>
+                        <label>Kota Acara<select id="ws-ct">${cityOptions(citySel)}</select></label>
+                    </div>
+                    <label>Tema / Konsep Pernikahan<input id="ws-th" value="${USER_COUPLE.theme}" placeholder="Contoh: Tradisional Jawa Solo Modern / Sunda"></label>
+                    <div class="row end" style="margin-top:14px;gap:8px">
+                        <button type="button" class="btn" onclick="cl()">Batal</button>
+                        <button type="submit" class="btn p">Simpan & Mulai Rencanakan</button>
+                    </div>
+                </form>
+            </div>`;
+            $('#md').classList.add('on');
+        }
+        function saveWeddingSetup() {
+            const bride = $('#ws-b').value.trim(), groom = $('#ws-g').value.trim(), date = $('#ws-dt').value;
+            const city = $('#ws-ct').value || 'Malang', theme = $('#ws-th').value.trim();
+            if (!bride || !groom) return toast('Nama kedua mempelai wajib diisi');
+            if (!date) return toast('Rencana tanggal pernikahan wajib diisi');
+            applyWeddingInfo(bride, groom, date, city, theme, true);
+            cl();
+            S.tab = 'ringkasan';
+            render();
+            toast('Data pernikahan disimpan. Checklist dan anggaran sudah disiapkan.');
+        }
+        function openBookingModal(vendorId, presetDate) {
+            if (S.user != 'c') { S.next = location.hash.slice(1); S.authMode = 'login'; toast('Masuk terlebih dahulu untuk melanjutkan'); return go('login'); }
+            const v = V.find(x => x.id == vendorId) || V[0];
+            const bpEl = $('#bp');
+            const selIdx = bpEl ? (+bpEl.value || 0) : 0;
+            const citySel = USER_COUPLE.city || 'Malang';
+            const bookingDate = presetDate || USER_COUPLE.date || '';
+            $('#md').innerHTML = `<div class="sheet" style="max-width:580px;max-height:90vh;overflow-y:auto">
+                <h3 style="margin-bottom:6px">Ajukan Booking — ${v.n}</h3>
+                <p class="mu sm" style="margin-bottom:14px">Lengkapi data acara Anda. Data ini tersimpan di profil pernikahan dan dapat diubah kapan saja di menu Pengaturan Acara.</p>
+                <form onsubmit="event.preventDefault();submitBooking(${v.id})">
+                    <label>Paket<select id="bk-p">${v.p.map((p, i) => `<option value="${i}" ${i == selIdx ? 'selected' : ''}>${p[0]} · ${rp(p[1])}</option>`).join('')}</select></label>
+                    <div class="two" style="gap:10px">
+                        <label>Nama Mempelai 1 (Wanita)<input id="bk-b" value="${USER_COUPLE.bride}" placeholder="Contoh: Siti" required autocomplete="off"></label>
+                        <label>Nama Mempelai 2 (Pria)<input id="bk-g" value="${USER_COUPLE.groom}" placeholder="Contoh: Bayu" required autocomplete="off"></label>
+                    </div>
+                    <div class="two" style="gap:10px">
+                        <label>Tanggal Acara<input type="date" id="bk-d" value="${bookingDate}" min="2026-11-19" required></label>
+                        <label>Kota Acara<select id="bk-ct">${cityOptions(citySel)}</select></label>
+                    </div>
+                    <label>Tema / Konsep Pernikahan<input id="bk-th" value="${USER_COUPLE.theme}" placeholder="Contoh: Tradisional Jawa Solo Modern / Sunda"></label>
+                    <label>Catatan untuk vendor<textarea id="bk-n" rows="3" placeholder="Jumlah tamu, lokasi, kebutuhan khusus"></textarea></label>
+                    <div class="row end" style="margin-top:14px;gap:8px">
+                        <button type="button" class="btn" onclick="cl()">Batal</button>
+                        <button type="submit" class="btn p">Ajukan booking</button>
+                    </div>
+                </form>
+            </div>`;
+            $('#md').classList.add('on');
+        }
+        function submitBooking(vendorId) {
+            const v = V.find(x => x.id == vendorId) || V[0];
+            const pEl = $('#bk-p'), p = v.p[pEl ? +pEl.value : 0] || v.p[0];
+            const bride = $('#bk-b').value.trim(), groom = $('#bk-g').value.trim(), date = $('#bk-d').value;
+            const city = $('#bk-ct').value || 'Malang', theme = $('#bk-th').value.trim(), note = $('#bk-n').value.trim();
+            if (!bride || !groom) return toast('Nama kedua mempelai wajib diisi');
+            if (!date) return toast('Tanggal acara wajib diisi');
+            const first = !USER_COUPLE.complete;
+            applyWeddingInfo(bride, groom, date, city, theme, true);
+            D.O.unshift({ v: v.n, p: p[0], d: new Date(date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }), s: 'Pending', n: note });
+            cl();
+            render();
+            toast(first ? 'Booking diajukan. Data pernikahan tersimpan dan checklist mulai disiapkan.' : 'Booking diajukan. Menunggu konfirmasi vendor');
         }
         function openChat(targetName, asRole = 'c') {
             if (!CHATS[targetName]) {
@@ -2874,68 +3010,47 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
         }
 
         function registerPengantin() {
-            const bride = $('#reg-b') ? $('#reg-b').value.trim() : '';
-            const groom = $('#reg-g') ? $('#reg-g').value.trim() : '';
-            const email = $('#reg-em') ? $('#reg-em').value.trim() : '';
-            const date = $('#reg-dt') ? $('#reg-dt').value : '';
-            const city = $('#reg-ct') ? $('#reg-ct').value : 'Malang';
-            const theme = $('#reg-th') ? $('#reg-th').value.trim() : 'Tradisional Jawa Modern';
-            if (!bride || !groom) return toast('Nama kedua mempelai wajib diisi');
+            const email = $('#reg-em') ? $('#reg-em').value.trim().toLowerCase() : '';
+            const password = $('#reg-pw') ? $('#reg-pw').value : '';
+            const wa = $('#reg-wa') ? $('#reg-wa').value.trim() : '';
             if (!email) return toast('Email akun wajib diisi');
-            if (!date) return toast('Rencana tanggal pernikahan wajib diisi');
+            if (!wa) return toast('Nomor WhatsApp wajib diisi');
+            if (REGISTERED_USERS[email]) return toast('Email tersebut sudah terdaftar. Silakan masuk menggunakan email Anda.');
+            if (password.length < 6) return toast('Kata sandi minimal 6 karakter');
 
-            USER_COUPLE.bride = bride;
-            USER_COUPLE.groom = groom;
-            USER_COUPLE.date = date;
-            USER_COUPLE.dateLabel = formatDateLabel(date);
-            USER_COUPLE.city = city;
-            USER_COUPLE.theme = theme;
+            resetUserCouple();
+            resetPlanData();
+            S.saved = new Set();
+            S.cmp = new Set();
 
-            D.T = [
-                { t: 'Menentukan tanggal pernikahan', dl: 'Selesai', d: 1 },
-                { t: 'Menentukan anggaran pagu pernikahan', dl: 'Selesai', d: 1 },
-                { t: 'Memilih venue resepsi', dl: 'Prioritas 1', d: 0 },
-                { t: 'Memilih perias (MUA) & kebaya pengantin', dl: 'Bulan 1', d: 0 },
-                { t: 'Memilih katering prasmanan & gubukan', dl: 'Bulan 2', d: 0 },
-                { t: 'Memilih fotografer dokumentasi', dl: 'Bulan 2', d: 0 },
-                { t: 'Memilih dekorasi pelaminan adat', dl: 'Bulan 3', d: 0 },
-                { t: 'Menyiapkan undangan & cetak souvenir', dl: 'Bulan 4', d: 0 },
-                { t: 'Konfirmasi final dengan seluruh vendor', dl: 'H-14 Hari', d: 0 }
-            ];
-            D.B = [
-                { c: 'Venue', n: 'Sewa Gedung / Venue Utama', e: 45e6, a: 0, s: 'Unpaid' },
-                { c: 'Catering', n: 'Katering Makanan Prasmanan', e: 45e6, a: 0, s: 'Unpaid' },
-                { c: 'MUA', n: 'Rias & Busana Pengantin', e: 15e6, a: 0, s: 'Unpaid' },
-                { c: 'Dekorasi', n: 'Dekorasi Pelaminan & Ruangan', e: 18e6, a: 0, s: 'Unpaid' },
-                { c: 'Fotografi', n: 'Dokumentasi Foto & Video', e: 12e6, a: 0, s: 'Unpaid' },
-                { c: 'Lainnya', n: 'Souvenir, Undangan & Lainnya', e: 15e6, a: 0, s: 'Unpaid' }
-            ];
-            D.O = [];
-            TB = 150e6;
-
-            REGISTERED_USERS[email.toLowerCase()] = {
+            REGISTERED_USERS[email] = {
                 role: 'c',
-                name: USER_COUPLE.title,
-                couple: { bride, groom, date, city, theme }
+                name: 'Pengantin',
+                password,
+                wa,
+                couple: null
             };
 
             S.user = 'c';
             S.role = 'c';
+            S.email = email;
             S.authMode = 'login';
-            DEMO.c[0] = email;
-            DEMO.c[1] = USER_COUPLE.title;
+            S.tab = 'ringkasan';
             go('c-pernikahanku');
-            toast('Selamat datang, ' + USER_COUPLE.title + '! Akun pengantin Anda berhasil dibuat.');
+            toast('Akun pengantin Anda berhasil dibuat. Lengkapi data pernikahan untuk mulai merencanakan.');
         }
 
         function registerVendor() {
             const name = $('#reg-vn') ? $('#reg-vn').value.trim() : '';
             const cat = $('#reg-vc') ? $('#reg-vc').value : 'MUA';
             const city = $('#reg-vct') ? $('#reg-vct').value : 'Malang';
-            const email = $('#reg-vem') ? $('#reg-vem').value.trim() : '';
+            const email = $('#reg-vem') ? $('#reg-vem').value.trim().toLowerCase() : '';
+            const password = $('#reg-vpw') ? $('#reg-vpw').value : '';
             const nib = $('#reg-nib') ? $('#reg-nib').value.trim() : '022091823901';
             if (!name) return toast('Nama bisnis vendor wajib diisi');
             if (!email) return toast('Email resmi vendor wajib diisi');
+            if (REGISTERED_USERS[email]) return toast('Email tersebut sudah terdaftar. Silakan masuk menggunakan email Anda.');
+            if (password.length < 6) return toast('Kata sandi minimal 6 karakter');
 
             const newId = V.length + 1;
             const newVendor = {
@@ -2960,16 +3075,16 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
                 s: 'Pending'
             });
 
-            REGISTERED_USERS[email.toLowerCase()] = {
+            REGISTERED_USERS[email] = {
                 role: 'v',
-                name: name
+                name,
+                password
             };
 
             S.user = 'v';
             S.role = 'v';
+            S.email = email;
             S.authMode = 'login';
-            DEMO.v[0] = email;
-            DEMO.v[1] = name;
             go('v-dashboard');
             toast('Pendaftaran bisnis "' + name + '" berhasil diajukan! Profil sedang ditinjau admin.');
         }
@@ -2990,6 +3105,7 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             USER_COUPLE.dateLabel = formatDateLabel(date);
             USER_COUPLE.city = city;
             USER_COUPLE.theme = theme;
+            syncRegisteredCouple();
 
             render();
             toast('Konfigurasi pernikahan ' + USER_COUPLE.title + ' berhasil diperbarui');
@@ -3081,6 +3197,7 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
 
             D.O = [];
 
+            syncRegisteredCouple();
             cl();
             S.tab = 'ringkasan';
             render();
@@ -3099,10 +3216,9 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
 
         function route() {
             const h = location.hash.slice(1); let v = h; if (h.startsWith('c-vendor-')) { S.vid = +h.slice(9); v = 'c-vendor' } if (!VW[v]) v = 'c-beranda';
-            const need = { v: 'v', a: 'a' }[v[0]] || (v == 'c-pernikahanku' ? 'c' : 0); if (need && S.user != need) { S.next = h; S.role = need; v = 'login' }
+            const need = { v: 'v', a: 'a' }[v[0]] || (v == 'c-pernikahanku' ? 'c' : 0); if (need && S.user != need) { S.next = h; S.authMode = 'login'; v = 'login' }
             S.view = v; cl(); render(); scrollTo(0, 0)
         }
-        onhashchange = route; onkeydown = e => e.key == 'Escape' && cl(); route();
         window.addEventListener('hashchange', route);
         window.addEventListener('keydown', e => {
             if (e.key === 'Escape') cl();
