@@ -248,7 +248,7 @@
             font: inherit;
             font-size: 14px;
             min-width: 0;
-            width: 100% width: 100%;
+            width: 100%;
             cursor: text;
             -webkit-user-select: text;
             user-select: text;
@@ -264,7 +264,7 @@
         input[type=checkbox],
         input[type=radio] {
             width: auto;
-            accent-color: var(--pri) accent-color: var(--pri);
+            accent-color: var(--pri);
             cursor: pointer;
         }
 
@@ -273,7 +273,7 @@
         textarea:focus,
         .btn:focus-visible {
             outline: 2px solid var(--pri);
-            outline-offset: 1px outline: none;
+            outline-offset: 1px;
             border-color: var(--pri);
             box-shadow: 0 0 0 3px rgba(136, 19, 55, 0.15);
             background: #FFFFFF;
@@ -2021,15 +2021,6 @@
         }
 
         .cal .t {
-            border: 2px dashed #D97706;
-            background: #FFFBEB;
-            color: #B45309 color: #B45309;
-        }
-
-        color: var(--mu)
-        }
-
-        .cal .t {
             border: 2px dashed var(--cb2);
             background: var(--pt);
             color: var(--tx)
@@ -2284,9 +2275,13 @@
             'Bali': ['Denpasar']
         };
         const PROVS = ['Semua', ...Object.keys(LOCS)];
-        const CITIES = ['Malang', 'Batu', 'Surabaya', 'Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang', 'Solo', 'Yogyakarta', 'Denpasar'];
+        const CITIES = ['Malang', 'Batu', 'Surabaya', 'Jakarta', 'Bandung', 'Semarang', 'Solo', 'Yogyakarta', 'Denpasar'];
+        const CITY_PROVINCE = { Malang: 'Jawa Timur', Batu: 'Jawa Timur', Surabaya: 'Jawa Timur', Jakarta: 'DKI Jakarta', Bandung: 'Jawa Barat', Semarang: 'Jawa Tengah', Solo: 'Jawa Tengah', Yogyakarta: 'DI Yogyakarta', Denpasar: 'Bali' };
+        const provinceOfCity = city => CITY_PROVINCE[city] || 'Jawa Timur';
         const cityOptions = selected => CITIES.map(c => `<option ${c == selected ? 'selected' : ''}>${c}</option>`).join('');
         const getCities = pv => pv && pv != 'Semua' ? ['Semua', ...(LOCS[pv] || [])] : ['Semua', ...Object.values(LOCS).flat()];
+        const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const jsEsc = s => String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r?\n/g, ' ');
         const V = [
             { id: 1, n: 'Aurelia Makeup', c: 'MUA', ct: 'Malang', pv: 'Jawa Timur', r: 4.9, rv: 128, p: [['Akad', 3500000], ['Akad + Resepsi', 6000000], ['Keluarga (4 orang)', 2800000]] },
             { id: 2, n: 'Griya Santika Ballroom', c: 'Venue', ct: 'Malang', pv: 'Jawa Timur', r: 4.7, rv: 86, p: [['Sewa gedung 300 tamu', 45000000], ['Sewa gedung 500 tamu', 68000000], ['Venue + dekorasi dasar', 82000000]] },
@@ -2303,7 +2298,7 @@
             { id: 13, n: 'Bali Sunset Pavilion', c: 'Venue', ct: 'Denpasar', pv: 'Bali', r: 4.9, rv: 118, pr: 1, p: [['Cliffside Chapel 100 pax', 38000000], ['Sunset Lawn 250 pax', 55000000], ['Private Villa Full Day', 75000000]] }
         ];
         const CATS = [...new Set(V.map(v => v.c))], mn = v => Math.min(...v.p.map(x => x[1]));
-        let TB = 150e6;
+        let TB = 150e6, VENDOR_SEQ = Math.max(0, ...V.map(v => v.id)), ORDER_SEQ = 0;
         let USER_COUPLE = {
             bride: 'Rina',
             groom: 'Dimas',
@@ -2323,6 +2318,7 @@
             archives: []
         };
         const RV = [['Nadia P.', 'Layanan sesuai paket yang disepakati dan tim datang tepat waktu.', 5, 'Okt 2026'], ['Fitri A.', 'Komunikasi cepat dan rincian paket dijelaskan sejak awal.', 5, 'Sep 2026'], ['Rama S.', 'Hasil sesuai harapan, hanya jadwal sempat bergeser sedikit.', 4, 'Agu 2026']];
+        V.forEach(v => v.reviews = RV.map(r => r.slice()));
         const CHATS = {
             'Aurelia Makeup': [
                 { from: 'v', text: 'Halo kak Rina & Dimas! Terima kasih sudah menghubungi Aurelia Makeup. Ada yang bisa kami bantu terkait riasan pengantin adat Jawa atau modern?', time: '09:15' },
@@ -2348,6 +2344,7 @@
             RP: [{ t: 'Ulasan pada Griya Santika Ballroom', w: 'Memuat informasi pribadi pihak lain', by: 'Pengguna', s: 'Pending' }, { t: 'Profil Velvet & Vine Decor', w: 'Foto portofolio diduga bukan milik vendor', by: 'Vendor lain', s: 'Pending' }, { t: 'Ulasan pada Lensa Janji', w: 'Dilaporkan sebagai spam', by: 'Vendor', s: 'Pending' }],
             KT: CATS.concat(['Entertainment']).map(c => ({ n: c, a: 1, c: V.filter(v => v.c == c).length + (c == 'Entertainment' ? 1 : 0) }))
         };
+        const INITIAL_PLAN = JSON.parse(JSON.stringify({ T: D.T, B: D.B, O: D.O, TB }));
         const ST = { Pending: ['Pending Confirmation', 'wa'], Confirmed: ['Confirmed', 'ok'], Rejected: ['Rejected', 'er'], Cancelled: ['Cancelled', 'er'], Approved: ['Approved', 'ok'], Kept: ['Dipertahankan', 'ok'], Removed: ['Dihapus', 'er'], Unpaid: ['Unpaid', 'er'], Partial: ['Partial', 'wa'], Paid: ['Paid', 'ok'] };
         const pl = s => `<span class="pl ${ST[s][1]}">${ST[s][0]}</span>`;
         const hb = (l, v, m, f, c) => `<div class="hr"><span>${l}</span><div class="tr"><i class="${c || ''}" style="width:${Math.min(100, v / m * 100)}%"></i></div><b>${f}</b></div>`;
@@ -2360,10 +2357,21 @@
         };
         const NAV = { c: [['c-beranda', 'Beranda', 'home'], ['c-jelajahi', 'Jelajahi vendor', 'search'], ['c-bandingkan', 'Bandingkan', 'scale'], ['c-pernikahanku', 'Pernikahanku', 'plan']], v: [['v-dashboard', 'Dashboard', 'chart'], ['v-permintaan', 'Inquiry & booking', 'inbox'], ['v-paket', 'Paket & portofolio', 'box'], ['v-jadwal', 'Ketersediaan', 'cal']], a: [['a-ringkasan', 'Ringkasan', 'chart'], ['a-verifikasi', 'Verifikasi vendor', 'check'], ['a-moderasi', 'Laporan & moderasi', 'shield'], ['a-kategori', 'Kategori', 'tag']] };
         const HOME = { c: 'c-pernikahanku', v: 'v-dashboard', a: 'a-ringkasan' };
-        const S = { view: 'c-beranda', user: 'c', email: null, role: 'c', authMode: 'login', next: null, vid: 1, q: '', cat: 'Semua', prov: 'Semua', city: 'Semua', max: 0, sort: 'rating', fs: 0, tab: 'checklist', rq: 'Semua', saved: new Set([1, 5]), cmp: new Set() };
-        const cal = {};[24, 25].forEach(d => cal[d] = 'u');[13, 20].forEach(d => cal[d] = 't');[5, 12, 19, 26].forEach(d => cal[d] = 'b');
+        const S = { view: 'c-beranda', user: null, email: null, role: 'c', authMode: 'login', next: null, vid: 1, q: '', cat: 'Semua', prov: 'Semua', city: 'Semua', max: 0, sort: 'rating', fs: 0, tab: 'checklist', rq: 'Semua', saved: new Set([1, 5]), cmp: new Set() };
+        const CALS = {};
+        const getCal = vid => { const k = vid || 0; if (!CALS[k]) CALS[k] = {}; return CALS[k]; };
+        [24, 25].forEach(d => getCal(1)[d] = 'u');[13, 20].forEach(d => getCal(1)[d] = 't');[5, 12, 19, 26].forEach(d => getCal(1)[d] = 'b');
+        function currentVendorObj() {
+            const me = S.email && REGISTERED_USERS[S.email] ? REGISTERED_USERS[S.email] : null;
+            if (!me || me.role != 'v') return null;
+            if (me.vendorId) {
+                const pending = D.AV.find(a => a.vendor && a.vendor.id == me.vendorId);
+                return V.find(v => v.id == me.vendorId) || (pending && pending.vendor) || null;
+            }
+            return V.find(v => v.n === me.name) || null;
+        }
 
-        function card(v) { return `<article class="vc"><a class="im" href="#c-vendor-${v.id}">${art(v.id, v.c, 400, 300)}<span class="cat-chip">${v.c}</span>${v.pr ? '<b class="tag">Disponsori</b>' : ''}<button class="ht" aria-label="Simpan vendor" onclick="event.preventDefault();sv(${v.id})">${ic('heart').replace('fill="none"', S.saved.has(v.id) ? 'fill="currentColor"' : 'fill="none"')}</button></a><div class="vb"><span class="mu sm">${v.ct}, ${v.pv}</span><h3><a href="#c-vendor-${v.id}">${v.n}</a></h3><div class="row" style="margin:4px 0"><span class="st">★</span> <b>${v.r.toFixed(1)}</b> <span class="mu sm">(${v.rv} ulasan)</span></div><div class="pr"><small style="display:block;font-size:11px;color:var(--mu);font-weight:400;text-transform:uppercase;letter-spacing:0.04em">Mulai dari</small>${rp(mn(v))}</div></div><div class="vf"><a class="btn s" href="#c-vendor-${v.id}">Lihat paket</a><label class="in sm mu"><input type="checkbox" ${S.cmp.has(v.id) ? 'checked' : ''} onchange="cp(${v.id},this)">Bandingkan</label></div></article>` }
+        function card(v) { return `<article class="vc"><a class="im" href="#c-vendor-${v.id}">${art(v.id, v.c, 400, 300)}<span class="cat-chip">${esc(v.c)}</span>${v.pr ? '<b class="tag">Disponsori</b>' : ''}<button class="ht" aria-label="Simpan vendor" onclick="event.preventDefault();sv(${v.id})">${ic('heart').replace('fill="none"', S.saved.has(v.id) ? 'fill="currentColor"' : 'fill="none"')}</button></a><div class="vb"><span class="mu sm">${esc(v.ct)}, ${esc(v.pv)}</span><h3><a href="#c-vendor-${v.id}">${esc(v.n)}</a></h3><div class="row" style="margin:4px 0"><span class="st">★</span> <b>${v.r.toFixed(1)}</b> <span class="mu sm">(${v.rv} ulasan)</span></div><div class="pr"><small style="display:block;font-size:11px;color:var(--mu);font-weight:400;text-transform:uppercase;letter-spacing:0.04em">Mulai dari</small>${rp(mn(v))}</div></div><div class="vf"><a class="btn s" href="#c-vendor-${v.id}">Lihat paket</a><label class="in sm mu"><input type="checkbox" ${S.cmp.has(v.id) ? 'checked' : ''} onchange="cp(${v.id},this)">Bandingkan</label></div></article>` }
 
         const VW = {
             login: () => {
@@ -2391,7 +2399,7 @@ ${S.role == 'c' ? `
 <p class="mu sm" style="margin-bottom:12px">Data mempelai, tanggal acara, kota, dan tema dilengkapi setelah masuk, saat mulai merencanakan atau mengajukan booking.</p>
 <label>Email Akun<input type="email" id="reg-em" placeholder="Ketik email Anda (contoh: siti@email.com)" required autocomplete="email"></label>
 <label>Nomor WhatsApp Aktif<input type="tel" id="reg-wa" placeholder="Ketik no. WhatsApp (contoh: 081234567890)" required autocomplete="tel"></label>
-<label>Kata Sandi<input type="password" id="reg-pw" placeholder="Ketik kata sandi akun" value="pengantin123" minlength="6" required autocomplete="new-password"></label>
+<label>Kata Sandi<input type="password" id="reg-pw" placeholder="Buat kata sandi minimal 6 karakter" minlength="6" required autocomplete="new-password"></label>
 <button class="btn p w100" style="margin-top:10px">Daftar Akun Pengantin</button>
 <p class="mu sm" style="margin-top:14px">Sudah punya akun? <a class="lk" href="javascript:void(0)" onclick="S.authMode='login';render()">Masuk ke akun Anda</a></p>
 </form>
@@ -2399,13 +2407,13 @@ ${S.role == 'c' ? `
 <form onsubmit="event.preventDefault();registerVendor()">
 <label>Nama Bisnis / Brand Vendor<input id="reg-vn" placeholder="Ketik nama bisnis (contoh: Mahligai Adat Nusantara)" required autocomplete="organization"></label>
 <div class="two" style="gap:10px">
-    <label>Kategori Vendor<select id="reg-vc">${CATS.map(c => `<option>${c}</option>`).join('')}</select></label>
-    <label>Kota Operasional<select id="reg-vct">${getCities('Jawa Timur').concat(['Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang']).map(c => `<option ${c == 'Malang' ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+    <label>Kategori Vendor<select id="reg-vc">${D.KT.filter(k => k.a && CATS.includes(k.n)).map(k => `<option>${k.n}</option>`).join('')}</select></label>
+    <label>Kota Operasional<select id="reg-vct">${cityOptions('Malang')}</select></label>
 </div>
-<label>Email Bisnis Resmi<input type="email" id="reg-vem" placeholder="official@mahligai.id" required autocomplete="email"></label>
-<label>Nomor WhatsApp Admin<input type="tel" id="reg-vwa" placeholder="081234567890" required autocomplete="tel"></label>
+<label>Email Bisnis Resmi<input type="email" id="reg-vem" placeholder="Ketik email bisnis resmi" required autocomplete="email"></label>
+<label>Nomor WhatsApp Admin<input type="tel" id="reg-vwa" placeholder="Ketik nomor WhatsApp admin" required autocomplete="tel"></label>
 <label>Nomor Induk Berusaha (NIB) / KTP Penanggung Jawab<input id="reg-nib" placeholder="Contoh: 1289038102931 (OSS)" required autocomplete="off"></label>
-<label>Kata Sandi Akun<input type="password" id="reg-vpw" value="vendor123" minlength="6" required autocomplete="new-password"></label>
+<label>Kata Sandi Akun<input type="password" id="reg-vpw" placeholder="Buat kata sandi minimal 6 karakter" minlength="6" required autocomplete="new-password"></label>
 <button class="btn p w100" style="margin-top:10px">Daftar sebagai Vendor (Ajukan Kemitraan)</button>
 <p class="mu sm" style="margin-top:14px">Pendaftaran vendor akan ditinjau tim verifikasi WedLink dalam 1x24 jam. Sudah punya akun? <a class="lk" href="javascript:void(0)" onclick="S.authMode='login';render()">Masuk di sini</a></p>
 </form>
@@ -2434,21 +2442,22 @@ ${S.role == 'c' ? `
 <label class="in"><input type="checkbox" ${S.fs ? 'checked' : ''} onchange="S.fs=this.checked;lst()">Hanya yang tersimpan</label></div><div><p class="mu" id="cnt" style="margin-bottom:12px"></p><div id="res" class="grid"></div></div></div>`,
             'c-vendor': () => {
                 const v = V.find(x => x.id == S.vid) || V[0];
+                const vcal = getCal(v.id);
                 let calH = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map(d => `<em>${d}</em>`).join('') + '<span></span>';
                 for (let d = 1; d <= 31; d++) {
-                    const s = cal[d] || 'a';
+                    const s = vcal[d] || 'a';
                     const icon = { a: '✓', u: '✕', t: '?', b: 'Booked' }[s];
                     calH += `<button type="button" class="${s}" onclick="pickVendorDate(${d},'${s}')" aria-label="Tanggal ${d} Des 2026, status ${{ a: 'tersedia', u: 'tidak tersedia', t: 'tentative', b: 'sudah dipesan' }[s]}">${d}<small>${icon}</small></button>`;
                 }
-                return `<div class="bc"><a href="#c-beranda">Beranda</a> / <a href="#c-jelajahi">Jelajahi vendor</a> / ${v.n}</div><div class="cov">${art(v.id, v.c, 1100, 400)}</div>
-<div class="dt" style="margin-top:20px"><div><div class="row"><span class="pl ok">Terverifikasi</span>${v.pr ? '<span class="pl">Disponsori</span>' : ''}</div><h1 style="font-size:28px;margin:8px 0 4px">${v.n}</h1><p class="mu"><span class="st">★</span> ${v.r.toFixed(1)} (${v.rv} ulasan) · ${v.c} · ${v.ct}, ${v.pv}</p>
-<div class="card" style="margin-top:20px"><h2>Tentang</h2><p>${DS[v.c]}</p></div>
-<div class="card"><h2>Paket dan harga</h2><div class="ov"><table><thead><tr><th>Paket</th><th>Harga</th></tr></thead><tbody>${v.p.map(p => `<tr><td>${p[0]}</td><td class="pr">${rf(p[1])}</td></tr>`).join('')}</tbody></table></div><p class="mu sm" style="margin-top:8px">Harga bersifat informatif dan dapat berubah sesuai kesepakatan dengan vendor.</p></div>
+                return `<div class="bc"><a href="#c-beranda">Beranda</a> / <a href="#c-jelajahi">Jelajahi vendor</a> / ${esc(v.n)}</div><div class="cov">${art(v.id, v.c, 1100, 400)}</div>
+<div class="dt" style="margin-top:20px"><div><div class="row"><span class="pl ok">Terverifikasi</span>${v.pr ? '<span class="pl">Disponsori</span>' : ''}</div><h1 style="font-size:28px;margin:8px 0 4px">${esc(v.n)}</h1><p class="mu"><span class="st">★</span> ${v.r.toFixed(1)} (${v.rv} ulasan) · ${esc(v.c)} · ${esc(v.ct)}, ${esc(v.pv)}</p>
+<div class="card" style="margin-top:20px"><h2>Tentang</h2><p>${esc(DS[v.c] || 'Vendor pernikahan profesional.')}</p></div>
+<div class="card"><h2>Paket dan harga</h2><div class="ov"><table><thead><tr><th>Paket</th><th>Harga</th></tr></thead><tbody>${v.p.map(p => `<tr><td>${esc(p[0])}</td><td class="pr">${rf(p[1])}</td></tr>`).join('')}</tbody></table></div><p class="mu sm" style="margin-top:8px">Harga bersifat informatif dan dapat berubah sesuai kesepakatan dengan vendor.</p></div>
 
 <div class="card">
 <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
 <div><h2 style="margin:0">Jadwal & Ketersediaan Tanggal</h2><div class="mu sm">Bulan Desember 2026 · Ketuk tanggal tersedia untuk mengisi formulir booking</div></div>
-<button class="btn s" style="font-size:12px;padding:3px 10px" onclick="openChat('${v.n}','c')">Tanya Ketersediaan Lain</button>
+<button class="btn s" style="font-size:12px;padding:3px 10px" onclick="openChat('${jsEsc(v.n)}','c')">Tanya Ketersediaan Lain</button>
 </div>
 <div class="cal" style="max-width:440px">${calH}</div>
 <div class="row sm mu" style="gap:12px;margin-top:12px;font-size:12px">
@@ -2465,21 +2474,21 @@ ${S.role == 'c' ? `
 <h2 style="margin:0">Ulasan Pengantin (${v.rv})</h2>
 <button class="btn p s" onclick="openReviewModal(${v.id})">+ Tulis Ulasan</button>
 </div>
-${RV.map(r => `<div class="rv"><div class="row"><b>${r[0]}</b><span class="st">${'★'.repeat(r[2])}</span><span class="mu sm sp">${r[3]}</span></div><p>${r[1]}</p></div>`).join('')}
+${(v.reviews || []).map(r => `<div class="rv"><div class="row"><b>${esc(r[0])}</b><span class="st">${'★'.repeat(r[2])}</span><span class="mu sm sp">${esc(r[3])}</span></div><p>${esc(r[1])}</p></div>`).join('')}
 </div>
 </div>
 
 <aside class="pn"><div class="mu sm">Harga mulai dari</div><div style="font-size:22px;font-weight:600;margin-bottom:14px">${rf(mn(v))}</div>
-<label>Paket<select id="bp">${v.p.map((p, i) => `<option value="${i}">${p[0]} · ${rp(p[1])}</option>`).join('')}</select></label>
+<label>Paket<select id="bp">${v.p.map((p, i) => `<option value="${i}">${esc(p[0])} · ${rp(p[1])}</option>`).join('')}</select></label>
 <button class="btn p w100" onclick="openBookingModal(${v.id})">Ajukan booking</button>
 <p class="mu sm" style="margin:8px 0 0">Nama mempelai, tanggal, kota, dan tema acara diisi di formulir booking.</p>
-<button class="btn w100" style="margin-top:8px" onclick="openChat('${v.n}','c')">Kirim Pesan & Konsultasi</button>
+<button class="btn w100" style="margin-top:8px" onclick="openChat('${jsEsc(v.n)}','c')">Kirim Pesan & Konsultasi</button>
 <div class="row" style="margin-top:8px"><button class="btn s sp" onclick="act(${v.id},'a')">Tambah ke anggaran</button><button class="btn s" onclick="sv(${v.id})">${S.saved.has(v.id) ? 'Tersimpan' : 'Simpan'}</button></div>
 <p class="mu sm" style="margin-top:12px">Konsultasi pesan gratis. Booking terkonfirmasi setelah vendor menyetujui ketersediaan tanggal.</p></aside></div>`},
             'c-bandingkan': () => {
                 const L = V.filter(v => S.cmp.has(v.id)); if (!L.length) return `<h1>Bandingkan vendor</h1><div class="card" style="margin-top:16px;text-align:center;padding:40px"><p class="mu" style="margin-bottom:12px">Belum ada vendor yang dipilih. Centang “Bandingkan” pada kartu vendor, maksimal tiga.</p><a class="btn p" href="#c-jelajahi">Jelajahi vendor</a></div>`;
-                const R = [['Kategori', v => v.c], ['Lokasi', v => `${v.ct}, ${v.pv}`], ['Harga mulai', v => rf(mn(v))], ['Rating', v => '★ ' + v.r.toFixed(1)], ['Jumlah ulasan', v => v.rv], ['Jumlah paket', v => v.p.length], ['Verifikasi', v => 'Terverifikasi']];
-                return `<h1 style="margin-bottom:16px">Bandingkan vendor</h1><div class="card ov"><table><thead><tr><th></th>${L.map(v => `<th><a href="#c-vendor-${v.id}" class="lk">${v.n}</a></th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr><th>${r[0]}</th>${L.map(v => `<td>${r[1](v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mu sm">Bandingkan vendor pada kategori yang sama agar atribut lebih relevan.</p>`
+                const R = [['Kategori', v => esc(v.c)], ['Lokasi', v => `${esc(v.ct)}, ${esc(v.pv)}`], ['Harga mulai', v => rf(mn(v))], ['Rating', v => '★ ' + v.r.toFixed(1)], ['Jumlah ulasan', v => v.rv], ['Jumlah paket', v => v.p.length], ['Verifikasi', v => 'Terverifikasi']];
+                return `<h1 style="margin-bottom:16px">Bandingkan vendor</h1><div class="card ov"><table><thead><tr><th></th>${L.map(v => `<th><a href="#c-vendor-${v.id}" class="lk">${esc(v.n)}</a></th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr><th>${r[0]}</th>${L.map(v => `<td>${r[1](v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mu sm">Bandingkan vendor pada kategori yang sama agar atribut lebih relevan.</p>`
             },
             'c-pernikahanku': () => {
                 if (!USER_COUPLE.complete) return `<h1>Pernikahanku</h1><p class="mu">Rencanakan hari istimewa Anda langkah demi langkah.</p>
@@ -2493,7 +2502,7 @@ ${RV.map(r => `<div class="rv"><div class="row"><b>${r[0]}</b><span class="st">$
 </div>`;
                 const days = Math.max(0, Math.ceil((new Date(USER_COUPLE.date) - new Date()) / 864e5)), te = sum(D.B, 'e'), ta = sum(D.B, 'a'), dn = D.T.filter(t => t.d).length, pg = D.T.length ? Math.round(dn / D.T.length * 100) : 0, cs = {}; D.B.forEach(b => cs[b.c] = (cs[b.c] || 0) + b.e);
                 const tabs = [['ringkasan', 'Ringkasan'], ['checklist', 'Checklist'], ['anggaran', 'Anggaran'], ['pesanan', 'Inquiry & booking'], ['pengaturan', 'Pengaturan Acara']]; let b = '';
-                if (S.tab == 'ringkasan') b = `<div class="k">${kp('Hitung Mundur', days + ' hari', 'Target: ' + USER_COUPLE.dateLabel + ' (' + USER_COUPLE.city + ')')}${kp('Progres Checklist', pg + '%', dn + ' dari ' + D.T.length + ' tugas selesai')}${kp('Sisa Anggaran', rp(TB - ta), 'Total ' + rp(TB) + ' − Keluar ' + rp(ta))}${kp('Vendor Terkonfirmasi', D.O.filter(o => o.s == 'Confirmed').length + ' Vendor', D.O.filter(o => o.s == 'Pending').length + ' menunggu konfirmasi')}</div><div class="two"><div class="card"><h2>Anggaran per kategori</h2>${Object.entries(cs).map(c => hb(c[0], c[1], te, rp(c[1]))).join('')}</div><div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">Tugas berikutnya</h2><button class="btn s" style="font-size:12px;padding:3px 10px" onclick="S.tab='checklist';render()">Buka Checklist Lengkap (${D.T.length}) →</button></div><form onsubmit="event.preventDefault();addT('#nt-r','#ndl-r')" style="display:flex;gap:6px;margin-bottom:12px"><input type="text" id="nt-r" placeholder="Tambah checklist cepat..." style="flex:1;background:#fff;border:1px solid #CBD5E1;padding:7px 10px;border-radius:6px;font-size:13px"><input type="text" id="ndl-r" placeholder="Tenggat" style="width:100px;background:#fff;border:1px solid #CBD5E1;padding:7px 10px;border-radius:6px;font-size:13px"><button type="submit" class="btn p s">+ Tambah</button></form>${D.T.filter(t => !t.d).slice(0, 4).map(t => `<div class="ck"><span>${t.t}</span><small class="mu">${t.dl}</small></div>`).join('')}</div></div>`;
+                if (S.tab == 'ringkasan') b = `<div class="k">${kp('Hitung Mundur', days + ' hari', 'Target: ' + USER_COUPLE.dateLabel + ' (' + USER_COUPLE.city + ')')}${kp('Progres Checklist', pg + '%', dn + ' dari ' + D.T.length + ' tugas selesai')}${kp('Sisa Anggaran', rp(TB - ta), 'Total ' + rp(TB) + ' − Keluar ' + rp(ta))}${kp('Vendor Terkonfirmasi', D.O.filter(o => o.s == 'Confirmed').length + ' Vendor', D.O.filter(o => o.s == 'Pending').length + ' menunggu konfirmasi')}</div><div class="two"><div class="card"><h2>Anggaran per kategori</h2>${Object.entries(cs).map(c => hb(c[0], c[1], te, rp(c[1]))).join('')}</div><div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">Tugas berikutnya</h2><button class="btn s" style="font-size:12px;padding:3px 10px" onclick="S.tab='checklist';render()">Buka Checklist Lengkap (${D.T.length}) →</button></div><form onsubmit="event.preventDefault();addT('#nt-r','#ndl-r')" style="display:flex;gap:6px;margin-bottom:12px"><input type="text" id="nt-r" placeholder="Tambah checklist cepat..." style="flex:1;background:#fff;border:1px solid #CBD5E1;padding:7px 10px;border-radius:6px;font-size:13px"><input type="text" id="ndl-r" placeholder="Tenggat" style="width:100px;background:#fff;border:1px solid #CBD5E1;padding:7px 10px;border-radius:6px;font-size:13px"><button type="submit" class="btn p s">+ Tambah</button></form>${D.T.filter(t => !t.d).slice(0, 4).map(t => `<div class="ck"><span>${esc(t.t)}</span><small class="mu">${esc(t.dl)}</small></div>`).join('')}</div></div>`;
                 if (S.tab == 'checklist') b = `<div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,#FFF9F6,#FFFFFF);border:1px solid rgba(136,19,55,0.12)">
 <div class="row" style="justify-content:space-between;margin-bottom:8px"><div><b>Progres Checklist Pernikahan</b><div class="mu sm">${dn} dari ${D.T.length} tugas selesai (${pg}%)</div></div><span class="pl ${pg >= 80 ? 'ok' : 'wa'}">${pg}% Siap</span></div>
 <div class="tr" style="height:8px"><i style="width:${pg}%"></i></div></div>
@@ -2512,57 +2521,62 @@ ${RV.map(r => `<div class="rv"><div class="row"><b>${r[0]}</b><span class="st">$
 <button type="button" class="btn s" style="padding:4px 10px;font-size:12px;border-radius:6px" onclick="simType('Pesan cincin kawin custom','28 Feb 2027')">+ Cincin Kawin</button>
 </div></div>
 <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px;border-bottom:1px solid var(--bd);padding-bottom:8px"><b>Daftar Tugas Persiapan</b><span class="mu sm">${D.T.filter(t => !t.d).length} tugas tersisa</span></div>
-${D.T.map((t, i) => `<div class="ck ${t.d ? 'd' : ''}"><input type="checkbox" ${t.d ? 'checked' : ''} onchange="tg(${i})" aria-label="Selesai"><span style="font-weight:${t.d ? '400' : '500'}">${t.t}</span><small class="mu" style="background:var(--soft);padding:3px 8px;border-radius:6px">${t.dl}</small><button onclick="dt(${i})" title="Hapus tugas" aria-label="Hapus">×</button></div>`).join('')}</div>`;
+${D.T.map((t, i) => `<div class="ck ${t.d ? 'd' : ''}"><input type="checkbox" ${t.d ? 'checked' : ''} onchange="tg(${i})" aria-label="Selesai"><span style="font-weight:${t.d ? '400' : '500'}">${esc(t.t)}</span><small class="mu" style="background:var(--soft);padding:3px 8px;border-radius:6px">${esc(t.dl)}</small><button onclick="dt(${i})" title="Hapus tugas" aria-label="Hapus">×</button></div>`).join('')}</div>`;
                 if (S.tab == 'anggaran') b = `<div class="k">${kp('Total Anggaran', rp(TB), '<button class="lk sm" onclick="editTotalBudget()" style="border:0;background:none;padding:0;cursor:pointer;font-weight:600">Ubah Plafon Anggaran</button>')}${kp('Estimasi Rencana', rp(te), Math.round(te / TB * 100) + '% dari total pagu')}${kp('Aktual Terbayar', rp(ta), 'Riil uang yang sudah keluar')}${kp('Sisa Dana Tersedia', rp(TB - ta), 'Saldo anggaran belum terpakai')}</div>${te > TB ? `<div class="al">Estimasi melebihi total anggaran sebesar ${rf(te - TB)}.</div>` : ''}
 <div class="card" style="margin-bottom:14px;background:#F8FAFC;border-left:4px solid var(--sr)"><b style="color:var(--sr)">Panduan Kolom Anggaran & Pembayaran:</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px;font-size:13px"><div><b>Estimasi (Rencana):</b> Anggaran yang dialokasikan sebelum membayar vendor.</div><div><b>Aktual (Uang Nyata):</b> Biaya yang <u>sudah ditransfer</u> (DP atau pelunasan). Anda bisa mengedit kotak angka ini langsung untuk simulasi pengeluaran!</div><div><b>Status Pembayaran:</b> <i>Unpaid</i> (belum bayar), <i>Partial</i> (baru bayar DP), <i>Paid</i> (lunas 100%).</div></div></div>
 <div class="card"><div class="fr"><label>Kebutuhan<input id="bn1" placeholder="Contoh: Souvenir tamu" onkeydown="if(event.key==='Enter')addB()"></label><label>Kategori<select id="bc1">${[...CATS, 'Undangan', 'Entertainment', 'Lainnya'].map(c => `<option>${c}</option>`).join('')}</select></label><label>Estimasi (Rp)<input id="be" type="number" min="0" placeholder="5000000" onkeydown="if(event.key==='Enter')addB()"></label><button class="btn p" style="margin-bottom:12px" onclick="addB()">+ Tambah Item</button></div>
-<div class="ov"><table><thead><tr><th>Kebutuhan & Kategori</th><th>Estimasi (Pagu)</th><th>Aktual Terbayar (Edit di sini)</th><th>Status Pembayaran</th></tr></thead><tbody>${D.B.map((x, i) => `<tr><td><b>${x.n}</b><div class="mu sm">${x.c}</div></td><td>${rf(x.e)}</td><td><div class="row" style="align-items:center;gap:4px"><span class="mu sm">Rp</span><input type="number" min="0" step="500000" value="${x.a}" onchange="D.B[${i}].a=+this.value;render();toast('Biaya aktual ' + '${x.n}' + ' diperbarui: ' + rf(+this.value))" aria-label="Biaya aktual" style="width:115px;font-weight:600;padding:4px 6px"></div><div class="mu sm" style="font-size:11px;margin-top:2px">${x.a >= x.e && x.e > 0 ? '<span style="color:#047857">✓ Lunas / Sesuai</span>' : x.a > 0 ? '<span style="color:#B45309">Sisa tagihan: ' + rf(x.e - x.a) + '</span>' : '<span style="color:#94A3B8">Belum ada pembayaran</span>'}</div></td><td><select onchange="D.B[${i}].s=this.value;render();toast('Status ' + '${x.n}' + ' diubah jadi ' + this.value)" aria-label="Status pembayaran">${['Unpaid', 'Partial', 'Paid'].map(s => `<option ${s == x.s ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`;
-                if (S.tab == 'pesanan') b = `<div class="card ov"><table><thead><tr><th>Vendor</th><th>Paket</th><th>Tanggal acara</th><th>Status</th><th>Aksi & Interaksi</th></tr></thead><tbody>${D.O.map((o, i) => `<tr><td><b>${o.v}</b>${o.n ? `<div class="mu sm">${o.n}</div>` : ''}</td><td>${o.p}</td><td>${o.d}</td><td>${pl(o.s)}${o.w ? `<div class="mu sm" style="font-size:11px;color:var(--er)">Alasan batal: ${o.w}</div>` : ''}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="openChat('${o.v}','c')">Kirim Pesan</button>${o.s == 'Pending' ? `<button class="btn s d" onclick="openCancelBookingModal(${i})">Batalkan</button>` : o.s == 'Confirmed' ? `<button class="btn p s" onclick="openReviewModalByVendorName('${o.v}')">Beri Ulasan</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div>`;
+<div class="ov"><table><thead><tr><th>Kebutuhan & Kategori</th><th>Estimasi (Pagu)</th><th>Aktual Terbayar (Edit di sini)</th><th>Status Pembayaran</th></tr></thead><tbody>${D.B.map((x, i) => `<tr><td><b>${esc(x.n)}</b><div class="mu sm">${esc(x.c)}</div></td><td>${rf(x.e)}</td><td><div class="row" style="align-items:center;gap:4px"><span class="mu sm">Rp</span><input type="number" min="0" step="500000" value="${x.a}" onchange="D.B[${i}].a=+this.value;render();toast('Biaya aktual ' + '${jsEsc(x.n)}' + ' diperbarui: ' + rf(+this.value))" aria-label="Biaya aktual" style="width:115px;font-weight:600;padding:4px 6px"></div><div class="mu sm" style="font-size:11px;margin-top:2px">${x.a >= x.e && x.e > 0 ? '<span style="color:#047857">✓ Lunas / Sesuai</span>' : x.a > 0 ? '<span style="color:#B45309">Sisa tagihan: ' + rf(x.e - x.a) + '</span>' : '<span style="color:#94A3B8">Belum ada pembayaran</span>'}</div></td><td><select onchange="D.B[${i}].s=this.value;render();toast('Status ' + '${jsEsc(x.n)}' + ' diubah jadi ' + this.value)" aria-label="Status pembayaran">${['Unpaid', 'Partial', 'Paid'].map(s => `<option ${s == x.s ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`;
+                if (S.tab == 'pesanan') b = `<div class="card ov"><table><thead><tr><th>Vendor</th><th>Paket</th><th>Tanggal acara</th><th>Status</th><th>Aksi & Interaksi</th></tr></thead><tbody>${D.O.map((o, i) => `<tr><td><b>${esc(o.v)}</b>${o.n ? `<div class="mu sm">${esc(o.n)}</div>` : ''}</td><td>${esc(o.p)}</td><td>${esc(o.d)}</td><td>${pl(o.s)}${o.w ? `<div class="mu sm" style="font-size:11px;color:var(--er)">Alasan batal: ${esc(o.w)}</div>` : ''}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="openChat('${jsEsc(o.v)}','c')">Kirim Pesan</button>${o.s == 'Pending' ? `<button class="btn s d" onclick="openCancelBookingModal(${i})">Batalkan</button>` : o.s == 'Confirmed' ? `<button class="btn p s" onclick="openReviewModalByVendorName('${jsEsc(o.v)}')">Beri Ulasan</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div>`;
                 if (S.tab == 'pengaturan') b = `<div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,#FFF9F6,#FFFFFF);border:1px solid rgba(136,19,55,0.12)">
 <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
 <div><span class="pl ok" style="margin-bottom:6px;display:inline-block">Status: Proyek Pernikahan Aktif</span>
-<h2 style="margin:4px 0 2px;font-size:22px;color:var(--tx)">Pernikahan ${USER_COUPLE.title}</h2>
-<p class="mu sm" style="margin:0">${USER_COUPLE.dateLabel} (${days} hari lagi) · ${USER_COUPLE.city} · ${USER_COUPLE.theme}</p></div>
+<h2 style="margin:4px 0 2px;font-size:22px;color:var(--tx)">Pernikahan ${esc(USER_COUPLE.title)}</h2>
+<p class="mu sm" style="margin:0">${esc(USER_COUPLE.dateLabel)} (${days} hari lagi) · ${esc(USER_COUPLE.city)} · ${esc(USER_COUPLE.theme)}</p></div>
 <div class="row" style="gap:8px"><button class="btn s" onclick="editTotalBudget()">Ubah Plafon Anggaran</button></div></div></div>
 <div class="two"><div class="card"><h2 style="font-size:18px;margin-bottom:6px">Konfigurasi Data Pernikahan Saat Ini</h2><p class="mu sm" style="margin-bottom:14px">Perbarui nama pasangan, tanggal resepsi, atau kota apabila terjadi pergeseran jadwal.</p>
 <form onsubmit="event.preventDefault();saveWeddingConfig()">
-<div class="two" style="gap:10px"><label>Nama Mempelai 1 (Wanita)<input id="cfg-b" value="${USER_COUPLE.bride}" required></label><label>Nama Mempelai 2 (Pria)<input id="cfg-g" value="${USER_COUPLE.groom}" required></label></div>
+<div class="two" style="gap:10px"><label>Nama Mempelai 1 (Wanita)<input id="cfg-b" value="${esc(USER_COUPLE.bride)}" required></label><label>Nama Mempelai 2 (Pria)<input id="cfg-g" value="${esc(USER_COUPLE.groom)}" required></label></div>
 <div class="two" style="gap:10px"><label>Tanggal Resepsi<input type="date" id="cfg-dt" value="${USER_COUPLE.date}" required></label><label>Kota Lokasi<select id="cfg-ct">${cityOptions(USER_COUPLE.city || 'Malang')}</select></label></div>
-<label>Tema / Konsep Adat<input id="cfg-th" value="${USER_COUPLE.theme}" placeholder="Contoh: Tradisional Jawa Solo Modern"></label>
+<label>Tema / Konsep Adat<input id="cfg-th" value="${esc(USER_COUPLE.theme)}" placeholder="Contoh: Tradisional Jawa Solo Modern"></label>
 <button type="submit" class="btn p" style="margin-top:8px">Simpan Perubahan Informasi</button></form></div>
 <div class="card" style="border-left:4px solid var(--sr);background:#FDFBFB"><h2 style="font-size:18px;color:var(--sr);margin-bottom:6px">Siklus Hidup & Perencanaan Ulang</h2>
 <p style="font-size:13px;line-height:1.6;color:#475569;margin-bottom:10px">Setiap babak kehidupan memiliki kisahnya sendiri. Apabila Anda pernah merencanakan pernikahan sebelumnya lalu mengalami <b>pembatalan, perpisahan/perceraian</b>, dan kini bersiap melangkah ke <b>pernikahan yang baru</b> bersama pasangan baru, Anda <b>tidak perlu menghapus akun atau membuat email baru</b>.</p>
 <p style="font-size:12.5px;color:#64748B;margin-bottom:14px">Anda dapat memilih untuk <b>mengarsipkan</b> rencana masa lalu agar tersimpan privat, atau melakukan <b>reset bersih</b> agar seluruh nama mantan pasangan dan catatan lama terhapus total tanpa jejak.</p>
 <div style="display:flex;flex-direction:column;gap:8px"><button class="btn p" onclick="openNewWeddingModal(true)">Arsipkan & Mulai Pernikahan Baru</button><button class="btn" style="border-color:#DC2626;color:#DC2626" onclick="openNewWeddingModal(false)">Reset Bersih (Hapus Data Acara Lalu)</button></div></div></div>
-${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><h2 style="font-size:18px;margin-bottom:6px">Riwayat / Arsip Pernikahan Terdahulu</h2><p class="mu sm" style="margin-bottom:12px">Dokumentasi arsip privat dari rencana pernikahan Anda sebelumnya. Hanya Anda yang dapat melihat bagian ini.</p><div class="ov"><table><thead><tr><th>Nama Acara Lalu</th><th>Tanggal Acara</th><th>Kota</th><th>Pagu Anggaran</th><th>Tanggal Diarsipkan</th><th>Aksi</th></tr></thead><tbody>${USER_COUPLE.archives.map((ar, i) => `<tr><td><b>${ar.title}</b></td><td>${ar.date}</td><td>${ar.city}</td><td>${rp(ar.budget)}</td><td>${ar.archivedAt}</td><td><button class="btn s d" onclick="deleteWeddingArchive(${i})">Hapus Permanen</button></td></tr>`).join('')}</tbody></table></div></div>` : ''}`;
-                return `<h1>Pernikahan ${USER_COUPLE.title}</h1><p class="mu">${USER_COUPLE.dateLabel} · ${USER_COUPLE.city}${USER_COUPLE.theme ? ' · ' + USER_COUPLE.theme : ''}</p><div class="tabs">${tabs.map(t => `<button class="${S.tab == t[0] ? 'on' : ''}" onclick="S.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>${b}`
+${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><h2 style="font-size:18px;margin-bottom:6px">Riwayat / Arsip Pernikahan Terdahulu</h2><p class="mu sm" style="margin-bottom:12px">Dokumentasi arsip privat dari rencana pernikahan Anda sebelumnya. Hanya Anda yang dapat melihat bagian ini.</p><div class="ov"><table><thead><tr><th>Nama Acara Lalu</th><th>Tanggal Acara</th><th>Kota</th><th>Pagu Anggaran</th><th>Tanggal Diarsipkan</th><th>Aksi</th></tr></thead><tbody>${USER_COUPLE.archives.map((ar, i) => `<tr><td><b>${esc(ar.title)}</b></td><td>${esc(ar.date)}</td><td>${esc(ar.city)}</td><td>${rp(ar.budget)}</td><td>${esc(ar.archivedAt)}</td><td><button class="btn s d" onclick="deleteWeddingArchive(${i})">Hapus Permanen</button></td></tr>`).join('')}</tbody></table></div></div>` : ''}`;
+                return `<h1>Pernikahan ${esc(USER_COUPLE.title)}</h1><p class="mu">${esc(USER_COUPLE.dateLabel)} · ${esc(USER_COUPLE.city)}${USER_COUPLE.theme ? ' · ' + esc(USER_COUPLE.theme) : ''}</p><div class="tabs">${tabs.map(t => `<button class="${S.tab == t[0] ? 'on' : ''}" onclick="S.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>${b}`
             },
             'v-dashboard': () => `<div class="k">${kp('Profil dilihat', '4.820', '+12% dari bulan lalu')}${kp('Total inquiry', 312, '+9%')}${kp('Booking confirmed', 96, '71 selesai')}${kp('Rating rata-rata', '4,9', '128 ulasan')}${kp('Konversi inquiry', '30,8%', 'confirmed ÷ inquiry')}</div>
 <div class="two"><div class="card"><h2>Inquiry dan booking per bulan</h2>${cc([['Jun', 38, 12], ['Jul', 45, 14], ['Agu', 52, 16], ['Sep', 49, 15], ['Okt', 61, 19], ['Nov', 67, 20]], ['Inquiry', 'Booking confirmed'])}</div><div class="card"><h2>Asal calon pelanggan</h2><p class="mu sm">Tingkat wilayah, tanpa data pribadi.</p>${[['Malang (Jatim)', 52], ['Surabaya (Jatim)', 22], ['Batu (Jatim)', 11], ['Luar Jatim', 15]].map(l => hb(l[0], l[1], 100, l[1] + '%')).join('')}</div></div>
 <div class="two"><div class="card ov"><h2>Performa paket</h2><table><thead><tr><th>Paket</th><th>Dilihat</th><th>Inquiry</th><th>Booking</th></tr></thead><tbody>${D.PK.filter(p => p.a).map(p => `<tr><td>${p.n}</td><td>${p.v.toLocaleString('id-ID')}</td><td>${p.i}</td><td>${p.b}</td></tr>`).join('')}</tbody></table></div>
-<div class="card"><h2>Perlu direspons</h2>${D.R.filter(r => r.s == 'Pending').slice(0, 3).map(r => `<div class="ck"><span><b>${r.c}</b><br><span class="mu sm">${r.k} · ${r.p} · ${r.d}</span></span><div class="row" style="gap:4px"><button class="btn s" style="font-size:11px;padding:3px 8px" onclick="openChat('${r.c}','v')">Kirim Pesan</button><small><a class="lk" href="#v-permintaan">Tinjau</a></small></div></div>`).join('')}</div></div>`,
-            'v-permintaan': () => { const L = D.R.map((r, i) => [r, i]).filter(x => S.rq == 'Semua' || x[0].s == S.rq); return `<div class="tabs">${['Semua', 'Pending', 'Confirmed', 'Rejected'].map(t => `<button class="${S.rq == t ? 'on' : ''}" onclick="S.rq='${t}';render()">${t}</button>`).join('')}</div><div class="card ov"><table><thead><tr><th>Pelanggan</th><th>Jenis</th><th>Paket</th><th>Tanggal acara</th><th>Diajukan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${L.map(([r, i]) => `<tr><td><b>${r.c}</b></td><td>${r.k}</td><td>${r.p}</td><td>${r.d}</td><td>${r.at}</td><td>${pl(r.s)}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="openChat('${r.c}','v')">Kirim Pesan</button>${r.s == 'Pending' ? `<button class="btn p s" onclick="st('R',${i},'Confirmed')">Terima</button><button class="btn s d" onclick="st('R',${i},'Rejected')">Tolak</button>` : ''}</div></td></tr>`).join('') || '<tr><td colspan="7" class="mu">Tidak ada data.</td></tr>'}</tbody></table></div><p class="mu sm">Periksa kembali ketersediaan tanggal sebelum menerima booking. Jika tidak tersedia, tolak atau usulkan tanggal alternatif.</p>` },
+<div class="card"><h2>Perlu direspons</h2>${D.R.filter(r => r.s == 'Pending').slice(0, 3).map(r => `<div class="ck"><span><b>${esc(r.c)}</b><br><span class="mu sm">${esc(r.k)} · ${esc(r.p)} · ${esc(r.d)}</span></span><div class="row" style="gap:4px"><button class="btn s" style="font-size:11px;padding:3px 8px" onclick="openChat('${jsEsc(r.c)}','v')">Kirim Pesan</button><small><a class="lk" href="#v-permintaan">Tinjau</a></small></div></div>`).join('') || '<p class="mu sm">Tidak ada inquiry yang menunggu respons.</p>'}</div></div>`,
+            'v-permintaan': () => { const L = D.R.map((r, i) => [r, i]).filter(x => S.rq == 'Semua' || x[0].s == S.rq); return `<div class="tabs">${['Semua', 'Pending', 'Confirmed', 'Rejected', 'Cancelled'].map(t => `<button class="${S.rq == t ? 'on' : ''}" onclick="S.rq='${t}';render()">${t}</button>`).join('')}</div><div class="card ov"><table><thead><tr><th>Pelanggan</th><th>Jenis</th><th>Paket</th><th>Tanggal acara</th><th>Diajukan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${L.map(([r, i]) => `<tr><td><b>${esc(r.c)}</b></td><td>${esc(r.k)}</td><td>${esc(r.p)}</td><td>${esc(r.d)}</td><td>${esc(r.at)}</td><td>${pl(r.s)}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="openChat('${jsEsc(r.c)}','v')">Kirim Pesan</button>${r.s == 'Pending' ? `<button class="btn p s" onclick="st('R',${i},'Confirmed')">Terima</button><button class="btn s d" onclick="st('R',${i},'Rejected')">Tolak</button>` : ''}</div></td></tr>`).join('') || '<tr><td colspan="7" class="mu">Tidak ada data.</td></tr>'}</tbody></table></div><p class="mu sm">Periksa kembali ketersediaan tanggal sebelum menerima booking. Jika tidak tersedia, tolak atau usulkan tanggal alternatif.</p>` },
             'v-paket': () => `<div class="card ov"><div class="row" style="margin-bottom:8px"><h2 style="margin:0">Paket layanan</h2><button class="btn p s sp" onclick="toast('Form paket baru tersedia pada versi produksi')">Tambah paket</button></div><table><thead><tr><th>Paket</th><th>Harga</th><th>Status</th><th>Aktif</th></tr></thead><tbody>${D.PK.map((p, i) => `<tr><td>${p.n}</td><td>${rf(p.p)}</td><td>${p.a ? '<span class="pl ok">Ditampilkan</span>' : '<span class="pl">Nonaktif</span>'}</td><td><input type="checkbox" class="swt" ${p.a ? 'checked' : ''} onchange="D.PK[${i}].a^=1;render()" aria-label="Aktifkan paket"></td></tr>`).join('')}</tbody></table></div>
 <div class="card"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Portofolio</h2><button class="btn s sp" onclick="toast('Unggah foto (JPG/PNG, maks. 5 MB) tersedia pada versi produksi')">Unggah foto</button></div><div class="gal" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<div>${art(1 + i, 'MUA' + i, 300, 300)}</div>`).join('')}</div></div>`,
             'v-jadwal': () => {
-                let c = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map(d => `<em>${d}</em>`).join('') + '<span></span>'; for (let d = 1; d <= 31; d++) { const s = cal[d] || 'a'; c += `<button class="${s}" onclick="cy(${d})" aria-label="Tanggal ${d}, ${{ a: 'tersedia', u: 'tidak tersedia', t: 'tentative', b: 'booked' }[s]}">${d}<small>${{ a: '', u: '✕', t: '?', b: 'Booked' }[s]}</small></button>` }
-                return `<div class="card"><h2>Desember 2026</h2><div class="cal">${c}</div><p class="mu sm" style="margin-top:12px">Ketuk tanggal untuk mengubah: tersedia, tidak tersedia, tentative. Tanggal Booked terisi otomatis dari booking confirmed.</p></div>`
+                const vObj = currentVendorObj(), vcal = getCal(vObj ? vObj.id : 0);
+                let c = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map(d => `<em>${d}</em>`).join('') + '<span></span>'; for (let d = 1; d <= 31; d++) { const s = vcal[d] || 'a'; c += `<button class="${s}" onclick="cy(${d})" aria-label="Tanggal ${d}, ${{ a: 'tersedia', u: 'tidak tersedia', t: 'tentative', b: 'booked' }[s]}">${d}<small>${{ a: '', u: '✕', t: '?', b: 'Booked' }[s]}</small></button>` }
+                return `<div class="card"><h2>Desember 2026${vObj ? ' · ' + esc(vObj.n) : ''}</h2><div class="cal">${c}</div><p class="mu sm" style="margin-top:12px">Ketuk tanggal untuk mengubah: tersedia, tidak tersedia, tentative. Tanggal Booked terisi otomatis dari booking confirmed untuk vendor ini.</p></div>`
             },
-            'a-ringkasan': () => `<div class="k">${kp('Pengguna', '2.480', '+8% bulan ini')}${kp('Vendor aktif', 312, '3 menunggu verifikasi')}${kp('Total booking', '1.206', '61% confirmed')}${kp('Laporan terbuka', D.RP.filter(r => r.s == 'Pending').length, 'perlu moderasi')}</div>
+            'a-ringkasan': () => `<div class="k">${kp('Pengguna', '2.480', '+8% bulan ini')}${kp('Vendor aktif', V.length, D.AV.filter(v => v.s == 'Pending').length + ' menunggu verifikasi')}${kp('Total booking', '1.206', '61% confirmed')}${kp('Laporan terbuka', D.RP.filter(r => r.s == 'Pending').length, 'perlu moderasi')}</div>
 <div class="two"><div class="card"><h2>Booking per kategori</h2>${[['Fotografi', 286], ['MUA', 241], ['Catering', 198], ['Venue', 164], ['Dekorasi', 152], ['Lainnya', 165]].map(c => hb(c[0], c[1], 286, c[1])).join('')}</div><div class="card"><h2>Booking per bulan</h2>${cc([['Jun', 120], ['Jul', 148], ['Agu', 171], ['Sep', 163], ['Okt', 204], ['Nov', 231]])}</div></div>
 <div class="card"><h2>Perlu tindakan</h2><div class="ck"><span>${D.AV.filter(v => v.s == 'Pending').length} pengajuan vendor menunggu verifikasi</span><small><a class="lk" href="#a-verifikasi">Tinjau</a></small></div><div class="ck"><span>${D.RP.filter(r => r.s == 'Pending').length} laporan menunggu moderasi</span><small><a class="lk" href="#a-moderasi">Tinjau</a></small></div></div>`,
-            'a-verifikasi': () => `<div class="card ov"><table><thead><tr><th>Nama bisnis</th><th>Kategori</th><th>Lokasi</th><th>Dokumen</th><th>Diajukan</th><th>Status</th><th>Aksi Verifikasi</th></tr></thead><tbody>${D.AV.map((v, i) => `<tr><td><b>${v.n}</b>${v.w ? `<div class="er sm">Alasan: ${v.w}</div>` : ''}</td><td>${v.c}</td><td>${v.ct}, ${v.pv}</td><td>${v.dc}</td><td>${v.at}</td><td>${pl(v.s)}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="inspectVendorModal(${i})">Tinjau Dokumen</button>${v.s == 'Pending' ? `<button class="btn p s" onclick="st('AV',${i},'Approved')">Setujui</button><button class="btn s d" onclick="rej(${i})">Tolak</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div><p class="mu sm">Gunakan tombol "Tinjau Dokumen" untuk memeriksa kelengkapan KTP, NIB, dan sampel portofolio sebelum menyetujui vendor.</p>`,
-            'a-moderasi': () => `<div class="card ov"><table><thead><tr><th>Konten</th><th>Alasan laporan</th><th>Pelapor</th><th>Status</th><th></th></tr></thead><tbody>${D.RP.map((r, i) => `<tr><td><b>${r.t}</b></td><td>${r.w}</td><td>${r.by}</td><td>${pl(r.s)}</td><td>${r.s == 'Pending' ? `<div class="row"><button class="btn s" onclick="st('RP',${i},'Kept')">Pertahankan</button><button class="btn s d" onclick="st('RP',${i},'Removed')">Hapus</button></div>` : ''}</td></tr>`).join('')}</tbody></table></div>`,
-            'a-kategori': () => `<div class="card ov"><table><thead><tr><th>Kategori</th><th>Jumlah vendor</th><th>Aktif</th></tr></thead><tbody>${D.KT.map((k, i) => `<tr><td>${k.n}</td><td>${k.c}</td><td><input type="checkbox" class="swt" ${k.a ? 'checked' : ''} onchange="D.KT[${i}].a^=1;toast('Kategori '+(D.KT[${i}].a?'diaktifkan':'dinonaktifkan'))" aria-label="Aktifkan kategori"></td></tr>`).join('')}</tbody></table></div><p class="mu sm">Kategori nonaktif tidak dapat dipakai vendor baru. Data historis tetap dipertahankan.</p>`
+            'a-verifikasi': () => `<div class="card ov"><table><thead><tr><th>Nama bisnis</th><th>Kategori</th><th>Lokasi</th><th>Dokumen</th><th>Diajukan</th><th>Status</th><th>Aksi Verifikasi</th></tr></thead><tbody>${D.AV.map((v, i) => `<tr><td><b>${esc(v.n)}</b>${v.w ? `<div class="er sm">Alasan: ${esc(v.w)}</div>` : ''}</td><td>${esc(v.c)}</td><td>${esc(v.ct)}, ${esc(v.pv)}</td><td>${esc(v.dc)}</td><td>${esc(v.at)}</td><td>${pl(v.s)}</td><td><div class="row" style="gap:6px"><button class="btn s" onclick="inspectVendorModal(${i})">Tinjau Dokumen</button>${v.s == 'Pending' ? `<button class="btn p s" onclick="st('AV',${i},'Approved')">Setujui</button><button class="btn s d" onclick="rej(${i})">Tolak</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div><p class="mu sm">Gunakan tombol "Tinjau Dokumen" untuk memeriksa kelengkapan KTP, NIB, dan sampel portofolio sebelum menyetujui vendor.</p>`,
+            'a-moderasi': () => `<div class="card ov"><table><thead><tr><th>Konten</th><th>Alasan laporan</th><th>Pelapor</th><th>Status</th><th></th></tr></thead><tbody>${D.RP.map((r, i) => `<tr><td><b>${esc(r.t)}</b></td><td>${esc(r.w)}</td><td>${esc(r.by)}</td><td>${pl(r.s)}</td><td>${r.s == 'Pending' ? `<div class="row"><button class="btn s" onclick="st('RP',${i},'Kept')">Pertahankan</button><button class="btn s d" onclick="st('RP',${i},'Removed')">Hapus</button></div>` : ''}</td></tr>`).join('')}</tbody></table></div>`,
+            'a-kategori': () => `<div class="card ov"><table><thead><tr><th>Kategori</th><th>Jumlah vendor</th><th>Aktif</th></tr></thead><tbody>${D.KT.map((k, i) => `<tr><td>${esc(k.n)}</td><td>${V.filter(v => v.c === k.n).length}</td><td><input type="checkbox" class="swt" ${k.a ? 'checked' : ''} onchange="D.KT[${i}].a^=1;toast('Kategori '+(D.KT[${i}].a?'diaktifkan':'dinonaktifkan'))" aria-label="Aktifkan kategori"></td></tr>`).join('')}</tbody></table></div><p class="mu sm">Kategori nonaktif tidak dapat dipakai vendor baru. Data historis tetap dipertahankan.</p>`
         };
 
         function cShell(b) {
             const bt = NAV.c.map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${ic(n[2])}${n[1].split(' ')[0]}</a>`).join('');
-            return `<header class="tn"><div class="wrap nb"><a class="lg" href="#c-beranda">Wed<i>Link</i></a><nav class="nl">${NAV.c.map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${n[1]}${n[0] == 'c-bandingkan' && S.cmp.size ? ' (' + S.cmp.size + ')' : ''}</a>`).join('')}</nav><div class="row sp">${S.user == 'c' ? `<span class="av" title="${USER_COUPLE.title}">${USER_COUPLE.initials}</span><button class="btn s" onclick="out()">Keluar</button>` : `<button class="btn s" onclick="S.role='c';S.authMode='login';go('login')">Masuk</button><button class="btn p s" style="margin-left:6px" onclick="S.role='c';S.authMode='register';go('login')">Daftar</button>`}</div></div></header><main class="wrap">${b}</main><footer><div class="wrap row"><span>© 2026 WedLink</span><span class="sp">Kebijakan privasi · Syarat layanan · Bantuan</span></div></footer><nav class="bt">${bt}</nav>`
+            return `<header class="tn"><div class="wrap nb"><a class="lg" href="#c-beranda">Wed<i>Link</i></a><nav class="nl">${NAV.c.map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${n[1]}${n[0] == 'c-bandingkan' && S.cmp.size ? ' (' + S.cmp.size + ')' : ''}</a>`).join('')}</nav><div class="row sp">${S.user == 'c' ? `<span class="av" title="${esc(USER_COUPLE.title)}">${esc(USER_COUPLE.initials)}</span><button class="btn s" onclick="out()">Keluar</button>` : `<button class="btn s" onclick="S.role='c';S.authMode='login';go('login')">Masuk</button><button class="btn p s" style="margin-left:6px" onclick="S.role='c';S.authMode='register';go('login')">Daftar</button>`}</div></div></header><main class="wrap">${b}</main><footer><div class="wrap row"><span>© 2026 WedLink</span><span class="sp">Kebijakan privasi · Syarat layanan · Bantuan</span></div></footer><nav class="bt">${bt}</nav>`
         }
         function pShell(r, b) {
             const t = (NAV[r].find(n => n[0] == S.view) || NAV[r][0])[1], nv = NAV[r].map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${ic(n[2])}${n[1]}</a>`).join('');
-            return `<div class="sh"><aside class="sd"><div class="lg">Wed<i>Link</i><small>${r == 'v' ? 'Vendor' : 'Admin'}</small></div>${nv}<div class="us"><span class="av">${r == 'v' ? 'AM' : 'AD'}</span><div><b>${r == 'v' ? 'Aurelia Makeup' : 'Admin WedLink'}</b><small>${r == 'v' ? 'Paket Basic' : 'Administrator'}</small></div></div></aside><div class="mc"><div class="tp"><h1>${t}</h1><span class="sp mu" title="Notifikasi">${ic('bell')}</span><button class="btn s" onclick="out()">${ic('out')}Keluar</button></div><div class="ct">${b}</div></div></div><nav class="bt">${NAV[r].map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${ic(n[2])}${n[1].split(' ')[0]}</a>`).join('')}</nav>`
+            const me = S.email && REGISTERED_USERS[S.email] ? REGISTERED_USERS[S.email] : null;
+            const meName = r == 'v' ? ((me && me.name) || 'Vendor') : 'Admin WedLink';
+            const words = meName.replace(/&/g, ' ').trim().split(/\s+/);
+            const ini = ((words[0] || 'V')[0] + (words[1] || words[0] || 'V')[0]).toUpperCase();
+            return `<div class="sh"><aside class="sd"><div class="lg">Wed<i>Link</i><small>${r == 'v' ? 'Vendor' : 'Admin'}</small></div>${nv}<div class="us"><span class="av">${esc(ini)}</span><div><b>${esc(meName)}</b><small>${r == 'v' ? 'Mitra Vendor' : 'Administrator'}</small></div></div></aside><div class="mc"><div class="tp"><h1>${t}</h1><span class="sp mu" title="Notifikasi">${ic('bell')}</span><button class="btn s" onclick="out()">${ic('out')}Keluar</button></div><div class="ct">${b}</div></div></div><nav class="bt">${NAV[r].map(n => `<a class="${S.view == n[0] ? 'on' : ''}" href="#${n[0]}">${ic(n[2])}${n[1].split(' ')[0]}</a>`).join('')}</nav>`
         }
         function render() { const v = S.view, b = VW[v](); $('#app').innerHTML = v == 'login' ? b : v[0] == 'c' ? cShell(b) : pShell(v[0], b); if (v == 'c-jelajahi') { $('#q').value = S.q; lst() } }
         function setProv(p) { S.prov = p; S.city = 'Semua'; render() }
@@ -2615,10 +2629,26 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             syncRegisteredCouple();
             return first;
         }
+        function loadPlanData(plan) {
+            D.T = JSON.parse(JSON.stringify((plan && plan.T) || []));
+            D.B = JSON.parse(JSON.stringify((plan && plan.B) || []));
+            D.O = JSON.parse(JSON.stringify((plan && plan.O) || []));
+            TB = (plan && plan.TB) || 150e6;
+        }
+        function snapshotCurrentAccount() {
+            const u = S.email ? REGISTERED_USERS[S.email] : null;
+            if (!u || u.role != 'c') return;
+            if (USER_COUPLE.complete) syncRegisteredCouple();
+            u.plan = JSON.parse(JSON.stringify({ T: D.T, B: D.B, O: D.O, TB }));
+            u.archives = JSON.parse(JSON.stringify(USER_COUPLE.archives || []));
+            u.saved = [...S.saved];
+            u.cmp = [...S.cmp];
+        }
         function startSession(email) {
             const key = String(email || '').trim().toLowerCase();
             const u = REGISTERED_USERS[key];
             if (!u) return null;
+            if (S.email && S.email !== key) snapshotCurrentAccount();
             S.user = u.role;
             S.role = u.role;
             S.email = key;
@@ -2630,12 +2660,20 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
                     USER_COUPLE.dateLabel = formatDateLabel(u.couple.date);
                     USER_COUPLE.city = u.couple.city;
                     USER_COUPLE.theme = u.couple.theme || 'Tradisional Jawa Solo Modern';
-                    if (!D.T.length && !D.B.length) initWeddingPlanDefaults();
+                    USER_COUPLE.archives = JSON.parse(JSON.stringify(u.archives || []));
+                    loadPlanData(u.plan || INITIAL_PLAN);
+                    S.saved = new Set(u.saved || (key == 'rina.dimas@email.com' ? [1, 5] : []));
+                    S.cmp = new Set(u.cmp || []);
                 } else {
                     resetUserCouple();
                     resetPlanData();
+                    S.saved = new Set();
+                    S.cmp = new Set();
                     S.tab = 'ringkasan';
                 }
+            } else {
+                S.saved = new Set();
+                S.cmp = new Set();
             }
             return u;
         }
@@ -2669,7 +2707,7 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             go(HOME.c);
             toast('Berhasil masuk sebagai ' + USER_COUPLE.title);
         }
-        function out() { S.user = null; S.email = null; S.role = 'c'; S.authMode = 'login'; S.next = null; go('c-beranda') }
+        function out() { snapshotCurrentAccount(); S.user = null; S.email = null; S.role = 'c'; S.authMode = 'login'; S.next = null; S.saved = new Set(); S.cmp = new Set(); go('c-beranda') }
         function sv(id) { S.saved.has(id) ? S.saved.delete(id) : S.saved.add(id); S.view == 'c-jelajahi' ? lst() : render(); toast(S.saved.has(id) ? 'Disimpan ke wishlist' : 'Dihapus dari wishlist') }
         function cp(id, el) { if (!S.cmp.has(id) && S.cmp.size >= 3) { el.checked = false; return toast('Maksimal 3 vendor') } S.cmp.has(id) ? S.cmp.delete(id) : S.cmp.add(id); toast(S.cmp.size + ' vendor dipilih untuk dibandingkan'); const a = document.querySelector('.nl a:nth-child(3)'); if (a) a.textContent = 'Bandingkan' + (S.cmp.size ? ' (' + S.cmp.size + ')' : '') }
         function tg(i) { D.T[i].d ^= 1; render(); toast(D.T[i].d ? 'Tugas "' + D.T[i].t + '" ditandai selesai' : 'Tugas "' + D.T[i].t + '" diaktifkan kembali') }
@@ -2705,8 +2743,45 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
         }
         function quickTask(t, dl) { D.T.unshift({ t, dl: dl || 'Belum diatur', d: 0 }); render(); toast('Tugas simulasi "' + t + '" ditambahkan!') }
         function addB() { const n = $('#bn1').value.trim(), e = +$('#be').value; if (!n || !e) return toast('Lengkapi nama kebutuhan dan estimasi'); D.B.push({ c: $('#bc1').value, n, e, a: 0, s: 'Unpaid' }); render(); toast('Item anggaran "' + n + '" ditambahkan') }
-        function st(k, i, s) { D[k][i].s = s; render(); toast('Status diperbarui: ' + ST[s][0]) }
-        function cy(d) { if (cal[d] == 'b') return; const n = { undefined: 'u', u: 't', t: undefined }[cal[d]]; n ? cal[d] = n : delete cal[d]; render() }
+        function approveVendorApplication(i) {
+            const app = D.AV[i];
+            if (!app || app.s != 'Approved') return;
+            let v = app.vendor;
+            if (!v) {
+                v = { id: ++VENDOR_SEQ, n: app.n, c: app.c, ct: app.ct, pv: app.pv || provinceOfCity(app.ct), r: 0, rv: 0, p: [['Paket Perdana', 4500000], ['Paket Lengkap', 9000000]], pr: 0, reviews: [] };
+            }
+            if (!V.some(x => x.id === v.id || x.n === v.n)) { app.vendor = v; V.push(v); }
+        }
+        function st(k, i, s) {
+            const item = D[k][i];
+            if (!item) return;
+            item.s = s;
+            if (k == 'R' && item.oid) {
+                const ord = D.O.find(o => o.id == item.oid);
+                if (ord) {
+                    ord.s = s;
+                    if (ord.owner && REGISTERED_USERS[ord.owner] && REGISTERED_USERS[ord.owner].plan) {
+                        const savedOrd = REGISTERED_USERS[ord.owner].plan.O.find(x => x.id == ord.id);
+                        if (savedOrd) savedOrd.s = s;
+                    }
+                    if (s == 'Confirmed' && ord.iso && ord.iso.startsWith('2026-12-')) {
+                        const day = parseInt(ord.iso.slice(8, 10), 10);
+                        const vid = ord.vid || (V.find(x => x.n === ord.v) || {}).id;
+                        if (day >= 1 && day <= 31 && vid) getCal(vid)[day] = 'b';
+                    }
+                }
+            }
+            if (k == 'AV' && s == 'Approved') approveVendorApplication(i);
+            render();
+            toast('Status diperbarui: ' + ST[s][0]);
+        }
+        function cy(d) {
+            const vObj = currentVendorObj(), vcal = getCal(vObj ? vObj.id : 0);
+            if (vcal[d] == 'b') return toast('Tanggal yang sudah dibooking tidak dapat diubah');
+            const n = { undefined: 'u', u: 't', t: undefined }[vcal[d]];
+            n ? vcal[d] = n : delete vcal[d];
+            render();
+        }
         function act(id, t) {
             if (S.user != 'c') { S.next = location.hash.slice(1); S.authMode = 'login'; toast('Masuk terlebih dahulu untuk melanjutkan'); return go('login') }
             const v = V.find(x => x.id == id), p = v.p[+($('#bp') ? $('#bp').value : 0)] || v.p[0];
@@ -2739,14 +2814,14 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
                 <p class="mu sm" style="margin-bottom:14px">Data ini dipakai untuk hitung mundur, checklist, anggaran, dan pengajuan booking ke vendor. Anda bisa mengubahnya kapan saja di menu Pengaturan Acara.</p>
                 <form onsubmit="event.preventDefault();saveWeddingSetup()">
                     <div class="two" style="gap:10px">
-                        <label>Nama Mempelai 1 (Wanita)<input id="ws-b" value="${USER_COUPLE.bride}" placeholder="Contoh: Siti" required autocomplete="off"></label>
-                        <label>Nama Mempelai 2 (Pria)<input id="ws-g" value="${USER_COUPLE.groom}" placeholder="Contoh: Bayu" required autocomplete="off"></label>
+                        <label>Nama Mempelai 1 (Wanita)<input id="ws-b" value="${esc(USER_COUPLE.bride)}" placeholder="Contoh: Siti" required autocomplete="off"></label>
+                        <label>Nama Mempelai 2 (Pria)<input id="ws-g" value="${esc(USER_COUPLE.groom)}" placeholder="Contoh: Bayu" required autocomplete="off"></label>
                     </div>
                     <div class="two" style="gap:10px">
                         <label>Rencana Tanggal Acara<input type="date" id="ws-dt" value="${USER_COUPLE.date}" required></label>
                         <label>Kota Acara<select id="ws-ct">${cityOptions(citySel)}</select></label>
                     </div>
-                    <label>Tema / Konsep Pernikahan<input id="ws-th" value="${USER_COUPLE.theme}" placeholder="Contoh: Tradisional Jawa Solo Modern / Sunda"></label>
+                    <label>Tema / Konsep Pernikahan<input id="ws-th" value="${esc(USER_COUPLE.theme)}" placeholder="Contoh: Tradisional Jawa Solo Modern / Sunda"></label>
                     <div class="row end" style="margin-top:14px;gap:8px">
                         <button type="button" class="btn" onclick="cl()">Batal</button>
                         <button type="submit" class="btn p">Simpan & Mulai Rencanakan</button>
@@ -2774,19 +2849,19 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             const citySel = USER_COUPLE.city || 'Malang';
             const bookingDate = presetDate || USER_COUPLE.date || '';
             $('#md').innerHTML = `<div class="sheet" style="max-width:580px;max-height:90vh;overflow-y:auto">
-                <h3 style="margin-bottom:6px">Ajukan Booking — ${v.n}</h3>
+                <h3 style="margin-bottom:6px">Ajukan Booking — ${esc(v.n)}</h3>
                 <p class="mu sm" style="margin-bottom:14px">Lengkapi data acara Anda. Data ini tersimpan di profil pernikahan dan dapat diubah kapan saja di menu Pengaturan Acara.</p>
                 <form onsubmit="event.preventDefault();submitBooking(${v.id})">
-                    <label>Paket<select id="bk-p">${v.p.map((p, i) => `<option value="${i}" ${i == selIdx ? 'selected' : ''}>${p[0]} · ${rp(p[1])}</option>`).join('')}</select></label>
+                    <label>Paket<select id="bk-p">${v.p.map((p, i) => `<option value="${i}" ${i == selIdx ? 'selected' : ''}>${esc(p[0])} · ${rp(p[1])}</option>`).join('')}</select></label>
                     <div class="two" style="gap:10px">
-                        <label>Nama Mempelai 1 (Wanita)<input id="bk-b" value="${USER_COUPLE.bride}" placeholder="Contoh: Siti" required autocomplete="off"></label>
-                        <label>Nama Mempelai 2 (Pria)<input id="bk-g" value="${USER_COUPLE.groom}" placeholder="Contoh: Bayu" required autocomplete="off"></label>
+                        <label>Nama Mempelai 1 (Wanita)<input id="bk-b" value="${esc(USER_COUPLE.bride)}" placeholder="Contoh: Siti" required autocomplete="off"></label>
+                        <label>Nama Mempelai 2 (Pria)<input id="bk-g" value="${esc(USER_COUPLE.groom)}" placeholder="Contoh: Bayu" required autocomplete="off"></label>
                     </div>
                     <div class="two" style="gap:10px">
                         <label>Tanggal Acara<input type="date" id="bk-d" value="${bookingDate}" min="2026-11-19" required></label>
                         <label>Kota Acara<select id="bk-ct">${cityOptions(citySel)}</select></label>
                     </div>
-                    <label>Tema / Konsep Pernikahan<input id="bk-th" value="${USER_COUPLE.theme}" placeholder="Contoh: Tradisional Jawa Solo Modern / Sunda"></label>
+                    <label>Tema / Konsep Pernikahan<input id="bk-th" value="${esc(USER_COUPLE.theme)}" placeholder="Contoh: Tradisional Jawa Solo Modern / Sunda"></label>
                     <label>Catatan untuk vendor<textarea id="bk-n" rows="3" placeholder="Jumlah tamu, lokasi, kebutuhan khusus"></textarea></label>
                     <div class="row end" style="margin-top:14px;gap:8px">
                         <button type="button" class="btn" onclick="cl()">Batal</button>
@@ -2805,28 +2880,35 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             if (!date) return toast('Tanggal acara wajib diisi');
             const first = !USER_COUPLE.complete;
             applyWeddingInfo(bride, groom, date, city, theme, true);
-            D.O.unshift({ v: v.n, p: p[0], d: new Date(date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }), s: 'Pending', n: note });
+            const formattedDate = new Date(date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+            const oid = ++ORDER_SEQ;
+            D.O.unshift({ id: oid, owner: S.email, vid: v.id, v: v.n, p: p[0], d: formattedDate, s: 'Pending', n: note, iso: date });
+            D.R.unshift({ c: USER_COUPLE.title, p: p[0], d: formattedDate, k: 'Booking', at: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }), s: 'Pending', oid, coupleEmail: S.email, vid: v.id });
             cl();
             render();
             toast(first ? 'Booking diajukan. Data pernikahan tersimpan dan checklist mulai disiapkan.' : 'Booking diajukan. Menunggu konfirmasi vendor');
         }
         function openChat(targetName, asRole = 'c') {
+            const coupleLabel = USER_COUPLE.complete ? USER_COUPLE.title : ((S.email && REGISTERED_USERS[S.email] && REGISTERED_USERS[S.email].role == 'c' && REGISTERED_USERS[S.email].name) || 'Pengantin');
             if (!CHATS[targetName]) {
                 CHATS[targetName] = [
-                    { from: asRole == 'c' ? 'v' : 'c', text: asRole == 'c' ? `Halo kak Rina & Dimas! Ada yang bisa kami bantu terkait layanan ${targetName}?` : `Halo, kami dari pengantin ingin konsultasi terkait paket pernikahan.`, time: '10:00' }
+                    { from: asRole == 'c' ? 'v' : 'c', text: asRole == 'c' ? `Halo kak ${coupleLabel}! Ada yang bisa kami bantu terkait layanan ${targetName}?` : `Halo, kami dari pengantin ingin konsultasi terkait paket pernikahan.`, time: '10:00' }
                 ];
             }
             const chatList = CHATS[targetName];
             const isClient = asRole == 'c';
             const title = isClient ? targetName : `Calon Pengantin: ${targetName}`;
             const sub = isClient ? 'Vendor Resmi · Online' : 'Inquiry Acara · Online';
+            const chatDate = USER_COUPLE.dateLabel || 'tanggal acara';
+            const q1 = isClient ? `Apakah tanggal ${chatDate} masih tersedia?` : 'Tanggal tersebut masih tersedia. Silakan lanjutkan pengajuan booking.';
+            const q2 = isClient ? 'Bisa kirimkan rincian paket dan fasilitas?' : 'Berikut rincian paket dan fasilitas yang tersedia.';
 
             const msgHtml = chatList.map(m => {
                 const isMe = (isClient && m.from == 'c') || (!isClient && m.from == 'v');
                 return `<div style="display:flex;justify-content:${isMe ? 'flex-end' : 'flex-start'};margin-bottom:10px">
                     <div style="max-width:75%;padding:10px 14px;border-radius:12px;${isMe ? 'background:linear-gradient(135deg,#9F1239,#881337);color:#fff;border-bottom-right-radius:2px' : 'background:#F1F5F9;color:#0F172A;border-bottom-left-radius:2px'}">
-                        <div style="font-size:13.5px;line-height:1.4">${m.text}</div>
-                        <div style="font-size:10.5px;margin-top:4px;opacity:0.75;text-align:right">${m.time}</div>
+                        <div style="font-size:13.5px;line-height:1.4">${esc(m.text)}</div>
+                        <div style="font-size:10.5px;margin-top:4px;opacity:0.75;text-align:right">${esc(m.time)}</div>
                     </div>
                 </div>`;
             }).join('');
@@ -2834,7 +2916,7 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             $('#md').innerHTML = `<div class="sheet" style="max-width:520px;padding:0;overflow:hidden;display:flex;flex-direction:column;height:540px;border-radius:16px">
                 <div style="background:#FFFFFF;border-bottom:1px solid var(--bd);padding:14px 18px;display:flex;justify-content:space-between;align-items:center">
                     <div>
-                        <b style="font-size:16px;display:block">${title}</b>
+                        <b style="font-size:16px;display:block">${esc(title)}</b>
                         <span style="font-size:12px;color:#047857">● ${sub}</span>
                     </div>
                     <button class="btn s" onclick="cl()" style="border:0;font-size:20px;padding:2px 8px;cursor:pointer">×</button>
@@ -2844,11 +2926,11 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
                 </div>
                 <div style="background:#FFFFFF;border-top:1px solid var(--bd);padding:8px 14px" class="row sm">
                     <span class="mu" style="font-size:11px">Pesan cepat:</span>
-                    <button class="btn s" style="font-size:11px;padding:2px 8px" onclick="sendQuickChat('${targetName}','Apakah tanggal 14 Agustus 2027 masih tersedia?','${asRole}')">Cek Tanggal</button>
-                    <button class="btn s" style="font-size:11px;padding:2px 8px" onclick="sendQuickChat('${targetName}','Bisa kirimkan rincian paket dan fasilitas?','${asRole}')">Rincian Paket</button>
+                    <button class="btn s" style="font-size:11px;padding:2px 8px" onclick="sendQuickChat('${jsEsc(targetName)}','${jsEsc(q1)}','${asRole}')">Cek Tanggal</button>
+                    <button class="btn s" style="font-size:11px;padding:2px 8px" onclick="sendQuickChat('${jsEsc(targetName)}','${jsEsc(q2)}','${asRole}')">Rincian Paket</button>
                 </div>
-                <form onsubmit="event.preventDefault();submitChatMsg('${targetName}','${asRole}')" style="display:flex;gap:8px;padding:12px 14px;background:#FFFFFF">
-                    <input id="chat-in" type="text" placeholder="Tulis pesan untuk ${targetName}..." style="flex:1;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;font-size:13px" required autocomplete="off">
+                <form onsubmit="event.preventDefault();submitChatMsg('${jsEsc(targetName)}','${asRole}')" style="display:flex;gap:8px;padding:12px 14px;background:#FFFFFF">
+                    <input id="chat-in" type="text" placeholder="Tulis pesan untuk ${esc(targetName)}..." style="flex:1;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;font-size:13px" required autocomplete="off">
                     <button type="submit" class="btn p" style="padding:8px 16px">Kirim</button>
                 </form>
             </div>`;
@@ -2873,7 +2955,7 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             const o = D.O[i];
             $('#md').innerHTML = `<div class="sheet">
                 <h3 style="color:var(--er);margin-bottom:6px">Konfirmasi Pembatalan Booking</h3>
-                <p class="mu sm" style="margin-bottom:12px">Anda akan membatalkan booking pada <b>${o.v}</b> (${o.p} · ${o.d}).</p>
+                <p class="mu sm" style="margin-bottom:12px">Anda akan membatalkan booking pada <b>${esc(o.v)}</b> (${esc(o.p)} · ${esc(o.d)}).</p>
                 <div class="card" style="background:#FFF1F2;border:1px solid #FECDD3;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#9F1239">
                     <b>Perhatian:</b> Pembatalan akan melepaskan tanggal acara dan vendor akan menerima notifikasi alasan pembatalan ini.
                 </div>
@@ -2899,17 +2981,29 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
         function confirmCancelBooking(i) {
             const reason = $('#can-reason').value;
             const note = $('#can-note').value.trim();
+            const wasConfirmed = D.O[i].s == 'Confirmed';
             D.O[i].s = 'Cancelled';
             D.O[i].w = reason + (note ? ': ' + note : '');
+            if (D.O[i].oid) {
+                const req = D.R.find(r => r.oid == D.O[i].oid);
+                if (req) req.s = 'Cancelled';
+            }
+            if (wasConfirmed && D.O[i].iso && D.O[i].iso.startsWith('2026-12-')) {
+                const day = parseInt(D.O[i].iso.slice(8, 10), 10);
+                const vid = D.O[i].vid || (V.find(x => x.n === D.O[i].v) || {}).id;
+                const stillBooked = D.O.some((o, idx) => idx !== i && o.s == 'Confirmed' && o.iso === D.O[i].iso && (o.vid || (V.find(x => x.n === o.v) || {}).id) == vid);
+                if (vid && day && !stillBooked) delete getCal(vid)[day];
+            }
             cl();
             render();
             toast('Booking ' + D.O[i].v + ' dibatalkan (' + reason + ')');
         }
         function openReviewModal(vendorId) {
+            if (S.user != 'c') { S.next = location.hash.slice(1); S.authMode = 'login'; toast('Masuk sebagai pengantin untuk menulis ulasan'); return go('login'); }
             const v = V.find(x => x.id == vendorId) || V[0];
             $('#md').innerHTML = `<div class="sheet">
-                <h3 style="margin-bottom:6px">Tulis Ulasan untuk ${v.n}</h3>
-                <p class="mu sm" style="margin-bottom:14px">Bagikan pengalaman nyata Anda bersama ${v.n} untuk membantu pasangan pengantin lain.</p>
+                <h3 style="margin-bottom:6px">Tulis Ulasan untuk ${esc(v.n)}</h3>
+                <p class="mu sm" style="margin-bottom:14px">Bagikan pengalaman nyata Anda bersama ${esc(v.n)} untuk membantu pasangan pengantin lain.</p>
                 <label>Beri Bintang Rating
                     <div id="star-picker" style="display:flex;gap:6px;font-size:28px;color:#D97706;cursor:pointer;margin:4px 0 10px">
                         <span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span><span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span><span onclick="setRating(5)">★</span>
@@ -2917,7 +3011,7 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
                     <input type="hidden" id="rv-rating" value="5">
                 </label>
                 <label>Nama Pengantin
-                    <input id="rv-author" value="${USER_COUPLE.title}" required>
+                    <input id="rv-author" value="${esc(USER_COUPLE.title)}" required>
                 </label>
                 <label>Ulasan Anda
                     <textarea id="rv-text" rows="4" placeholder="Ceritakan ketepatan waktu, kualitas riasan/dekorasi, profesionalitas tim, keramahan..." required></textarea>
@@ -2943,12 +3037,15 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             });
         }
         function submitReview(vendorId) {
+            if (S.user != 'c') return toast('Masuk sebagai pengantin untuk menulis ulasan');
             const v = V.find(x => x.id == vendorId);
+            if (!v) return toast('Vendor tidak ditemukan');
             const author = $('#rv-author').value.trim() || USER_COUPLE.title;
             const text = $('#rv-text').value.trim();
             const rating = +$('#rv-rating').value || 5;
             if (!text) return toast('Harap tuliskan ulasan Anda');
-            RV.unshift([author, text, rating, 'Nov 2026']);
+            if (!v.reviews) v.reviews = [];
+            v.reviews.unshift([author, text, rating, 'Nov 2026']);
             v.rv += 1;
             v.r = Math.round(((v.r * (v.rv - 1) + rating) / v.rv) * 10) / 10;
             cl();
@@ -2959,10 +3056,10 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             const v = D.AV[i];
             $('#md').innerHTML = `<div class="sheet" style="max-width:580px;max-height:85vh;overflow-y:auto">
                 <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px">
-                    <h3 style="margin:0">${v.n}</h3>
+                    <h3 style="margin:0">${esc(v.n)}</h3>
                     <span class="pl ${v.s == 'Approved' ? 'ok' : v.s == 'Rejected' ? 'er' : 'wa'}">${v.s}</span>
                 </div>
-                <p class="mu sm" style="margin-bottom:14px">${v.c} · ${v.ct}, ${v.pv} · Diajukan pada: ${v.at}</p>
+                <p class="mu sm" style="margin-bottom:14px">${esc(v.c)} · ${esc(v.ct)}, ${esc(v.pv)} · Diajukan pada: ${esc(v.at)}</p>
                 
                 <div class="card" style="margin-bottom:12px;background:#F8FAFC">
                     <b style="font-size:13px;text-transform:uppercase;color:var(--sr);display:block;margin-bottom:8px">1. Dokumen Verifikasi Legalitas:</b>
@@ -2983,7 +3080,7 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
                     </div>
                 </div>
 
-                ${v.w ? `<div class="al sm" style="margin-bottom:12px"><b>Catatan Penolakan:</b> ${v.w}</div>` : ''}
+                ${v.w ? `<div class="al sm" style="margin-bottom:12px"><b>Catatan Penolakan:</b> ${esc(v.w)}</div>` : ''}
 
                 <div class="row end" style="gap:8px;margin-top:14px">
                     <button class="btn" onclick="cl()">Tutup</button>
@@ -2995,7 +3092,7 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             </div>`;
             $('#md').classList.add('on');
         }
-        function rej(i) { $('#md').innerHTML = `<div class="sheet"><h3>Tolak pengajuan</h3><p class="mu" style="margin-bottom:12px">${D.AV[i].n}</p><label>Alasan penolakan (wajib)<textarea id="rs" rows="3"></textarea></label><div class="row end"><button class="btn" onclick="cl()">Batal</button><button class="btn p" onclick="rj(${i})">Tolak pengajuan</button></div></div>`; $('#md').classList.add('on') }
+        function rej(i) { $('#md').innerHTML = `<div class="sheet"><h3>Tolak pengajuan</h3><p class="mu" style="margin-bottom:12px">${esc(D.AV[i].n)}</p><label>Alasan penolakan (wajib)<textarea id="rs" rows="3"></textarea></label><div class="row end"><button class="btn" onclick="cl()">Batal</button><button class="btn p" onclick="rj(${i})">Tolak pengajuan</button></div></div>`; $('#md').classList.add('on') }
         function rj(i) { const w = $('#rs').value.trim(); if (!w) return toast('Alasan penolakan wajib diisi'); D.AV[i].w = w; cl(); st('AV', i, 'Rejected') }
         const cl = () => $('#md').classList.remove('on');
         let tm; function toast(m) { const t = $('#ts'); t.textContent = m; t.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => t.classList.remove('on'), 2600) }
@@ -3052,33 +3149,36 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
             if (REGISTERED_USERS[email]) return toast('Email tersebut sudah terdaftar. Silakan masuk menggunakan email Anda.');
             if (password.length < 6) return toast('Kata sandi minimal 6 karakter');
 
-            const newId = V.length + 1;
+            const newId = ++VENDOR_SEQ;
+            const province = provinceOfCity(city);
             const newVendor = {
                 id: newId,
                 n: name,
                 c: cat,
                 ct: city,
-                pv: 'Jawa Timur',
-                r: 5.0,
+                pv: province,
+                r: 0,
                 rv: 0,
                 p: [['Paket Perdana', 4500000], ['Paket Lengkap', 9000000]],
-                pr: 0
+                pr: 0,
+                reviews: []
             };
-            V.push(newVendor);
             D.AV.unshift({
                 n: name,
                 c: cat,
                 ct: city,
-                pv: 'Jawa Timur',
+                pv: province,
                 dc: 'KTP, NIB (' + nib + '), Portofolio Usaha',
                 at: 'Hari ini',
-                s: 'Pending'
+                s: 'Pending',
+                vendor: newVendor
             });
 
             REGISTERED_USERS[email] = {
                 role: 'v',
                 name,
-                password
+                password,
+                vendorId: newId
             };
 
             S.user = 'v';
@@ -3116,20 +3216,20 @@ ${USER_COUPLE.archives.length > 0 ? `<div class="card" style="margin-top:16px"><
                 <h3 style="margin-bottom:6px;color:${archiveMode ? 'var(--sr)' : 'var(--er)'}">${archiveMode ? 'Mulai Lembar Rencana Pernikahan Baru' : 'Reset Bersih Data Pernikahan Sebelumnya'}</h3>
                 <p class="mu sm" style="margin-bottom:12px">
                     ${archiveMode
-                    ? `Data pernikahan Anda saat ini (<b>${USER_COUPLE.title}</b>) akan dipindahkan dengan aman ke <b>Arsip Privat</b>. Akun Anda tetap aktif dan Anda dapat memulai perencanaan baru bersama pasangan baru.`
-                    : `Data pernikahan Anda sebelumnya (<b>${USER_COUPLE.title}</b>) akan <b>dihapus secara bersih dan permanen</b> dari akun Anda, sehingga lembar kerja benar-benar segar tanpa jejak masa lalu.`}
+                    ? `Data pernikahan Anda saat ini (<b>${esc(USER_COUPLE.title)}</b>) akan dipindahkan dengan aman ke <b>Arsip Privat</b>. Akun Anda tetap aktif dan Anda dapat memulai perencanaan baru bersama pasangan baru.`
+                    : `Data pernikahan Anda sebelumnya (<b>${esc(USER_COUPLE.title)}</b>) akan <b>dihapus secara bersih dan permanen</b> dari akun Anda, sehingga lembar kerja benar-benar segar tanpa jejak masa lalu.`}
                 </p>
                 <div class="card" style="background:#FFF1F2;border:1px solid #FECDD3;padding:10px 12px;margin-bottom:14px;font-size:12.5px;color:#9F1239">
                     <b>Pemberitahuan:</b> Tindakan ini akan mengosongkan checklist dan anggaran aktif, lalu menyiapkan formulir baru yang siap disesuaikan.
                 </div>
                 <form onsubmit="event.preventDefault();confirmNewWeddingCycle(${archiveMode})">
                     <div class="two" style="gap:10px">
-                        <label>Nama Anda<input id="nw-b" value="${USER_COUPLE.bride}" required placeholder="Nama Anda"></label>
+                        <label>Nama Anda<input id="nw-b" value="${esc(USER_COUPLE.bride)}" required placeholder="Nama Anda"></label>
                         <label>Nama Pasangan Baru<input id="nw-g" required placeholder="Contoh: Rian / Anisa"></label>
                     </div>
                     <div class="two" style="gap:10px">
                         <label>Target Tanggal Acara Baru<input type="date" id="nw-dt" value="2028-02-14" required></label>
-                        <label>Kota Acara Baru<select id="nw-ct">${getCities('Jawa Timur').concat(['Jakarta Selatan', 'Bandung', 'Sleman, D.I. Yogyakarta', 'Semarang']).map(c => `<option ${c == USER_COUPLE.city ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+                        <label>Kota Acara Baru<select id="nw-ct">${cityOptions(USER_COUPLE.city || 'Malang')}</select></label>
                     </div>
                     <div class="two" style="gap:10px">
                         <label>Target Plafon Anggaran (Rp)<input type="number" id="nw-tb" value="150000000" min="10000000" step="5000000" required></label>
